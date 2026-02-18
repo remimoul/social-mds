@@ -3,7 +3,7 @@ import serverConfig from "@/config/mcp-servers.json";
 
 export class MCPManager {
   private static instance: MCPManager;
-  private clients: Map<string, MCPClient> = new Map();
+  private readonly clients: Map<string, MCPClient> = new Map();
 
   private constructor() {
     this.initializeClients();
@@ -20,7 +20,17 @@ export class MCPManager {
     const servers: MCPServerConfig[] = serverConfig.servers;
     for (const config of servers) {
       if (config.enabled) {
-        this.clients.set(config.id, new MCPClient(config));
+        // Resolve environment variables if they are strings like 'process.env.VAR'
+        const resolvedEnv = { ...config.env };
+        for (const key in resolvedEnv) {
+          if (typeof resolvedEnv[key] === 'string' && resolvedEnv[key].startsWith('process.env.')) {
+            const envVarName = resolvedEnv[key].replace('process.env.', '');
+            resolvedEnv[key] = process.env[envVarName] || '';
+          }
+        }
+
+        const resolvedConfig = { ...config, env: resolvedEnv };
+        this.clients.set(config.id, new MCPClient(resolvedConfig));
       }
     }
   }
@@ -35,7 +45,7 @@ export class MCPManager {
             ...tool,
             serverId: client.id,
             serverName: client.name,
-          }))
+          })),
         );
       } catch (error) {
         console.error(`Failed to fetch tools from ${client.name}:`, error);
