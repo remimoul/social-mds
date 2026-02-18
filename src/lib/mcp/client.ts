@@ -1,5 +1,5 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { SSEClientTransport } from "@modelcontextprotocol/sdk/client/sse.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 
 export interface MCPServerConfig {
   id: string;
@@ -10,8 +10,8 @@ export interface MCPServerConfig {
 
 export class MCPClient {
   private client: Client | null = null;
-  private transport: SSEClientTransport | null = null;
-  private config: MCPServerConfig;
+  private transport: StdioClientTransport | null = null;
+  private readonly config: MCPServerConfig;
 
   constructor(config: MCPServerConfig) {
     this.config = config;
@@ -20,7 +20,9 @@ export class MCPClient {
   async connect() {
     if (this.client) return;
 
-    this.transport = new SSEClientTransport(new URL(this.config.url));
+    this.transport = new StdioClientTransport({
+      command: this.config.url,
+    });
     this.client = new Client(
       {
         name: "social-mds-host",
@@ -28,7 +30,7 @@ export class MCPClient {
       },
       {
         capabilities: {},
-      }
+      },
     );
 
     await this.client.connect(this.transport);

@@ -3,7 +3,7 @@ import serverConfig from "@/config/mcp-servers.json";
 
 export class MCPManager {
   private static instance: MCPManager;
-  private clients: Map<string, MCPClient> = new Map();
+  private readonly clients: Map<string, MCPClient> = new Map();
 
   private constructor() {
     this.initializeClients();
@@ -35,7 +35,7 @@ export class MCPManager {
             ...tool,
             serverId: client.id,
             serverName: client.name,
-          }))
+          })),
         );
       } catch (error) {
         console.error(`Failed to fetch tools from ${client.name}:`, error);
