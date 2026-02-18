@@ -2,12 +2,12 @@
 
 ## 🎯 Objectif du Projet
 
-Ce projet est une application web de gestion de stock développée en **Next.js 14** avec **Tailwind CSS**. L'objectif est d'aider les petits commerçants à suivre leurs ventes en temps réel.
+Ce projet est une application web de gestion de stock développée en **Next.js 16** avec **Tailwind CSS**. L'objectif est d'aider les petits commerçants à suivre leurs ventes en temps réel.
 
 ## 🛠️ Stack Technique
 
 - **Frontend :** React, Next.js (App Router), TypeScript.
-- **Backend :** Prisma avec une base de données PostgreSQL.
+- **Backend :** JavaSpringBoot avec avec une base de données PostgreSQL.
 - **Style :** Tailwind CSS + Radix UI.
 
 ## 📜 Règles de Code
