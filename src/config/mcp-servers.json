@@ -1,0 +1,16 @@
+{
+  "servers": [
+    {
+      "id": "github-mcp",
+      "url": "https://mcp-server-github.vercel.app/sse",
+      "name": "GitHub MCP",
+      "enabled": true
+    },
+    {
+      "id": "notion-mcp",
+      "url": "https://mcp-server-notion.vercel.app/sse",
+      "name": "Notion MCP",
+      "enabled": false
+    }
+  ]
+}
