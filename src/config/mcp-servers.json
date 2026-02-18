@@ -1,16 +1,21 @@
 {
   "servers": [
     {
-      "id": "github-mcp",
-      "url": "https://mcp-server-github.vercel.app/sse",
-      "name": "GitHub MCP",
-      "enabled": true
-    },
-    {
-      "id": "notion-mcp",
-      "url": "https://mcp-server-notion.vercel.app/sse",
-      "name": "Notion MCP",
-      "enabled": false
+      "id": "github-official",
+      "name": "GitHub (Official Docker)",
+      "enabled": true,
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "process.env.GITHUB_TOKEN"
+      }
     }
   ]
 }

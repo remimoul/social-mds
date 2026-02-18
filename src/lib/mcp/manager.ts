@@ -20,7 +20,17 @@ export class MCPManager {
     const servers: MCPServerConfig[] = serverConfig.servers;
     for (const config of servers) {
       if (config.enabled) {
-        this.clients.set(config.id, new MCPClient(config));
+        // Resolve environment variables if they are strings like 'process.env.VAR'
+        const resolvedEnv = { ...config.env };
+        for (const key in resolvedEnv) {
+          if (typeof resolvedEnv[key] === 'string' && resolvedEnv[key].startsWith('process.env.')) {
+            const envVarName = resolvedEnv[key].replace('process.env.', '');
+            resolvedEnv[key] = process.env[envVarName] || '';
+          }
+        }
+
+        const resolvedConfig = { ...config, env: resolvedEnv };
+        this.clients.set(config.id, new MCPClient(resolvedConfig));
       }
     }
   }
