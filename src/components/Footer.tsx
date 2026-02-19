@@ -1,32 +1,52 @@
 "use client";
 
-import { Zap } from "lucide-react";
+import { motion } from "framer-motion";
+import { Zap, Github, Instagram, Twitter } from "lucide-react";
 
 export const Footer = () => {
   return (
-    <footer className="relative z-10 py-12 border-t border-white/5 bg-black/50 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
-        <div className="flex items-center gap-2">
-          <Zap className="text-blue-500" size={20} />
-          <span className="font-bold text-zinc-300">MyDigitalScoop</span>
+    <footer className="relative z-10 pt-10 pb-6 border-t border-black/[0.05] dark:border-white/[0.05] bg-transparent backdrop-blur-sm">
+      <div className="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8">
+        
+        {/* Brand & Socials */}
+        <div className="flex items-center gap-6">
+          <div className="flex items-center gap-2 group cursor-default">
+            <div className="w-6 h-6 bg-slate-900 dark:bg-white rounded-lg flex items-center justify-center shadow-lg shadow-black/10 dark:shadow-none">
+              <Zap className="text-white dark:text-slate-900 fill-current" size={12} />
+            </div>
+            <span className="text-[10px] font-black tracking-[0.2em] text-slate-900 dark:text-white uppercase">
+              MDS <span className="text-slate-400 font-medium">SCOOP</span>
+            </span>
+          </div>
+          <div className="h-4 w-[1px] bg-black/5 dark:bg-white/10 hidden md:block" />
+          <div className="flex gap-4">
+            {[Instagram, Twitter, Github].map((Icon, i) => (
+              <a key={i} href="#" className="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+                <Icon size={18} />
+              </a>
+            ))}
+          </div>
         </div>
-        <p className="text-zinc-500 text-sm">
-          © {new Date().getFullYear()} MyDigitalSchool. Tous droits réservés.
-        </p>
-        <div className="flex gap-6 text-sm text-zinc-400">
-          <a
-            href="/politique-confidentialite"
-            className="hover:text-white transition-colors"
-          >
-            Confidentialité
-          </a>
-          <a
-            href="/conditions-utilisation"
-            className="hover:text-white transition-colors"
-          >
-            Conditions
-          </a>
+
+        {/* Quick Compact Links */}
+        <div className="flex gap-6 text-[9px] font-black uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
+          <a href="#" className="hover:text-slate-900 dark:hover:text-white transition-colors">Le Réseau</a>
+          <a href="#" className="hover:text-blue-500 transition-colors">Confidentialité</a>
+          <a href="#" className="hover:text-blue-500 transition-colors">Conditions</a>
+          <a href="#" className="hover:text-blue-500 transition-colors">Support</a>
         </div>
+
+        {/* Status & Copyright */}
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+            <span className="w-1 h-1 rounded-full bg-green-500" />
+            <span className="text-[8px] font-black tracking-widest text-slate-600 dark:text-slate-400 uppercase">Status OK</span>
+          </div>
+          <p className="text-[8px] font-black tracking-widest text-slate-400 uppercase">
+            © {new Date().getFullYear()} MDS
+          </p>
+        </div>
+
       </div>
     </footer>
   );
