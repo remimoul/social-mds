@@ -1,0 +1,81 @@
+version: '3.8'
+
+services:
+  # Database Service
+  db:
+    image: postgres:15-alpine
+    container_name: social-mds-db
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-social_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-social_password}
+      POSTGRES_DB: ${POSTGRES_DB:-social_mds}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-social_user} -d ${POSTGRES_DB:-social_mds}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - backend-network
+
+  # Backend Service (Java Spring Boot)
+  backend:
+    image: ${DOCKERHUB_USERNAME:-remimoul}/social-mds-backend:latest
+    container_name: social-mds-backend
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Database Connection
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-social_mds}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-social_user}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-social_password}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      
+      # Security (Overwrite with your actual values)
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: ${JWT_ISSUER_URI:-https://auth.mydigitalscoop.com}
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: ${JWT_JWK_SET_URI:-https://auth.mydigitalscoop.com/.well-known/jwks.json}
+      
+      # Application specific
+      MDS_WIFI_IP_PREFIX: ${MDS_WIFI_IP_PREFIX:-10.0.}
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - backend-network
+      - frontend-network
+
+  # Frontend Service (Next.js)
+  frontend:
+    image: ${DOCKERHUB_USERNAME:-remimoul}/social-mds-frontend:latest
+    container_name: social-mds-frontend
+    restart: always
+    depends_on:
+      - backend
+    environment:
+      # API URL (Client side)
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8080}
+      # API URL (Server side for SSR)
+      BACKEND_URL: http://backend:8080
+    ports:
+      - "3000:3000"
+    networks:
+      - frontend-network
+
+networks:
+  backend-network:
+    driver: bridge
+    internal: true # Only services can talk to each other, not accessible from outside
+  frontend-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
