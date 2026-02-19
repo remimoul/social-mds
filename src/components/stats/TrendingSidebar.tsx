@@ -1,6 +1,12 @@
 "use client";
 
-import { ArrowDownRight, ArrowUpRight, Minus, TrendingUp } from "lucide-react";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Minus,
+  TrendingUp,
+  Zap,
+} from "lucide-react";
 import { type TopicStat, useTrendingTopics } from "@/hooks/useTrendingTopics";
 
 const TrendIcon = ({ trend }: { trend: TopicStat["trend"] }) => {

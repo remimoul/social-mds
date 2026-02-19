@@ -11,6 +11,7 @@ import {
   Trash2,
   UserPlus,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import LeftSidebar from "@/components/LeftSidebar";
 
@@ -21,6 +22,7 @@ type Notification = {
   content: string;
   time: string;
   read: boolean;
+  scoopId?: string;
 };
 
 const MOCK_NOTIFS: Notification[] = [
@@ -31,6 +33,7 @@ const MOCK_NOTIFS: Notification[] = [
     content: "a aimé votre scoop sur le TP Docker.",
     time: "2m",
     read: false,
+    scoopId: "2",
   },
   {
     id: "2",
@@ -39,6 +42,7 @@ const MOCK_NOTIFS: Notification[] = [
     content: "a commenté: 'On s'occupe de la machine à café !'",
     time: "15m",
     read: false,
+    scoopId: "1",
   },
   {
     id: "3",
@@ -46,6 +50,7 @@ const MOCK_NOTIFS: Notification[] = [
     content: "Votre scoop a été validé par la modération.",
     time: "1h",
     read: true,
+    scoopId: "1",
   },
   {
     id: "4",
@@ -62,10 +67,12 @@ const MOCK_NOTIFS: Notification[] = [
     content: "a partagé votre scoop.",
     time: "5h",
     read: true,
+    scoopId: "2",
   },
 ];
 
 export default function NotificationsPage() {
+  const router = useRouter();
   const [isExpanded, setIsExpanded] = useState(false);
   const [notifs, setNotifs] = useState(MOCK_NOTIFS);
   const [filter, setFilter] = useState("Tous");
@@ -85,8 +92,15 @@ export default function NotificationsPage() {
     }
   };
 
-  const deleteNotif = (id: string) => {
+  const deleteNotif = (e: React.MouseEvent, id: string) => {
+    e.stopPropagation();
     setNotifs(notifs.filter((n) => n.id !== id));
+  };
+
+  const handleNotifClick = (scoopId?: string) => {
+    if (scoopId) {
+      router.push(`/scoop/${scoopId}`);
+    }
   };
 
   return (
@@ -123,6 +137,7 @@ export default function NotificationsPage() {
           </div>
 
           <button
+            type="button"
             onClick={() => setNotifs([])}
             className="text-[9px] font-black uppercase tracking-widest text-white/20 hover:text-white transition-colors"
           >
@@ -134,6 +149,7 @@ export default function NotificationsPage() {
           {["Tous", "Likes", "Réponses", "Système"].map((f) => (
             <button
               key={f}
+              type="button"
               onClick={() => setFilter(f)}
               className={`px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${
                 filter === f
@@ -170,7 +186,8 @@ export default function NotificationsPage() {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  className={`glass-card p-6 rounded-[2rem] border-white/5 flex items-center gap-6 group hover:bg-white/[0.02] transition-all ${!n.read ? "bg-white/[0.03] border-white/10" : ""}`}
+                  onClick={() => handleNotifClick(n.scoopId)}
+                  className={`glass-card p-6 rounded-[2rem] border-white/5 flex items-center gap-6 group hover:bg-white/[0.02] transition-all ${!n.read ? "bg-white/[0.03] border-white/10" : ""} ${n.scoopId ? "cursor-pointer" : ""}`}
                 >
                   <div className="w-12 h-12 rounded-full bg-white/5 border border-white/5 flex items-center justify-center shrink-0 relative">
                     {n.user ? (
@@ -210,7 +227,8 @@ export default function NotificationsPage() {
                       <div className="w-2 h-2 rounded-full bg-blue-500" />
                     )}
                     <button
-                      onClick={() => deleteNotif(n.id)}
+                      type="button"
+                      onClick={(e) => deleteNotif(e, n.id)}
                       className="p-2 rounded-lg hover:bg-red-500/10 text-white/20 hover:text-red-500 transition-all"
                     >
                       <Trash2 size={14} />

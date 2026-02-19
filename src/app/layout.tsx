@@ -5,6 +5,7 @@ import "./globals.css";
 import { usePathname } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { AuthProvider } from "@/context/AuthContext";
 import { ModalProvider } from "@/context/ModalContext";
 
 const geistSans = Geist({
@@ -23,12 +24,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const pathname = usePathname();
-  const isAppPage =
-    pathname === "/feed" ||
-    pathname === "/dashboard" ||
-    pathname === "/explore" ||
-    pathname === "/notifications" ||
-    pathname.startsWith("/admin");
+  const showHeaderFooter =
+    pathname === "/" ||
+    pathname === "/legal" ||
+    pathname === "/privacy" ||
+    pathname === "/support";
 
   return (
     <html lang="fr" className="dark" style={{ colorScheme: "dark" }}>
@@ -41,11 +41,13 @@ export default function RootLayout({
         </div>
 
         <div className="relative z-10 flex flex-col min-h-screen">
-          <ModalProvider>
-            {!isAppPage && <Header />}
-            <main className="flex-grow">{children}</main>
-            {!isAppPage && <Footer />}
-          </ModalProvider>
+          <AuthProvider>
+            <ModalProvider>
+              {showHeaderFooter && <Header />}
+              <main className="flex-grow">{children}</main>
+              {showHeaderFooter && <Footer />}
+            </ModalProvider>
+          </AuthProvider>
         </div>
       </body>
     </html>

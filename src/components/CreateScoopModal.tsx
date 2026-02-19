@@ -6,13 +6,16 @@ import {
   Globe,
   Hash,
   Image as ImageIcon,
+  Info,
   MapPin,
   Send,
   Smile,
   Sparkles,
+  WifiOff,
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useAuth } from "@/context/AuthContext";
 
 interface CreateScoopModalProps {
   isOpen: boolean;
@@ -39,6 +42,8 @@ export const CreateScoopModal = ({
   const [tagInput, setTagInput] = useState("");
   const [images, setImages] = useState<string[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const { canPublish, user: currentUser } = useAuth();
 
   // Close on ESC
   useEffect(() => {
@@ -76,6 +81,7 @@ export const CreateScoopModal = ({
   };
 
   const handlePublish = () => {
+    if (!canPublish) return;
     console.log("Publishing Scoop:", { content, campus, tags, images });
     // Reset and close
     setContent("");
@@ -116,9 +122,6 @@ export const CreateScoopModal = ({
                       <h2 className="text-lg font-black tracking-tight text-white uppercase">
                         Nouveau Scoop
                       </h2>
-                      <span className="px-2 py-0.5 rounded-md bg-gradient-to-r from-amber-400 to-orange-500 text-[8px] font-black text-black uppercase tracking-widest flex items-center gap-1">
-                        <Sparkles size={8} fill="currentColor" /> Premium
-                      </span>
                     </div>
                     <p className="text-[10px] font-bold text-white/30 uppercase tracking-[0.2em]">
                       Partagez avec la communauté
@@ -136,13 +139,36 @@ export const CreateScoopModal = ({
 
               {/* Body */}
               <div className="p-8 space-y-8">
+                {/* WiFi Warning for Students */}
+                {!canPublish && currentUser?.type === "STUDENT" && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex gap-4 items-center"
+                  >
+                    <div className="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center shrink-0">
+                      <WifiOff size={20} className="text-amber-500" />
+                    </div>
+                    <div className="space-y-1">
+                      <p className="text-xs font-black text-amber-500 uppercase tracking-widest">
+                        Zone restreinte
+                      </p>
+                      <p className="text-[10px] font-medium text-amber-500/60 leading-tight">
+                        En tant qu&apos;étudiant, vous devez être connecté au
+                        WiFi du campus MyDigitalSchool pour publier un scoop.
+                      </p>
+                    </div>
+                  </motion.div>
+                )}
+
                 {/* Content Area */}
                 <div className="flex gap-4">
                   <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-slate-800 to-slate-700 border border-white/10 flex items-center justify-center text-sm font-black text-white shrink-0">
-                    R
+                    {currentUser?.avatar || "R"}
                   </div>
                   <div className="flex-grow space-y-4">
                     <textarea
+                      autoFocus
                       value={content}
                       onChange={(e) => setContent(e.target.value)}
                       placeholder="Quoi de neuf aujourd'hui ?"
@@ -295,24 +321,35 @@ export const CreateScoopModal = ({
                 </div>
 
                 <div className="flex items-center gap-6">
-                  <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full border border-white/5 bg-white/5">
+                  <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full border border-white/5 bg-white/5 relative group/info">
                     <Globe size={14} className="text-green-500" />
                     <span className="text-[10px] font-black uppercase text-white/40 tracking-widest">
                       Public
                     </span>
+                    <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 px-3 py-2 rounded-xl bg-white text-black text-[9px] font-bold w-48 opacity-0 group-hover/info:opacity-100 transition-all pointer-events-none shadow-2xl">
+                      Visible par tous les membres de la communauté MDS.
+                    </div>
                   </div>
-                  <button
-                    type="button"
-                    disabled={!content.trim()}
-                    onClick={handlePublish}
-                    className={`flex items-center gap-3 px-8 py-3 rounded-full font-black text-xs uppercase tracking-[0.2em] transition-all ${
-                      content.trim()
-                        ? "bg-blue-600 text-white shadow-lg shadow-blue-500/20 hover:scale-105 active:scale-95"
-                        : "bg-white/5 text-white/10 cursor-not-allowed"
-                    }`}
-                  >
-                    Publier le Scoop <Send size={16} />
-                  </button>
+                  <div className="relative group/publish">
+                    <button
+                      type="button"
+                      disabled={!content.trim() || !canPublish}
+                      onClick={handlePublish}
+                      className={`flex items-center gap-3 px-8 py-3 rounded-full font-black text-xs uppercase tracking-[0.2em] transition-all ${
+                        content.trim() && canPublish
+                          ? "bg-blue-600 text-white shadow-lg shadow-blue-500/20 hover:scale-105 active:scale-95"
+                          : "bg-white/5 text-white/10 cursor-not-allowed"
+                      }`}
+                    >
+                      Publier le Scoop <Send size={16} />
+                    </button>
+                    {!canPublish && currentUser?.type === "STUDENT" && (
+                      <div className="absolute bottom-full right-0 mb-3 px-4 py-3 rounded-2xl bg-amber-500 text-black text-[10px] font-black uppercase tracking-widest w-64 opacity-0 group-hover/publish:opacity-100 transition-all pointer-events-none shadow-2xl flex items-center gap-3">
+                        <Info size={16} />
+                        WiFi MDS Requis
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             </motion.div>

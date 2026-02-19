@@ -3,19 +3,25 @@
 import { motion } from "framer-motion";
 import {
   Bell,
+  Calendar,
   ChevronLeft,
   ChevronRight,
   Home,
+  LayoutDashboard,
   Mail,
   Plus,
   Search,
   Settings,
   User,
+  Wifi,
+  WifiOff,
   Zap,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
 import { useModal } from "@/context/ModalContext";
+import { RoleBadge } from "./ui/RoleBadge";
 
 const LeftSidebar = ({
   isExpanded,
@@ -26,6 +32,10 @@ const LeftSidebar = ({
 }) => {
   const pathname = usePathname();
   const { openCreateScoop } = useModal();
+  const { user: currentUser, isMdsWifi, setWifiStatus } = useAuth();
+
+  const dashboardHref = currentUser?.type === "ADMIN" ? "/admin" : "/dashboard";
+
   const menuItems = [
     {
       icon: <Home size={22} />,
@@ -38,6 +48,18 @@ const LeftSidebar = ({
       label: "Explorer",
       href: "/explore",
       active: pathname === "/explore",
+    },
+    {
+      icon: <Calendar size={22} />,
+      label: "Événements",
+      href: "/events",
+      active: pathname === "/events",
+    },
+    {
+      icon: <LayoutDashboard size={22} />,
+      label: "Dashboard",
+      href: dashboardHref,
+      active: pathname === dashboardHref,
     },
     {
       icon: <Bell size={22} />,
@@ -101,15 +123,24 @@ const LeftSidebar = ({
             className={`flex items-center gap-3 min-h-[44px] w-full rounded-full hover:bg-white/5 cursor-pointer transition-all px-3 ${isExpanded ? "justify-start" : "justify-center"}`}
           >
             <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 to-purple-600 flex items-center justify-center font-black text-white shadow-lg shrink-0 border border-white/10">
-              R
+              {currentUser?.avatar || "R"}
             </div>
             {isExpanded && (
               <div className="flex flex-col overflow-hidden min-w-0">
-                <p className="text-[11px] font-black text-white uppercase tracking-tighter truncate">
-                  Rémi Moul
-                </p>
+                <div className="flex items-center gap-2">
+                  <p className="text-[11px] font-black text-white uppercase tracking-tighter truncate">
+                    {currentUser?.name || "User"}
+                  </p>
+                  {currentUser && (
+                    <RoleBadge
+                      role={currentUser.type}
+                      showIcon={false}
+                      className="px-1 py-0 scale-75 origin-left"
+                    />
+                  )}
+                </div>
                 <p className="text-[9px] font-bold text-white/30 truncate">
-                  remi.m@mds.fr
+                  {currentUser?.email || "user@mds.fr"}
                 </p>
               </div>
             )}
@@ -120,6 +151,14 @@ const LeftSidebar = ({
             type="button"
           >
             <Plus size={24} />
+          </button>
+          <button
+            onClick={() => setWifiStatus(!isMdsWifi)}
+            className={`w-10 h-10 flex items-center justify-center rounded-full transition-all shrink-0 ${isMdsWifi ? "text-green-500 bg-green-500/10" : "text-white/20 hover:bg-white/5"}`}
+            title={isMdsWifi ? "WiFi MDS Connecté" : "WiFi MDS Déconnecté"}
+            type="button"
+          >
+            {isMdsWifi ? <Wifi size={20} /> : <WifiOff size={20} />}
           </button>
           <button
             type="button"
