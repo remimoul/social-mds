@@ -22,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const pathname = usePathname();
-  const isAppPage = pathname === "/feed" || pathname === "/dashboard";
+  const isAppPage = pathname === "/feed" || pathname === "/dashboard" || pathname.startsWith("/admin");
 
   return (
     <html lang="fr" className="dark" style={{ colorScheme: 'dark' }}>
