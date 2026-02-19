@@ -8,7 +8,11 @@ interface MessageBubbleProps {
   isMe: boolean;
 }
 
-export const MessageBubble = ({ content, sentAt, isMe }: MessageBubbleProps) => {
+export const MessageBubble = ({
+  content,
+  sentAt,
+  isMe,
+}: MessageBubbleProps) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 10, scale: 0.95 }}
