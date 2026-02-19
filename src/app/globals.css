@@ -21,7 +21,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Glassmorphism Ultra-Fidélité */
 .glass-card {
   background: var(--glass-bg);
   backdrop-filter: blur(32px) saturate(200%);
@@ -29,25 +28,9 @@ body {
   border: 1px solid var(--glass-border);
   box-shadow: 
     0 25px 50px -12px rgba(0, 0, 0, 0.5),
-    inset 0 1px 1px var(--glass-reflection); /* Reflet d'arête interne */
+    inset 0 1px 1px var(--glass-reflection);
   position: relative;
   overflow: hidden;
-}
-
-/* Effet de brillance de surface */
-.glass-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 50%;
-  background: linear-gradient(
-    to bottom, 
-    rgba(255, 255, 255, 0.05) 0%, 
-    transparent 100%
-  );
-  pointer-events: none;
 }
 
 .glass-input {
@@ -57,14 +40,23 @@ body {
   @apply focus:ring-4 focus:ring-blue-500/10 focus:border-white/30 transition-all duration-300 outline-none;
 }
 
-.atmosphere-light {
+/* Studio Background Professional */
+.studio-light {
   position: fixed;
   width: 100vw;
   height: 100vh;
   z-index: -1;
   pointer-events: none;
   background: 
-    radial-gradient(circle at 10% 10%, rgba(59, 130, 246, 0.4) 0%, transparent 50%),
-    radial-gradient(circle at 90% 90%, rgba(139, 92, 246, 0.3) 0%, transparent 50%),
-    radial-gradient(circle at 50% 50%, rgba(2, 6, 23, 1) 0%, transparent 100%);
+    radial-gradient(circle at 20% 20%, rgba(30, 41, 59, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(15, 23, 42, 0.4) 0%, transparent 50%);
+}
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.02;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }

@@ -5,17 +5,18 @@ import { ArrowRight, MapPin, Shield, Compass } from "lucide-react";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 
-const GlassAtmosphere = () => {
+const StimulatingBackground = () => {
   return (
-    <div className="fixed inset-0 overflow-hidden -z-10 pointer-events-none bg-[#020617]">
+    <div className="fixed inset-0 overflow-hidden -z-10 pointer-events-none bg-[#02040a]">
+      {/* Deep Mesh Gradient - Saphir & Teal */}
       <motion.div 
         animate={{ 
           x: [-100, 100, -100],
           y: [-50, 150, -50],
           scale: [1, 1.2, 1],
         }}
-        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-        className="absolute top-0 left-0 w-[70vw] h-[70vw] bg-blue-600/20 blur-[120px] rounded-full" 
+        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+        className="absolute top-[-10%] left-[-10%] w-[80vw] h-[80vw] bg-blue-900/30 blur-[120px] rounded-full" 
       />
       <motion.div 
         animate={{ 
@@ -23,10 +24,22 @@ const GlassAtmosphere = () => {
           y: [150, -50, 150],
           scale: [1.2, 1, 1.2],
         }}
-        transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-        className="absolute bottom-0 right-0 w-[60vw] h-[60vw] bg-purple-600/20 blur-[120px] rounded-full" 
+        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+        className="absolute bottom-[-20%] right-[-10%] w-[70vw] h-[70vw] bg-teal-900/20 blur-[120px] rounded-full" 
       />
-      <div className="absolute inset-0 bg-[url('https://transparenttextures.com/patterns/carbon-fibre.png')] opacity-[0.03] mix-blend-overlay" />
+      
+      {/* Dynamic Light Streaks */}
+      <motion.div 
+        animate={{ 
+          opacity: [0.1, 0.3, 0.1],
+          scale: [0.8, 1.1, 0.8]
+        }}
+        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute top-1/4 left-1/3 w-[40vw] h-[40vw] bg-blue-500/10 blur-[100px] rounded-full" 
+      />
+
+      {/* Subtle Grain for Professional Finish */}
+      <div className="absolute inset-0 opacity-[0.02] mix-blend-overlay bg-[url('https://transparenttextures.com/patterns/asfalt-dark.png')]" />
     </div>
   );
 };
@@ -63,7 +76,7 @@ export default function Home() {
 
   return (
     <main className="relative min-h-screen flex flex-col items-center justify-center pt-20 pb-20 px-6 overflow-hidden">
-      <GlassAtmosphere />
+      <StimulatingBackground />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
@@ -100,14 +113,14 @@ export default function Home() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
-              className="flex flex-col sm:flex-row items-center lg:justify-start justify-center gap-3"
+              className="flex flex-col sm:flex-row items-center lg:justify-start justify-center gap-4"
             >
               {[
-                { icon: <MapPin size={14} />, text: "WiFi MDS Only" },
-                { icon: <Shield size={14} />, text: "IA Moderated" },
-                { icon: <Compass size={14} />, text: "Direct Access" },
+                { icon: <MapPin size={18} />, text: "WiFi MDS Only" },
+                { icon: <Shield size={18} />, text: "IA Moderated" },
+                { icon: <Compass size={18} />, text: "Direct Access" },
               ].map((item) => (
-                <div key={item.text} className="flex items-center gap-2 px-5 py-2.5 rounded-full glass-card text-[11px] font-black text-white/90 border-white/10 hover:bg-white/10 transition-all duration-500 group whitespace-nowrap">
+                <div key={item.text} className="flex items-center gap-3 px-7 py-4 rounded-full glass-card text-sm font-black text-white/90 border-white/10 hover:bg-white/10 transition-all duration-500 group whitespace-nowrap">
                   <span className="text-blue-400 group-hover:scale-110 transition-transform">{item.icon}</span>
                   {item.text}
                 </div>
@@ -115,7 +128,7 @@ export default function Home() {
             </motion.div>
           </div>
 
-          {/* Right Side: Portal - Compact Rounded Card */}
+          {/* Right Side: Portal */}
           <motion.div
             id="portal"
             initial={{ opacity: 0, scale: 0.95 }}
