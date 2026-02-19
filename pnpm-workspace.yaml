@@ -1,3 +1,7 @@
+packages:
+  - "."
+  - "back"
+
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
