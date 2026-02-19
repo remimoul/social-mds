@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { AuthProvider } from "@/context/AuthContext";
 import { ModalProvider } from "@/context/ModalContext";
+import { ToastProvider } from "@/context/ToastContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -42,11 +43,13 @@ export default function RootLayout({
 
         <div className="relative z-10 flex flex-col min-h-screen">
           <AuthProvider>
-            <ModalProvider>
-              {showHeaderFooter && <Header />}
-              <main className="flex-grow">{children}</main>
-              {showHeaderFooter && <Footer />}
-            </ModalProvider>
+            <ToastProvider>
+              <ModalProvider>
+                {showHeaderFooter && <Header />}
+                <main className="flex-grow">{children}</main>
+                {showHeaderFooter && <Footer />}
+              </ModalProvider>
+            </ToastProvider>
           </AuthProvider>
         </div>
       </body>

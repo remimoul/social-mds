@@ -15,7 +15,9 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { Tooltip } from "@/components/ui/Tooltip";
 import { useAuth } from "@/context/AuthContext";
+import { useToast } from "@/context/ToastContext";
 
 interface CreateScoopModalProps {
   isOpen: boolean;
@@ -43,6 +45,7 @@ export const CreateScoopModal = ({
   const [images, setImages] = useState<string[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const { showToast } = useToast();
   const { canPublish, user: currentUser } = useAuth();
 
   // Close on ESC
@@ -83,6 +86,7 @@ export const CreateScoopModal = ({
   const handlePublish = () => {
     if (!canPublish) return;
     console.log("Publishing Scoop:", { content, campus, tags, images });
+    showToast("Votre scoop a été publié avec succès !");
     // Reset and close
     setContent("");
     setTags([]);
@@ -163,9 +167,17 @@ export const CreateScoopModal = ({
 
                 {/* Content Area */}
                 <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-slate-800 to-slate-700 border border-white/10 flex items-center justify-center text-sm font-black text-white shrink-0">
-                    {currentUser?.avatar || "R"}
-                  </div>
+                  {!canPublish && currentUser?.type === "STUDENT" ? (
+                    <Tooltip content="WiFi MDS Requis">
+                      <div className="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center shrink-0 border border-amber-500/20 shadow-lg">
+                        <WifiOff size={18} className="text-amber-500" />
+                      </div>
+                    </Tooltip>
+                  ) : (
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-slate-800 to-slate-700 border border-white/10 flex items-center justify-center text-sm font-black text-white shrink-0">
+                      {currentUser?.avatar || "R"}
+                    </div>
+                  )}
                   <div className="flex-grow space-y-4">
                     <textarea
                       autoFocus
