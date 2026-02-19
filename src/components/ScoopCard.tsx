@@ -3,8 +3,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import {
   BarChart3,
+  Clock,
   Hash,
-  Heart,
   MapPin,
   MessageSquare,
   Repeat2,
@@ -14,11 +14,15 @@ import {
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
 import { MOCK_CHANNELS } from "@/lib/mockData";
+import { formatRelativeDate } from "@/lib/utils";
 import type { Comment, Scoop } from "@/types";
 import { FollowButton } from "./ui/FollowButton";
+import { LikeButton } from "./ui/LikeButton";
 import { RoleBadge } from "./ui/RoleBadge";
+import { ScoopMenu } from "./ui/ScoopMenu";
 import { ShareModal } from "./ui/ShareModal";
 
 interface ScoopCardProps {
@@ -31,6 +35,7 @@ export const ScoopCard = ({
   isDetailView = false,
 }: ScoopCardProps) => {
   const router = useRouter();
+  const { user: currentUser } = useAuth();
   const { showToast } = useToast();
   const [scoop, setScoop] = useState(initialScoop);
   const [showComments, setShowComments] = useState(isDetailView);
@@ -45,22 +50,11 @@ export const ScoopCard = ({
             role: "B2",
             content: "C'est clair ! On va enfin pouvoir bosser ☕️",
             time: "1m",
+            createdAt: new Date(Date.now() - 60000).toISOString(),
           },
         ]
       : [],
   );
-
-  const toggleLike = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setScoop((prev) => ({
-      ...prev,
-      hasLiked: !prev.hasLiked,
-      stats: {
-        ...prev.stats,
-        likes: prev.hasLiked ? prev.stats.likes - 1 : prev.stats.likes + 1,
-      },
-    }));
-  };
 
   const handleAddComment = () => {
     if (!commentText.trim()) return;
@@ -70,6 +64,7 @@ export const ScoopCard = ({
       role: "Me",
       content: commentText,
       time: "Maintenant",
+      createdAt: new Date().toISOString(),
     };
     setComments([newComment, ...comments]);
     setContentText("");
@@ -102,6 +97,8 @@ export const ScoopCard = ({
     ? MOCK_CHANNELS.find((c) => c.id === scoop.channelId)
     : null;
 
+  const isOwner = currentUser?.handle === scoop.user.handle;
+
   return (
     <>
       <motion.div
@@ -109,6 +106,8 @@ export const ScoopCard = ({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         onClick={handleCardClick}
+        role="article"
+        aria-label={`Scoop de ${scoop.user.name}`}
         className={`glass-card p-8 rounded-[2.5rem] border-white/10 shadow-2xl relative overflow-hidden group mb-8 ${
           !isDetailView
             ? "cursor-pointer hover:bg-white/[0.02] transition-colors"
@@ -143,15 +142,26 @@ export const ScoopCard = ({
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <FollowButton
-              size="sm"
-              username={scoop.user.name}
-              initialIsFollowing={false}
-            />
+            {!isOwner && (
+              <FollowButton
+                size="sm"
+                username={scoop.user.name}
+                initialIsFollowing={false}
+              />
+            )}
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-full glass-card border-white/10 text-[9px] font-black text-white/60 uppercase bg-white/5 shadow-none">
               <MapPin size={10} className="text-blue-500" />
               {scoop.campus}
             </div>
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-card border-white/10 text-[9px] font-black text-white/30 uppercase bg-white/5">
+              <Clock size={10} />
+              {formatRelativeDate(scoop.createdAt)}
+            </div>
+            <ScoopMenu
+              isOwner={isOwner}
+              authorName={scoop.user.name}
+              onShare={() => setIsShareModalOpen(true)}
+            />
           </div>
         </div>
         <p className="text-white/90 text-lg leading-relaxed mb-10 font-medium italic relative z-10 px-2">
@@ -177,6 +187,7 @@ export const ScoopCard = ({
                 e.stopPropagation();
                 setShowComments(!showComments);
               }}
+              aria-label={`${scoop.stats.comments} commentaires`}
               className={`flex items-center gap-2.5 transition-all hover:scale-110 ${showComments ? "text-blue-400" : "text-white/40 hover:text-blue-400"}`}
             >
               <MessageSquare size={20} />
@@ -186,27 +197,19 @@ export const ScoopCard = ({
             <button
               type="button"
               onClick={(e) => e.stopPropagation()}
+              aria-label="Partager ce scoop"
               className="flex items-center gap-2.5 text-white/40 hover:text-green-400 transition-all hover:scale-110"
             >
               <Repeat2 size={20} />
               <span className="text-sm font-black">5</span>
             </button>
-
-            <button
-              type="button"
-              onClick={toggleLike}
-              className={`flex items-center gap-2.5 transition-all hover:scale-110 ${scoop.hasLiked ? "text-pink-500" : "text-white/40 hover:text-pink-500"}`}
-            >
-              <motion.div
-                animate={scoop.hasLiked ? { scale: [1, 1.4, 1] } : {}}
-              >
-                <Heart
-                  size={20}
-                  fill={scoop.hasLiked ? "currentColor" : "none"}
-                />
-              </motion.div>
-              <span className="text-sm font-black">{scoop.stats.likes}</span>
-            </button>
+            <LikeButton
+              count={scoop.stats.likes}
+              initialLiked={scoop.hasLiked}
+              onClick={() => {
+                // Internal state is managed by LikeButton
+              }}
+            />
 
             <div className="hidden sm:flex items-center gap-2.5 text-white/20">
               <BarChart3 size={20} />
@@ -220,6 +223,7 @@ export const ScoopCard = ({
               e.stopPropagation();
               setIsShareModalOpen(true);
             }}
+            aria-label="Options de partage"
             className="text-white/20 hover:text-white transition-colors"
           >
             <Share2 size={18} />
@@ -269,7 +273,7 @@ export const ScoopCard = ({
                       <p className="text-[10px] font-black text-white/60">
                         {c.author} • {c.role}{" "}
                         <span className="text-white/20 ml-2 font-bold uppercase tracking-tighter">
-                          il y a {c.time}
+                          {formatRelativeDate(c.createdAt)}
                         </span>
                       </p>
                       <p className="text-xs text-white/80 leading-relaxed">

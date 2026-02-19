@@ -8,6 +8,7 @@ import { use, useState } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
 import { ScoopCard } from "@/components/ScoopCard";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { ReadingProgress } from "@/components/ui/ReadingProgress";
 import { INITIAL_SCOOPS } from "@/lib/mockData";
 
 export default function ScoopDetailPage({
@@ -39,6 +40,7 @@ export default function ScoopDetailPage({
 
   return (
     <MainLayout>
+      <ReadingProgress />
       <PageHeader title="Détails du Scoop" subtitle="Fil de discussion" />
 
       <div className="px-4 py-10">

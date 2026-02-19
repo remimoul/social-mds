@@ -94,6 +94,7 @@ export const INITIAL_SCOOPS: Scoop[] = [
     content:
       "La machine à café du 3ème est ENFIN réparée ! On va pouvoir survivre à ce lundi. Qui est chaud pour un café ? ☕️⚡️ #MDSLife",
     time: "2m",
+    createdAt: new Date(Date.now() - 120000).toISOString(),
     stats: { comments: 1, likes: 48 },
     campus: "Paris",
     channelId: "general",
@@ -112,6 +113,7 @@ export const INITIAL_SCOOPS: Scoop[] = [
     image:
       "https://images.unsplash.com/photo-1661956602116-aa6865609028?auto=format&fit=crop&q=80&w=1000",
     time: "15m",
+    createdAt: new Date(Date.now() - 900000).toISOString(),
     stats: { comments: 0, likes: 89 },
     campus: "Lyon",
     channelId: "tech",
@@ -128,6 +130,7 @@ export const INITIAL_SCOOPS: Scoop[] = [
     content:
       "N'oubliez pas de prendre vos places pour le Gala ! 🎟️🔥 Ça va être légendaire.",
     time: "1h",
+    createdAt: new Date(Date.now() - 3600000).toISOString(),
     stats: { comments: 12, likes: 156 },
     campus: "Toutes les villes",
     channelId: "bde-mds",

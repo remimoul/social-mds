@@ -16,7 +16,8 @@ export type Comment = {
   author: string;
   role: string;
   content: string;
-  time: string;
+  time: string; // Deprecated
+  createdAt: string;
 };
 
 export type Channel = {
@@ -49,7 +50,8 @@ export type Scoop = {
     type: UserRole;
   };
   content: string;
-  time: string;
+  time: string; // Deprecated, use createdAt
+  createdAt: string;
   stats: {
     comments: number;
     likes: number;

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Clock, Trash2 } from "lucide-react";
+import { formatRelativeDate } from "@/lib/utils";
 import { StatusBadge } from "./StatusBadge";
 
 type Post = {
@@ -29,7 +30,9 @@ export const PostCard = ({
       <div className="flex justify-between items-start mb-4 relative z-10">
         <StatusBadge status={post.status} />
         <button
+          type="button"
           onClick={() => onDelete(post.id)}
+          aria-label="Supprimer mon scoop"
           className="p-2 rounded-full hover:bg-red-500/10 text-white/20 hover:text-red-500 transition-all active:scale-90"
           title="Supprimer mon scoop"
         >
@@ -44,11 +47,7 @@ export const PostCard = ({
       <div className="flex items-center justify-between pt-4 border-t border-white/5 relative z-10">
         <div className="flex items-center gap-2 text-[10px] font-black text-white/20 uppercase tracking-widest">
           <Clock size={12} />
-          {new Date(post.createdAt).toLocaleDateString("fr-FR", {
-            day: "numeric",
-            month: "short",
-            year: "numeric",
-          })}
+          {formatRelativeDate(post.createdAt)}
         </div>
       </div>
     </motion.div>

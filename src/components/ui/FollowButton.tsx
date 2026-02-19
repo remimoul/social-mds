@@ -43,8 +43,12 @@ export const FollowButton = ({
 
   return (
     <button
+      type="button"
       onClick={handleFollow}
       disabled={isLoading}
+      aria-label={
+        isFollowing ? `Ne plus suivre ${username}` : `Suivre ${username}`
+      }
       className={cn(
         "relative flex items-center justify-center gap-2 rounded-full font-black uppercase tracking-widest transition-all overflow-hidden",
         isFollowing

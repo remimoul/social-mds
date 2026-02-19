@@ -16,12 +16,15 @@ import { MainLayout } from "@/components/layouts/MainLayout";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { PageHeader } from "@/components/ui/PageHeader";
 
+import { formatRelativeDate } from "@/lib/utils";
+
 type Notification = {
   id: string;
   type: "LIKE" | "COMMENT" | "FOLLOW" | "REPOST" | "SYSTEM";
   user?: { name: string; avatar: string };
   content: string;
-  time: string;
+  time: string; // Deprecated
+  createdAt: string;
   read: boolean;
   scoopId?: string;
 };
@@ -33,6 +36,7 @@ const MOCK_NOTIFS: Notification[] = [
     user: { name: "Sophie Dev", avatar: "S" },
     content: "a aimé votre scoop sur le TP Docker.",
     time: "2m",
+    createdAt: new Date(Date.now() - 120000).toISOString(),
     read: false,
     scoopId: "2",
   },
@@ -42,6 +46,7 @@ const MOCK_NOTIFS: Notification[] = [
     user: { name: "Marc BDE", avatar: "M" },
     content: "a commenté: 'On s'occupe de la machine à café !'",
     time: "15m",
+    createdAt: new Date(Date.now() - 900000).toISOString(),
     read: false,
     scoopId: "1",
   },
@@ -50,6 +55,7 @@ const MOCK_NOTIFS: Notification[] = [
     type: "SYSTEM",
     content: "Votre scoop a été validé par la modération.",
     time: "1h",
+    createdAt: new Date(Date.now() - 3600000).toISOString(),
     read: true,
     scoopId: "1",
   },
@@ -59,6 +65,7 @@ const MOCK_NOTIFS: Notification[] = [
     user: { name: "Julie Design", avatar: "J" },
     content: "commence à vous suivre.",
     time: "3h",
+    createdAt: new Date(Date.now() - 10800000).toISOString(),
     read: true,
   },
   {
@@ -67,6 +74,7 @@ const MOCK_NOTIFS: Notification[] = [
     user: { name: "Thomas Dev", avatar: "T" },
     content: "a partagé votre scoop.",
     time: "5h",
+    createdAt: new Date(Date.now() - 18000000).toISOString(),
     read: true,
     scoopId: "2",
   },
@@ -185,7 +193,7 @@ export default function NotificationsPage() {
                     </span>
                   </p>
                   <p className="text-[10px] font-black text-white/20 uppercase tracking-widest">
-                    {n.time} ago
+                    {formatRelativeDate(n.createdAt)}
                   </p>
                 </div>
 
@@ -196,6 +204,7 @@ export default function NotificationsPage() {
                   <button
                     type="button"
                     onClick={(e) => deleteNotif(e, n.id)}
+                    aria-label="Supprimer la notification"
                     className="p-2 rounded-lg hover:bg-red-500/10 text-white/20 hover:text-red-500 transition-all"
                   >
                     <Trash2 size={14} />
