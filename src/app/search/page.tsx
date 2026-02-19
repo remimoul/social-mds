@@ -15,39 +15,8 @@ import { MainLayout } from "@/components/layouts/MainLayout";
 import { ScoopCard } from "@/components/ScoopCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ScoopSkeleton, UserSkeleton } from "@/components/ui/Skeleton";
-import { INITIAL_SCOOPS } from "@/lib/mockData";
+import { INITIAL_SCOOPS, MOCK_USERS } from "@/lib/mockData";
 import type { Scoop } from "@/types";
-
-const MOCK_USERS = [
-  {
-    name: "Julie Design",
-    handle: "julie_dsgn",
-    avatar: "J",
-    role: "B3 Design",
-    campus: "Paris",
-  },
-  {
-    name: "Thomas Dev",
-    handle: "tom_code",
-    avatar: "T",
-    role: "M2 Tech",
-    campus: "Lyon",
-  },
-  {
-    name: "Emma Marketing",
-    handle: "emma_mkt",
-    avatar: "E",
-    role: "B2 Communication",
-    campus: "Bordeaux",
-  },
-  {
-    name: "Lucas Admin",
-    handle: "lucas_adm",
-    avatar: "L",
-    role: "Staff MDS",
-    campus: "Paris",
-  },
-];
 
 const SearchContent = () => {
   const router = useRouter();

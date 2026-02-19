@@ -11,7 +11,7 @@ import {
   UserX,
 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 // --- Types ---
 type FlaggedPost = {
@@ -59,37 +59,19 @@ export default function ModerationPage() {
   };
 
   return (
-    <div className="pl-40 pr-12 pb-20 pt-24">
-      <header className="mb-16 space-y-8">
-        <Link
-          href="/admin"
-          className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors group"
-        >
-          <ChevronLeft
-            size={16}
-            className="group-hover:-translate-x-1 transition-transform"
-          />
-          <span className="text-[10px] font-black uppercase tracking-[0.3em]">
-            Retour au Dashboard
-          </span>
-        </Link>
-
-        <div className="space-y-4">
+    <div className="space-y-16">
+      <PageHeader
+        title="Modération"
+        subtitle="File de décision"
+        action={
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-500 shadow-none">
             <ShieldAlert size={14} />
             <span className="text-[10px] font-black uppercase tracking-[0.3em]">
-              Urgent
+              {items.length} Urgents
             </span>
           </div>
-          <h1 className="text-5xl lg:text-7xl font-black tracking-tighter text-white uppercase leading-none">
-            File de <br />
-            <span className="font-light text-white/40">modération.</span>
-          </h1>
-          <p className="text-white/40 font-medium italic">
-            {items.length} scoops en attente de décision.
-          </p>
-        </div>
-      </header>
+        }
+      />
 
       <div className="space-y-6">
         <AnimatePresence mode="popLayout">

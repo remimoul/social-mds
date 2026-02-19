@@ -11,7 +11,8 @@ import {
   Trash2,
 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 export default function AdminSettingsPage() {
   const [bannedWords, setBannedWords] = useState([
@@ -47,34 +48,8 @@ export default function AdminSettingsPage() {
   };
 
   return (
-    <div className="pl-40 pr-12 pb-20 pt-24">
-      <header className="mb-16 space-y-8">
-        <Link
-          href="/admin"
-          className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors group"
-        >
-          <ChevronLeft
-            size={16}
-            className="group-hover:-translate-x-1 transition-transform"
-          />
-          <span className="text-[10px] font-black uppercase tracking-[0.3em]">
-            Retour au Dashboard
-          </span>
-        </Link>
-
-        <div className="space-y-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-500/10 border border-slate-500/20 text-slate-400 shadow-none">
-            <Settings size={14} />
-            <span className="text-[10px] font-black uppercase tracking-[0.3em]">
-              Configuration
-            </span>
-          </div>
-          <h1 className="text-5xl lg:text-7xl font-black tracking-tighter text-white uppercase leading-none">
-            Sécurité & <br />
-            <span className="font-light text-white/40">accès.</span>
-          </h1>
-        </div>
-      </header>
+    <div className="space-y-16">
+      <PageHeader title="Configuration" subtitle="Sécurité & Accès" />
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-12">
         {/* Section: Access Control (Mailing List) */}
@@ -96,12 +71,15 @@ export default function AdminSettingsPage() {
                 onChange={(e) => setNewEmail(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && addEmail()}
               />
-              <button
-                onClick={addEmail}
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-2.5 rounded-xl bg-white text-black hover:bg-blue-500 hover:text-white transition-all shadow-lg"
-              >
-                <Plus size={18} />
-              </button>
+              <div className="absolute right-2 top-1/2 -translate-y-1/2">
+                <Button
+                  onClick={addEmail}
+                  size="sm"
+                  variant="primary"
+                  className="w-10 h-10 p-0"
+                  icon={<Plus size={18} />}
+                />
+              </div>
             </div>
 
             <div className="space-y-2 max-h-[400px] overflow-y-auto no-scrollbar pr-2">
@@ -151,12 +129,15 @@ export default function AdminSettingsPage() {
                 onChange={(e) => setNewWord(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && addWord()}
               />
-              <button
-                onClick={addWord}
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-2.5 rounded-xl bg-white text-black hover:bg-amber-500 hover:text-white transition-all shadow-lg"
-              >
-                <Plus size={18} />
-              </button>
+              <div className="absolute right-2 top-1/2 -translate-y-1/2">
+                <Button
+                  onClick={addWord}
+                  size="sm"
+                  variant="primary"
+                  className="w-10 h-10 p-0"
+                  icon={<Plus size={18} />}
+                />
+              </div>
             </div>
 
             <div className="flex flex-wrap gap-3">

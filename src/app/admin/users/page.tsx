@@ -12,7 +12,8 @@ import {
   Users,
 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 const MOCK_USERS = [
   {
@@ -74,45 +75,25 @@ export default function UsersManagementPage() {
   };
 
   return (
-    <div className="pl-40 pr-12 pb-20 pt-24">
-      <header className="mb-16 space-y-8">
-        <Link
-          href="/admin"
-          className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors group"
-        >
-          <ChevronLeft
-            size={16}
-            className="group-hover:-translate-x-1 transition-transform"
-          />
-          <span className="text-[10px] font-black uppercase tracking-[0.3em]">
-            Retour au Dashboard
-          </span>
-        </Link>
-
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-500 shadow-none">
-              <Users size={14} />
-              <span className="text-[10px] font-black uppercase tracking-[0.3em]">
-                Communauté
-              </span>
-            </div>
-            <h1 className="text-5xl lg:text-7xl font-black tracking-tighter text-white uppercase leading-none">
-              Gestion <br />
-              <span className="font-light text-white/40">membres.</span>
-            </h1>
-          </div>
-
+    <div className="space-y-16">
+      <PageHeader
+        title="Communauté"
+        subtitle="Gestion des membres"
+        action={
           <div className="flex gap-4">
-            <button className="flex items-center gap-2 px-6 py-3 rounded-full glass-card border-white/10 text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-white transition-all">
-              <Download size={14} /> Export CSV
-            </button>
-            <button className="flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-[10px] font-black uppercase tracking-widest hover:bg-zinc-200 transition-all">
-              <UserCheck size={14} /> Inviter VIP
-            </button>
+            <Button variant="glass" size="sm" icon={<Download size={14} />}>
+              Export CSV
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              icon={<UserCheck size={14} />}
+            >
+              Inviter VIP
+            </Button>
           </div>
-        </div>
-      </header>
+        }
+      />
 
       {/* Toolbar */}
       <div className="flex flex-col md:flex-row gap-4 mb-8">
