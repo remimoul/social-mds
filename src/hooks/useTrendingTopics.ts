@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export type TopicStat = {
   topic: string;
@@ -19,10 +19,10 @@ export function useTrendingTopics() {
         if (!response.ok) throw new Error("Failed to fetch");
         const data = await response.json();
         setTopics(data);
-      } catch (err) {
+      } catch (_err) {
         // Fallback to empty if you want to see the "Warm message"
-        // setTopics([]); 
-        
+        // setTopics([]);
+
         // Default mock for development visibility
         setTopics([
           { topic: "MDSLife", count: 1240, trend: "UP" },

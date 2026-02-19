@@ -1,14 +1,16 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { TrendingUp, Hash, ArrowUpRight, ArrowDownRight, Minus } from "lucide-react";
-import { useTrendingTopics, TopicStat } from "@/hooks/useTrendingTopics";
+import { ArrowDownRight, ArrowUpRight, Minus, TrendingUp } from "lucide-react";
+import { type TopicStat, useTrendingTopics } from "@/hooks/useTrendingTopics";
 
 const TrendIcon = ({ trend }: { trend: TopicStat["trend"] }) => {
   switch (trend) {
-    case "UP": return <ArrowUpRight size={12} className="text-green-400" />;
-    case "DOWN": return <ArrowDownRight size={12} className="text-red-400" />;
-    default: return <Minus size={12} className="text-white/20" />;
+    case "UP":
+      return <ArrowUpRight size={12} className="text-green-400" />;
+    case "DOWN":
+      return <ArrowDownRight size={12} className="text-red-400" />;
+    default:
+      return <Minus size={12} className="text-white/20" />;
   }
 };
 
@@ -19,7 +21,9 @@ export const TrendingSidebar = () => {
     <div className="glass-card p-8 rounded-[3rem] border-white/10 space-y-6">
       <div className="flex items-center gap-3">
         <TrendingUp className="text-blue-500" size={18} />
-        <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-white">Sujets Brûlants</h4>
+        <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-white">
+          Sujets Brûlants
+        </h4>
       </div>
 
       <div className="space-y-2">
@@ -35,12 +39,13 @@ export const TrendingSidebar = () => {
               <Zap size={20} className="text-blue-400 opacity-50" />
             </div>
             <p className="text-sm font-medium text-white/60 italic leading-relaxed">
-              C&apos;est le calme avant le scoop... Soyez le premier à faire vibrer le campus ! 🚀
+              C&apos;est le calme avant le scoop... Soyez le premier à faire
+              vibrer le campus ! 🚀
             </p>
           </div>
         ) : (
           topics.map((topic) => (
-            <button 
+            <button
               key={topic.topic}
               className="flex items-center justify-between w-full p-3 rounded-2xl hover:bg-white/5 border border-transparent transition-all group text-left"
             >
