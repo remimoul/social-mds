@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Trash2, Clock, MapPin } from "lucide-react";
+import { Clock, Trash2 } from "lucide-react";
 import { StatusBadge } from "./StatusBadge";
 
 type Post = {

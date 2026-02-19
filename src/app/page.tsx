@@ -1,41 +1,41 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, MapPin, Shield, Compass } from "lucide-react";
-import { useState, useEffect } from "react";
+import { ArrowRight, Compass, MapPin, Shield } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 const StimulatingBackground = () => {
   return (
     <div className="fixed inset-0 overflow-hidden -z-10 pointer-events-none bg-[#02040a]">
       {/* Deep Mesh Gradient - Saphir & Teal */}
-      <motion.div 
-        animate={{ 
+      <motion.div
+        animate={{
           x: [-100, 100, -100],
           y: [-50, 150, -50],
           scale: [1, 1.2, 1],
         }}
         transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-        className="absolute top-[-10%] left-[-10%] w-[80vw] h-[80vw] bg-blue-900/30 blur-[120px] rounded-full" 
+        className="absolute top-[-10%] left-[-10%] w-[80vw] h-[80vw] bg-blue-900/30 blur-[120px] rounded-full"
       />
-      <motion.div 
-        animate={{ 
+      <motion.div
+        animate={{
           x: [100, -150, 100],
           y: [150, -50, 150],
           scale: [1.2, 1, 1.2],
         }}
         transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-        className="absolute bottom-[-20%] right-[-10%] w-[70vw] h-[70vw] bg-teal-900/20 blur-[120px] rounded-full" 
+        className="absolute bottom-[-20%] right-[-10%] w-[70vw] h-[70vw] bg-teal-900/20 blur-[120px] rounded-full"
       />
-      
+
       {/* Dynamic Light Streaks */}
-      <motion.div 
-        animate={{ 
+      <motion.div
+        animate={{
           opacity: [0.1, 0.3, 0.1],
-          scale: [0.8, 1.1, 0.8]
+          scale: [0.8, 1.1, 0.8],
         }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/4 left-1/3 w-[40vw] h-[40vw] bg-blue-500/10 blur-[100px] rounded-full" 
+        className="absolute top-1/4 left-1/3 w-[40vw] h-[40vw] bg-blue-500/10 blur-[100px] rounded-full"
       />
 
       {/* Subtle Grain for Professional Finish */}
@@ -52,7 +52,7 @@ export default function Home() {
     let currentText = "";
     let index = 0;
     let isDeleting = false;
-    
+
     const type = () => {
       const speed = isDeleting ? 50 : 100;
       if (!isDeleting && index < fullText.length) {
@@ -80,7 +80,6 @@ export default function Home() {
 
       <div className="relative z-10 w-full max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
-          
           {/* Left Side: Hero */}
           <div className="space-y-8 text-center lg:text-left">
             <motion.div
@@ -97,14 +96,17 @@ export default function Home() {
                   Campus Live Scoop
                 </span>
               </div>
-              
+
               <h1 className="text-6xl lg:text-[7rem] font-black tracking-tighter leading-[0.8] mb-8 text-white">
                 Le campus, <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white/40 to-white/10 font-light italic">sans filtre.</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white/40 to-white/10 font-light italic">
+                  sans filtre.
+                </span>
               </h1>
-              
+
               <p className="text-white/60 text-lg max-w-lg mx-auto lg:mx-0 leading-relaxed font-medium">
-                L&apos;endroit où tout se partage, des scoops aux bons plans, rien que pour nous à la MDS.
+                L&apos;endroit où tout se partage, des scoops aux bons plans,
+                rien que pour nous à la MDS.
               </p>
             </motion.div>
 
@@ -120,8 +122,13 @@ export default function Home() {
                 { icon: <Shield size={18} />, text: "IA Moderated" },
                 { icon: <Compass size={18} />, text: "Direct Access" },
               ].map((item) => (
-                <div key={item.text} className="flex items-center gap-3 px-7 py-4 rounded-full glass-card text-sm font-black text-white/90 border-white/10 hover:bg-white/10 transition-all duration-500 group whitespace-nowrap">
-                  <span className="text-blue-400 group-hover:scale-110 transition-transform">{item.icon}</span>
+                <div
+                  key={item.text}
+                  className="flex items-center gap-3 px-7 py-4 rounded-full glass-card text-sm font-black text-white/90 border-white/10 hover:bg-white/10 transition-all duration-500 group whitespace-nowrap"
+                >
+                  <span className="text-blue-400 group-hover:scale-110 transition-transform">
+                    {item.icon}
+                  </span>
                   {item.text}
                 </div>
               ))}
@@ -139,11 +146,18 @@ export default function Home() {
             <div className="glass-card p-10 lg:p-12 rounded-[60px] max-w-sm mx-auto relative overflow-hidden group shadow-2xl border-white/20">
               <div className="relative z-10 space-y-8">
                 <div className="space-y-1 text-center">
-                  <h2 className="text-3xl font-black text-white tracking-tight">Accès Réseau</h2>
-                  <p className="text-white/40 text-[11px] font-medium italic">Email académique requis</p>
+                  <h2 className="text-3xl font-black text-white tracking-tight">
+                    Accès Réseau
+                  </h2>
+                  <p className="text-white/40 text-[11px] font-medium italic">
+                    Email académique requis
+                  </p>
                 </div>
 
-                <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+                <form
+                  className="space-y-5"
+                  onSubmit={(e) => e.preventDefault()}
+                >
                   <input
                     type="email"
                     placeholder={placeholder}
@@ -156,12 +170,20 @@ export default function Home() {
                     className="group w-full rounded-full bg-white text-[#020617] font-black py-3.5 transition-all hover:scale-[1.02] active:scale-[0.98] shadow-xl flex items-center justify-center gap-3 text-xs uppercase tracking-widest"
                   >
                     Entrer dans le Scoop
-                    <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight
+                      size={16}
+                      className="group-hover:translate-x-1 transition-transform"
+                    />
                   </button>
                 </form>
 
                 <div className="pt-4 border-t border-white/5 flex justify-center">
-                  <Link href="/legal" className="text-[9px] font-black uppercase tracking-[0.2em] text-white/30 hover:text-blue-400 transition-colors underline underline-offset-8 decoration-white/10">Conditions d&apos;utilisation</Link>
+                  <Link
+                    href="/legal"
+                    className="text-[9px] font-black uppercase tracking-[0.2em] text-white/30 hover:text-blue-400 transition-colors underline underline-offset-8 decoration-white/10"
+                  >
+                    Conditions d&apos;utilisation
+                  </Link>
                 </div>
               </div>
             </div>

@@ -26,7 +26,7 @@ export const StatusBadge = ({ status }: { status: Status }) => {
     <span
       className={cn(
         "px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest border shadow-sm",
-        classes
+        classes,
       )}
     >
       {label}
