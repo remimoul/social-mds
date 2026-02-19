@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { TrendingUp, Hash, ArrowUpRight, ArrowDownRight, Minus } from "lucide-react";
+import { TrendingUp, Hash, ArrowUpRight, ArrowDownRight, Minus, Zap } from "lucide-react";
 import { useTrendingTopics, TopicStat } from "@/hooks/useTrendingTopics";
 
 const TrendIcon = ({ trend }: { trend: TopicStat["trend"] }) => {
