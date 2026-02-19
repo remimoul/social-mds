@@ -1,11 +1,19 @@
 "use client";
 
 import { AnimatePresence } from "framer-motion";
-import { ChevronLeft, LayoutDashboard, Loader2, Sparkles } from "lucide-react";
+import {
+  ChevronLeft,
+  LayoutDashboard,
+  Loader2,
+  MessageSquare,
+  Sparkles,
+} from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { PostCard } from "@/components/dashboard/PostCard";
 import LeftSidebar from "@/components/LeftSidebar";
+import { EmptyState } from "@/components/ui/EmptyState";
 
 type Post = {
   id: string;
@@ -39,6 +47,7 @@ const MOCK_MY_POSTS: Post[] = [
 ];
 
 export default function DashboardPage() {
+  const router = useRouter();
   const [posts, setPosts] = useState<Post[]>(MOCK_MY_POSTS);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isLoading, _setIsLoading] = useState(false);
@@ -110,17 +119,13 @@ export default function DashboardPage() {
             </p>
           </div>
         ) : posts.length === 0 ? (
-          <div className="py-24 text-center glass-card rounded-[3rem] border-white/5 border-dashed bg-white/5">
-            <p className="text-white/40 font-medium italic mb-8">
-              Aucun scoop à l&apos;horizon.
-            </p>
-            <Link
-              href="/feed"
-              className="px-8 py-4 rounded-full bg-white text-black font-black text-[10px] uppercase tracking-widest hover:scale-105 transition-transform inline-block shadow-2xl"
-            >
-              Lancer mon premier scoop
-            </Link>
-          </div>
+          <EmptyState
+            icon={MessageSquare}
+            title="Aucun scoop à l'horizon"
+            description="C'est le moment idéal pour partager ta première info exclusive avec le campus !"
+            actionLabel="Lancer mon premier scoop"
+            onAction={() => router.push("/feed")}
+          />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <AnimatePresence mode="popLayout">

@@ -8,12 +8,14 @@ import {
   MapPin,
   RefreshCw,
   Smile,
+  WifiOff,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import LeftSidebar from "@/components/LeftSidebar";
 import { RightPanel } from "@/components/RightPanel";
 import { ScoopCard } from "@/components/ScoopCard";
 import { ScoopSkeleton } from "@/components/ui/Skeleton";
+import { Tooltip } from "@/components/ui/Tooltip";
 import { useAuth } from "@/context/AuthContext";
 import { INITIAL_SCOOPS } from "@/lib/mockData";
 
@@ -26,13 +28,45 @@ export default function FeedPage() {
   const [isTyping, setIsTyping] = useState(false);
   const [activeFilter, setActiveFilter] = useState("Récent");
   const [content, setContent] = useState("");
+  const [scoops, setScoops] = useState(INITIAL_SCOOPS);
+  const [isFetchingMore, setIsFetchingMore] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const observerRef = useRef<IntersectionObserver | null>(null);
+  const loadMoreRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // Simulate initial loading
     const timer = setTimeout(() => setIsLoading(false), 1500);
     return () => clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    if (isLoading || isFetchingMore) return;
+
+    observerRef.current = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        loadMoreScoops();
+      }
+    });
+
+    if (loadMoreRef.current) {
+      observerRef.current.observe(loadMoreRef.current);
+    }
+
+    return () => observerRef.current?.disconnect();
+  }, [isLoading, isFetchingMore, scoops]);
+
+  const loadMoreScoops = () => {
+    setIsFetchingMore(true);
+    setTimeout(() => {
+      const moreScoops = INITIAL_SCOOPS.map((s) => ({
+        ...s,
+        id: `${s.id}-${Date.now()}-${Math.random()}`,
+      }));
+      setScoops((prev) => [...prev, ...moreScoops]);
+      setIsFetchingMore(false);
+    }, 1000);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -104,9 +138,17 @@ export default function FeedPage() {
             className={`glass-card mb-12 overflow-hidden transition-all duration-500 mx-auto ${isTyping ? "rounded-[2rem] p-6 max-w-xl" : "rounded-full p-3 px-5 max-w-lg hover:bg-white/5"} ${!canPublish && currentUser?.type === "STUDENT" ? "opacity-60 grayscale-[0.5]" : ""}`}
           >
             <div className="flex gap-3 items-center">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-slate-700 to-slate-800 flex items-center justify-center font-black text-white text-[10px] shrink-0 border border-white/10 shadow-lg">
-                {currentUser?.avatar || "R"}
-              </div>
+              {!canPublish && currentUser?.type === "STUDENT" ? (
+                <Tooltip content="WiFi MDS Requis">
+                  <div className="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center shrink-0 border border-amber-500/20 shadow-lg">
+                    <WifiOff size={14} className="text-amber-500" />
+                  </div>
+                </Tooltip>
+              ) : (
+                <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-slate-700 to-slate-800 flex items-center justify-center font-black text-white text-[10px] shrink-0 border border-white/10 shadow-lg">
+                  {currentUser?.avatar || "R"}
+                </div>
+              )}
               <div className="flex-grow">
                 <textarea
                   ref={textareaRef}
@@ -186,9 +228,21 @@ export default function FeedPage() {
                 <ScoopSkeleton />
               </>
             ) : (
-              INITIAL_SCOOPS.map((scoop) => (
-                <ScoopCard key={scoop.id} scoop={scoop} />
-              ))
+              scoops.map((scoop) => <ScoopCard key={scoop.id} scoop={scoop} />)
+            )}
+          </div>
+
+          <div
+            ref={loadMoreRef}
+            className="h-10 w-full flex items-center justify-center mt-8"
+          >
+            {isFetchingMore && (
+              <div className="flex items-center gap-3">
+                <div className="w-5 h-5 border-2 border-blue-500/20 border-t-blue-500 rounded-full animate-spin" />
+                <p className="text-[10px] font-black uppercase tracking-widest text-white/20">
+                  Chargement des scoops...
+                </p>
+              </div>
             )}
           </div>
 

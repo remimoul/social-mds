@@ -14,6 +14,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import LeftSidebar from "@/components/LeftSidebar";
+import { EmptyState } from "@/components/ui/EmptyState";
 
 type Notification = {
   id: string;
@@ -165,19 +166,11 @@ export default function NotificationsPage() {
         <div className="space-y-4">
           <AnimatePresence mode="popLayout">
             {notifs.length === 0 ? (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="py-32 text-center glass-card rounded-[3rem] border-white/5 border-dashed"
-              >
-                <CheckCircle2
-                  className="mx-auto text-white/10 mb-4"
-                  size={48}
-                />
-                <p className="text-white/20 font-bold uppercase tracking-widest">
-                  Aucune notification
-                </p>
-              </motion.div>
+              <EmptyState
+                icon={Bell}
+                title="Silence radio"
+                description="Aucune nouvelle alerte pour le moment. Reste à l'affût des derniers scoops !"
+              />
             ) : (
               notifs.map((n) => (
                 <motion.div
