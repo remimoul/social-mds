@@ -1,52 +1,84 @@
 package com.mds.social.controller;
 
-import com.mds.social.dto.AdminStatsResponse;
 import com.mds.social.model.AuthorizedEmail;
 import com.mds.social.model.BannedWord;
-import com.mds.social.repository.AuthorizedEmailRepository;
+import com.mds.social.model.Post;
+import com.mds.social.model.PostStatus;
 import com.mds.social.repository.BannedWordRepository;
-import com.mds.social.service.AdminService;
-import lombok.RequiredArgsConstructor;
+import com.mds.social.repository.PostRepository;
+import com.mds.social.service.MailingListService;
+import com.mds.social.service.StatsService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/admin")
-@RequiredArgsConstructor
+@PreAuthorize("hasRole('ADMIN')")
 public class AdminController {
-    private final AdminService adminService;
-    private final AuthorizedEmailRepository authorizedEmailRepository;
+
+    private final MailingListService mailingListService;
     private final BannedWordRepository bannedWordRepository;
+    private final PostRepository postRepository;
+    private final StatsService statsService;
 
-    @GetMapping("/stats")
-    public AdminStatsResponse getStats() {
-        return adminService.getStats();
+    public AdminController(MailingListService mailingListService, 
+                           BannedWordRepository bannedWordRepository, 
+                           PostRepository postRepository, 
+                           StatsService statsService) {
+        this.mailingListService = mailingListService;
+        this.bannedWordRepository = bannedWordRepository;
+        this.postRepository = postRepository;
+        this.statsService = statsService;
     }
 
-    // --- Access Control (Mailing List) ---
-    @GetMapping("/mailing-list")
-    public List<AuthorizedEmail> getMailingList() {
-        return authorizedEmailRepository.findAll();
-    }
-
+    // --- Mailing List Management ---
     @PostMapping("/mailing-list")
-    public AuthorizedEmail addToMailingList(@RequestBody AuthorizedEmail email) {
-        return authorizedEmailRepository.save(email);
+    public AuthorizedEmail addAuthorizedEmail(@RequestParam String email, 
+                                            @RequestParam(defaultValue = "false") boolean isVip,
+                                            @RequestParam(defaultValue = "false") boolean isAdmin) {
+        return mailingListService.authorizeEmail(email, isVip, isAdmin);
     }
 
-    @DeleteMapping("/mailing-list/{email}")
-    public void removeFromMailingList(@PathVariable String email) {
-        authorizedEmailRepository.deleteById(email);
+    // --- Banned Words Management ---
+    @PostMapping("/banned-words")
+    public BannedWord addBannedWord(@RequestParam String word) {
+        return bannedWordRepository.save(BannedWord.builder().word(word.toLowerCase()).build());
     }
 
-    // --- Safety Filters (Banned Words) ---
     @GetMapping("/banned-words")
     public List<BannedWord> getBannedWords() {
         return bannedWordRepository.findAll();
     }
 
-    @PostMapping("/banned-words")
-    public BannedWord addBannedWord(@RequestBody BannedWord word) {
-        return bannedWordRepository.save(word);
+    // --- Moderation Hub ---
+    @GetMapping("/moderation/pending")
+    public List<Post> getPendingPosts() {
+        return postRepository.findAllByStatusOrderByCreatedAtDesc(PostStatus.PENDING_MODERATION);
+    }
+
+    @PatchMapping("/moderation/posts/{id}")
+    public ResponseEntity<Post> updatePostStatus(@PathVariable UUID id, @RequestParam PostStatus status) {
+        return postRepository.findById(id)
+                .map(post -> {
+                    post.setStatus(status);
+                    return ResponseEntity.ok(postRepository.save(post));
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    // --- Analytics ---
+    @GetMapping("/stats")
+    public Map<String, Object> getPlatformStats() {
+        Map<String, Object> stats = new HashMap<>();
+        stats.put("totalPosts", postRepository.count());
+        stats.put("flaggedContentRatio", postRepository.count() > 0 ? (double) postRepository.findAllByStatusOrderByCreatedAtDesc(PostStatus.PENDING_MODERATION).size() / postRepository.count() : 0);
+        stats.put("trendingTopics", statsService.getTrendingTopics());
+        return stats;
     }
 }

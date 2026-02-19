@@ -1,32 +1,77 @@
 package com.mds.social.service;
 
 import com.mds.social.model.Post;
+import com.mds.social.model.PostStatus;
+import com.mds.social.model.Role;
 import com.mds.social.model.User;
 import com.mds.social.repository.PostRepository;
-import com.mds.social.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
 public class PostService {
-    private final PostRepository postRepository;
-    private final UserRepository userRepository;
 
-    public List<Post> getMyPosts(UUID userId) {
-        return postRepository.findAllByAuthorIdOrderByCreatedAtDesc(userId);
+    private final PostRepository postRepository;
+    private final ModerationService moderationService;
+
+    @Value("${mds.wifi.ip.prefix:10.0.}")
+    private String mdsWifiIpPrefix;
+
+    public PostService(PostRepository postRepository, ModerationService moderationService) {
+        this.postRepository = postRepository;
+        this.moderationService = moderationService;
     }
 
-    public Post savePost(Post post, UUID userId) {
-        User author = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
-        post.setAuthor(author);
+    /**
+     * Creates a new post with role-based and location-based restrictions.
+     * @param user The user creating the post.
+     * @param content The content of the post.
+     * @param ipAddress The source IP address.
+     * @return The created post or exception if unauthorized.
+     */
+    @Transactional
+    public Post createPost(User user, String content, String ipAddress) {
+        // Issue #4: Students (SIMPLE) can only post from school WiFi
+        if (user.getRole() == Role.SIMPLE) {
+            if (ipAddress == null || !ipAddress.startsWith(mdsWifiIpPrefix)) {
+                throw new SecurityException("Students can only post from MyDigitalSchool WiFi.");
+            }
+        }
+
+        // Issue #5: Modération IA (Content filtering)
+        PostStatus status = PostStatus.VISIBLE;
+        if (!moderationService.isSafeContent(content)) {
+            status = PostStatus.PENDING_MODERATION;
+        }
+        
+        Post post = Post.builder()
+                .author(user)
+                .content(content)
+                .ipAddress(ipAddress)
+                .status(status)
+                .build();
+
         return postRepository.save(post);
     }
 
-    public void deletePost(UUID postId) {
-        postRepository.deleteById(postId);
+    /**
+     * Gets all visible posts for the global feed.
+     * @return List of posts.
+     */
+    public List<Post> getGlobalFeed() {
+        return postRepository.findAllByStatusOrderByCreatedAtDesc(PostStatus.VISIBLE);
+    }
+
+    /**
+     * Gets all posts by a specific user (Issue #17).
+     * @param userId The user's ID.
+     * @return List of posts.
+     */
+    public List<Post> getUserPosts(UUID userId) {
+        return postRepository.findByAuthorIdOrderByCreatedAtDesc(userId);
     }
 }
