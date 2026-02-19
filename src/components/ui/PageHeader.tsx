@@ -3,6 +3,7 @@
 import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { Breadcrumbs } from "./Breadcrumbs";
 
 interface PageHeaderProps {
   title: string;
@@ -34,12 +35,14 @@ export const PageHeader = ({
       )}
     >
       <div className="px-8 py-8 space-y-6">
+        <Breadcrumbs />
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-6">
             {showBackButton && (
               <button
                 type="button"
                 onClick={() => router.back()}
+                aria-label="Retour à la page précédente"
                 className="w-10 h-10 rounded-full glass-card border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:bg-white/5 transition-all shrink-0"
               >
                 <ChevronLeft size={20} />

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
+import { FollowButton } from "@/components/ui/FollowButton";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ScoopSkeleton, UserSkeleton } from "@/components/ui/Skeleton";
 
@@ -198,12 +199,11 @@ export default function ExplorePage() {
                         </p>
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      className="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[8px] font-black uppercase tracking-widest text-white hover:bg-white hover:text-black transition-all"
-                    >
-                      Suivre
-                    </button>
+                    <FollowButton
+                      size="sm"
+                      username={user.name}
+                      initialIsFollowing={false}
+                    />
                   </div>
                 ))
               )}

@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/Button";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
@@ -113,6 +114,9 @@ export const CreateScoopModal = ({
               initial={{ scale: 0.9, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="modal-title"
               className="w-full max-w-2xl glass-card rounded-[3rem] border-white/10 shadow-[0_0_100px_rgba(37,99,235,0.2)] overflow-hidden pointer-events-auto bg-[#020617]/90"
             >
               {/* Header */}
@@ -123,7 +127,10 @@ export const CreateScoopModal = ({
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h2 className="text-lg font-black tracking-tight text-white uppercase">
+                      <h2
+                        id="modal-title"
+                        className="text-lg font-black tracking-tight text-white uppercase"
+                      >
                         Nouveau Scoop
                       </h2>
                     </div>
@@ -135,6 +142,7 @@ export const CreateScoopModal = ({
                 <button
                   type="button"
                   onClick={onClose}
+                  aria-label="Fermer la modale"
                   className="w-10 h-10 rounded-full flex items-center justify-center text-white/20 hover:text-white hover:bg-white/5 transition-all"
                 >
                   <X size={20} />
@@ -296,6 +304,7 @@ export const CreateScoopModal = ({
                         <button
                           type="button"
                           onClick={() => removeTag(tag)}
+                          aria-label={`Supprimer le tag ${tag}`}
                           className="text-blue-400/40 hover:text-blue-400 transition-colors"
                         >
                           <X size={12} />
@@ -312,6 +321,7 @@ export const CreateScoopModal = ({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
+                    aria-label="Ajouter une image"
                     className="w-10 h-10 rounded-xl flex items-center justify-center text-white/20 hover:text-blue-400 hover:bg-blue-400/10 transition-all"
                     title="Ajouter une image"
                   >
@@ -319,6 +329,7 @@ export const CreateScoopModal = ({
                   </button>
                   <button
                     type="button"
+                    aria-label="Ajouter un emoji"
                     className="w-10 h-10 rounded-xl flex items-center justify-center text-white/20 hover:text-yellow-400 hover:bg-yellow-400/10 transition-all"
                   >
                     <Smile size={20} />
@@ -343,18 +354,15 @@ export const CreateScoopModal = ({
                     </div>
                   </div>
                   <div className="relative group/publish">
-                    <button
-                      type="button"
+                    <Button
+                      variant="secondary"
                       disabled={!content.trim() || !canPublish}
                       onClick={handlePublish}
-                      className={`flex items-center gap-3 px-8 py-3 rounded-full font-black text-xs uppercase tracking-[0.2em] transition-all ${
-                        content.trim() && canPublish
-                          ? "bg-blue-600 text-white shadow-lg shadow-blue-500/20 hover:scale-105 active:scale-95"
-                          : "bg-white/5 text-white/10 cursor-not-allowed"
-                      }`}
+                      className="px-8"
+                      icon={<Send size={16} />}
                     >
-                      Publier le Scoop <Send size={16} />
-                    </button>
+                      Publier le Scoop
+                    </Button>
                     {!canPublish && currentUser?.type === "STUDENT" && (
                       <div className="absolute bottom-full right-0 mb-3 px-4 py-3 rounded-2xl bg-amber-500 text-black text-[10px] font-black uppercase tracking-widest w-64 opacity-0 group-hover/publish:opacity-100 transition-all pointer-events-none shadow-2xl flex items-center gap-3">
                         <Info size={16} />

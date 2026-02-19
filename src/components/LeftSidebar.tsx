@@ -105,6 +105,7 @@ const LeftSidebar = ({
             <Link
               key={i}
               href={item.href}
+              aria-label={item.label}
               className={`flex items-center gap-3 rounded-full cursor-pointer transition-all min-h-[44px] px-3 ${item.active ? "bg-white/10 text-white font-black" : "text-white/40 hover:bg-white/5 hover:text-white"}`}
             >
               <div className="w-10 h-10 flex items-center justify-center shrink-0 rounded-full">
@@ -147,6 +148,7 @@ const LeftSidebar = ({
           </div>
           <button
             onClick={openCreateScoop}
+            aria-label="Créer un nouveau scoop"
             className="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center text-white shadow-lg hover:scale-105 transition-transform shrink-0"
             type="button"
           >
@@ -154,6 +156,11 @@ const LeftSidebar = ({
           </button>
           <button
             onClick={() => setWifiStatus(!isMdsWifi)}
+            aria-label={
+              isMdsWifi
+                ? "Désactiver simulation WiFi MDS"
+                : "Activer simulation WiFi MDS"
+            }
             className={`w-10 h-10 flex items-center justify-center rounded-full transition-all shrink-0 ${isMdsWifi ? "text-green-500 bg-green-500/10" : "text-white/20 hover:bg-white/5"}`}
             title={isMdsWifi ? "WiFi MDS Connecté" : "WiFi MDS Déconnecté"}
             type="button"
@@ -163,6 +170,11 @@ const LeftSidebar = ({
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
+            aria-label={
+              isExpanded
+                ? "Réduire la barre latérale"
+                : "Agrandir la barre latérale"
+            }
             className="w-10 h-10 flex items-center justify-center rounded-full text-white/20 hover:bg-white/5 hover:text-white transition-colors shrink-0"
           >
             {isExpanded ? (

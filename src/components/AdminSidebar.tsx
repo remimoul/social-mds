@@ -65,6 +65,7 @@ export const AdminSidebar = () => {
             <Link
               key={i}
               href={item.href}
+              aria-label={item.label}
               className={`flex items-center gap-4 p-2 rounded-full cursor-pointer transition-all ${item.active ? "bg-white/10 text-white font-black" : "text-white/40 hover:bg-white/5 hover:text-white"}`}
             >
               <div className="w-10 h-10 flex items-center justify-center shrink-0">
@@ -103,7 +104,13 @@ export const AdminSidebar = () => {
           </div>
 
           <button
+            type="button"
             onClick={() => setIsExpanded(!isExpanded)}
+            aria-label={
+              isExpanded
+                ? "Réduire la barre latérale"
+                : "Agrandir la barre latérale"
+            }
             className="w-10 h-10 flex items-center justify-center text-white/20 hover:text-white transition-colors cursor-pointer"
           >
             {isExpanded ? (
