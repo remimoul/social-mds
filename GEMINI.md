@@ -32,3 +32,5 @@ Ce projet est une application web de gestion de stock développée en **Next.js 
 
 - Utilise le serveur `filesystem` pour lire les logs dans `/logs`.
 - Utilise le serveur `github` pour vérifier l'état des Pull Requests avant de proposer une modification.
+- Utilise le serveur `Context7` pour obtenir la documentation à jour des bibliothèques et frameworks utilisés.
+- Utilise le serveur `neon` pour gérer les bases de données PostgreSQL serverless.
