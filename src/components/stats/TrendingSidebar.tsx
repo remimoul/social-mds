@@ -7,6 +7,7 @@ import {
   TrendingUp,
   Zap,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { type TopicStat, useTrendingTopics } from "@/hooks/useTrendingTopics";
 
 const TrendIcon = ({ trend }: { trend: TopicStat["trend"] }) => {
@@ -21,6 +22,7 @@ const TrendIcon = ({ trend }: { trend: TopicStat["trend"] }) => {
 };
 
 export const TrendingSidebar = () => {
+  const router = useRouter();
   const { topics, isLoading } = useTrendingTopics();
 
   return (
@@ -53,6 +55,9 @@ export const TrendingSidebar = () => {
           topics.map((topic) => (
             <button
               key={topic.topic}
+              onClick={() =>
+                router.push(`/search?q=${encodeURIComponent(topic.topic)}`)
+              }
               className="flex items-center justify-between w-full p-3 rounded-2xl hover:bg-white/5 border border-transparent transition-all group text-left"
             >
               <div className="flex items-center gap-3">

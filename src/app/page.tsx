@@ -14,6 +14,7 @@ import {
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
+import { Button } from "@/components/ui/Button";
 import { useToast } from "@/context/ToastContext";
 
 const StimulatingBackground = () => {
@@ -232,16 +233,14 @@ const HomeContent = () => {
                         />
                       </div>
 
-                      <button
+                      <Button
                         type="submit"
-                        className="group w-full rounded-full bg-white text-[#020617] font-black py-3.5 transition-all hover:scale-[1.02] active:scale-[0.98] shadow-xl flex items-center justify-center gap-3 text-xs uppercase tracking-widest"
+                        isLoading={authState === "VERIFYING" && !token}
+                        className="w-full"
+                        icon={<ArrowRight size={16} />}
                       >
                         Recevoir mon MagicLink
-                        <ArrowRight
-                          size={16}
-                          className="group-hover:translate-x-1 transition-transform"
-                        />
-                      </button>
+                      </Button>
                     </form>
 
                     <div className="pt-4 border-t border-white/5 flex justify-center">
@@ -339,13 +338,14 @@ const HomeContent = () => {
                         Le lien a expiré ou n&apos;est plus valide.
                       </p>
                     </div>
-                    <button
-                      type="button"
+                    <Button
                       onClick={() => setAuthState("IDLE")}
-                      className="w-full py-4 rounded-full bg-white/5 border border-white/10 text-white font-black text-[10px] uppercase tracking-[0.2em] hover:bg-white/10 transition-all flex items-center justify-center gap-3"
+                      variant="glass"
+                      className="w-full"
+                      icon={<RefreshCw size={14} />}
                     >
-                      <RefreshCw size={14} /> Réessayer
-                    </button>
+                      Réessayer
+                    </Button>
                   </motion.div>
                 )}
               </AnimatePresence>

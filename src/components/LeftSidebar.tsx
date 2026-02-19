@@ -21,7 +21,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { useModal } from "@/context/ModalContext";
-import { RoleBadge } from "./ui/RoleBadge";
+import { SidebarItem } from "./ui/SidebarItem";
+import { SidebarProfile } from "./ui/SidebarProfile";
 
 const LeftSidebar = ({
   isExpanded,
@@ -37,54 +38,22 @@ const LeftSidebar = ({
   const dashboardHref = currentUser?.type === "ADMIN" ? "/admin" : "/dashboard";
 
   const menuItems = [
-    {
-      icon: <Home size={22} />,
-      label: "Accueil",
-      href: "/feed",
-      active: pathname === "/" || pathname === "/feed",
-    },
-    {
-      icon: <Search size={22} />,
-      label: "Explorer",
-      href: "/explore",
-      active: pathname === "/explore",
-    },
-    {
-      icon: <Calendar size={22} />,
-      label: "Événements",
-      href: "/events",
-      active: pathname === "/events",
-    },
+    { icon: <Home size={22} />, label: "Accueil", href: "/feed" },
+    { icon: <Search size={22} />, label: "Explorer", href: "/explore" },
+    { icon: <Calendar size={22} />, label: "Événements", href: "/events" },
     {
       icon: <LayoutDashboard size={22} />,
       label: "Dashboard",
       href: dashboardHref,
-      active: pathname === dashboardHref,
     },
     {
       icon: <Bell size={22} />,
       label: "Notifications",
       href: "/notifications",
-      active: pathname === "/notifications",
     },
-    {
-      icon: <Mail size={22} />,
-      label: "Messages",
-      href: "/messages",
-      active: pathname === "/messages",
-    },
-    {
-      icon: <User size={22} />,
-      label: "Profil",
-      href: "/profile",
-      active: pathname === "/profile",
-    },
-    {
-      icon: <Settings size={22} />,
-      label: "Réglages",
-      href: "/settings",
-      active: pathname === "/settings",
-    },
+    { icon: <Mail size={22} />, label: "Messages", href: "/messages" },
+    { icon: <User size={22} />, label: "Profil", href: "/profile" },
+    { icon: <Settings size={22} />, label: "Réglages", href: "/settings" },
   ];
 
   return (
@@ -100,89 +69,59 @@ const LeftSidebar = ({
             </div>
           </Link>
         </div>
-        <nav className="flex-1 min-h-0 flex flex-col gap-1 w-full px-3 overflow-y-auto">
-          {menuItems.map((item, i) => (
-            <Link
-              key={i}
-              href={item.href}
-              aria-label={item.label}
-              className={`flex items-center gap-3 rounded-full cursor-pointer transition-all min-h-[44px] px-3 ${item.active ? "bg-white/10 text-white font-black" : "text-white/40 hover:bg-white/5 hover:text-white"}`}
-            >
-              <div className="w-10 h-10 flex items-center justify-center shrink-0 rounded-full">
-                {item.icon}
-              </div>
-              {isExpanded && (
-                <span className="text-xs uppercase tracking-widest overflow-hidden truncate">
-                  {item.label}
-                </span>
-              )}
-            </Link>
+
+        <nav className="flex-1 min-h-0 flex flex-col gap-1 w-full px-3 overflow-y-auto no-scrollbar">
+          {menuItems.map((item) => (
+            <SidebarItem
+              key={item.href}
+              {...item}
+              active={
+                pathname === item.href ||
+                (item.href === "/feed" && pathname === "/")
+              }
+              isExpanded={isExpanded}
+            />
           ))}
         </nav>
-        <div className="shrink-0 flex flex-col items-center gap-4 w-full px-3 pt-4 pb-6">
-          <div
-            className={`flex items-center gap-3 min-h-[44px] w-full rounded-full hover:bg-white/5 cursor-pointer transition-all px-3 ${isExpanded ? "justify-start" : "justify-center"}`}
-          >
-            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 to-purple-600 flex items-center justify-center font-black text-white shadow-lg shrink-0 border border-white/10">
-              {currentUser?.avatar || "R"}
-            </div>
-            {isExpanded && (
-              <div className="flex flex-col overflow-hidden min-w-0">
-                <div className="flex items-center gap-2">
-                  <p className="text-[11px] font-black text-white uppercase tracking-tighter truncate">
-                    {currentUser?.name || "User"}
-                  </p>
-                  {currentUser && (
-                    <RoleBadge
-                      role={currentUser.type}
-                      showIcon={false}
-                      className="px-1 py-0 scale-75 origin-left"
-                    />
-                  )}
-                </div>
-                <p className="text-[9px] font-bold text-white/30 truncate">
-                  {currentUser?.email || "user@mds.fr"}
-                </p>
-              </div>
-            )}
-          </div>
+
+        <div className="shrink-0 flex flex-col items-center gap-4 w-full px-3 pt-4 pb-6 border-t border-white/5">
+          {currentUser && (
+            <SidebarProfile {...currentUser} isExpanded={isExpanded} />
+          )}
+
           <button
             onClick={openCreateScoop}
             aria-label="Créer un nouveau scoop"
-            className="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center text-white shadow-lg hover:scale-105 transition-transform shrink-0"
+            className="w-12 h-12 rounded-full bg-blue-600 text-white shadow-lg hover:scale-105 active:scale-95 transition-all shrink-0 flex items-center justify-center"
             type="button"
           >
             <Plus size={24} />
           </button>
-          <button
-            onClick={() => setWifiStatus(!isMdsWifi)}
-            aria-label={
-              isMdsWifi
-                ? "Désactiver simulation WiFi MDS"
-                : "Activer simulation WiFi MDS"
-            }
-            className={`w-10 h-10 flex items-center justify-center rounded-full transition-all shrink-0 ${isMdsWifi ? "text-green-500 bg-green-500/10" : "text-white/20 hover:bg-white/5"}`}
-            title={isMdsWifi ? "WiFi MDS Connecté" : "WiFi MDS Déconnecté"}
-            type="button"
-          >
-            {isMdsWifi ? <Wifi size={20} /> : <WifiOff size={20} />}
-          </button>
-          <button
-            type="button"
-            onClick={() => setIsExpanded(!isExpanded)}
-            aria-label={
-              isExpanded
-                ? "Réduire la barre latérale"
-                : "Agrandir la barre latérale"
-            }
-            className="w-10 h-10 flex items-center justify-center rounded-full text-white/20 hover:bg-white/5 hover:text-white transition-colors shrink-0"
-          >
-            {isExpanded ? (
-              <ChevronLeft size={20} />
-            ) : (
-              <ChevronRight size={20} />
-            )}
-          </button>
+
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setWifiStatus(!isMdsWifi)}
+              aria-label={
+                isMdsWifi ? "WiFi MDS Connecté" : "WiFi MDS Déconnecté"
+              }
+              className={`w-10 h-10 flex items-center justify-center rounded-full transition-all ${isMdsWifi ? "text-green-500 bg-green-500/10" : "text-white/20 hover:bg-white/5"}`}
+              type="button"
+            >
+              {isMdsWifi ? <Wifi size={20} /> : <WifiOff size={20} />}
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsExpanded(!isExpanded)}
+              aria-label={isExpanded ? "Réduire" : "Agrandir"}
+              className="w-10 h-10 flex items-center justify-center rounded-full text-white/20 hover:bg-white/5 hover:text-white transition-colors"
+            >
+              {isExpanded ? (
+                <ChevronLeft size={20} />
+              ) : (
+                <ChevronRight size={20} />
+              )}
+            </button>
+          </div>
         </div>
       </motion.nav>
     </aside>

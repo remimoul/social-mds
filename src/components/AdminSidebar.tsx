@@ -13,6 +13,8 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { SidebarItem } from "./ui/SidebarItem";
+import { SidebarProfile } from "./ui/SidebarProfile";
 
 export const AdminSidebar = () => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -23,25 +25,21 @@ export const AdminSidebar = () => {
       icon: <LayoutDashboard size={22} />,
       label: "Vue d'ensemble",
       href: "/admin",
-      active: pathname === "/admin",
     },
     {
       icon: <ShieldAlert size={22} />,
       label: "Modération",
       href: "/admin/moderation",
-      active: pathname === "/admin/moderation",
     },
     {
       icon: <Users size={22} />,
       label: "Utilisateurs",
       href: "/admin/users",
-      active: pathname === "/admin/users",
     },
     {
       icon: <Settings size={22} />,
       label: "Paramètres",
       href: "/admin/settings",
-      active: pathname === "/admin/settings",
     },
   ];
 
@@ -60,48 +58,27 @@ export const AdminSidebar = () => {
           </div>
         </Link>
 
-        <div className="flex flex-col gap-6 w-full px-4">
-          {menuItems.map((item, i) => (
-            <Link
-              key={i}
-              href={item.href}
-              aria-label={item.label}
-              className={`flex items-center gap-4 p-2 rounded-full cursor-pointer transition-all ${item.active ? "bg-white/10 text-white font-black" : "text-white/40 hover:bg-white/5 hover:text-white"}`}
-            >
-              <div className="w-10 h-10 flex items-center justify-center shrink-0">
-                {item.icon}
-              </div>
-              {isExpanded && (
-                <motion.span
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="text-[10px] font-black uppercase tracking-widest overflow-hidden whitespace-nowrap"
-                >
-                  {item.label}
-                </motion.span>
-              )}
-            </Link>
+        <div className="flex flex-col gap-6 w-full px-4 flex-1">
+          {menuItems.map((item) => (
+            <SidebarItem
+              key={item.href}
+              {...item}
+              active={pathname === item.href}
+              isExpanded={isExpanded}
+            />
           ))}
         </div>
 
         <div className="mt-12 flex flex-col items-center gap-8 w-full px-4 shrink-0">
-          <div
-            className={`flex items-center gap-3 p-2 w-full rounded-full hover:bg-red-500/10 cursor-pointer transition-all ${isExpanded ? "justify-start pl-3" : "justify-center"}`}
-          >
-            <div className="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center font-black text-red-500 border border-red-500/10 shrink-0">
-              A
-            </div>
-            {isExpanded && (
-              <div className="flex flex-col overflow-hidden">
-                <p className="text-[10px] font-black text-white uppercase tracking-tighter">
-                  Alain Admin
-                </p>
-                <p className="text-[8px] font-bold text-red-500/60 tracking-widest">
-                  MODÉRATEUR
-                </p>
-              </div>
-            )}
-          </div>
+          <SidebarProfile
+            name="Alain Admin"
+            email="alain.a@mds.fr"
+            avatar="A"
+            role="MODÉRATEUR"
+            type="ADMIN"
+            isExpanded={isExpanded}
+            variant="admin"
+          />
 
           <button
             type="button"

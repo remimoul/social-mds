@@ -81,6 +81,37 @@ export const MOCK_EVENTS: CalendarEvent[] = [
   },
 ];
 
+export const MOCK_USERS = [
+  {
+    name: "Julie Design",
+    handle: "julie_dsgn",
+    avatar: "J",
+    role: "B3 Design",
+    campus: "Paris",
+  },
+  {
+    name: "Thomas Dev",
+    handle: "tom_code",
+    avatar: "T",
+    role: "M2 Tech",
+    campus: "Lyon",
+  },
+  {
+    name: "Emma Marketing",
+    handle: "emma_mkt",
+    avatar: "E",
+    role: "B2 Communication",
+    campus: "Bordeaux",
+  },
+  {
+    name: "Lucas Admin",
+    handle: "lucas_adm",
+    avatar: "L",
+    role: "Staff MDS",
+    campus: "Paris",
+  },
+];
+
 export const INITIAL_SCOOPS: Scoop[] = [
   {
     id: "1",
