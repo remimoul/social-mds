@@ -1,66 +1,123 @@
-# 🚀 JumpBoard (social-mds)
+# 🎓 MyDigitalScoop
 
-JumpBoard is a next-generation social network application built with **Next.js 16** and **TypeScript**. It's designed to be "AI-native," featuring deep integration with the **Model Context Protocol (MCP)** to allow seamless interaction between social data and AI agents.
+**MyDigitalScoop** est le réseau social interne exclusif de **MyDigitalSchool**, conçu pour être "AI-native" avec une intégration profonde du **Model Context Protocol (MCP)**. Cette plateforme permet aux étudiants, intervenants et gestionnaires de partager et interagir dans un environnement sécurisé et modéré.
 
-## ✨ Features
+## ✨ Fonctionnalités Clés
 
-- **Modern Social Experience:** A fast, responsive interface for social interactions.
-- **MCP Native:** Built-in support for connecting to external MCP servers (GitHub, Notion, etc.).
-- **AI-Ready:** Standardized API endpoints to expose social data to LLMs via MCP tools.
-- **Developer-Centric:** Type-safe architecture using the latest React 19 and Next.js 16 patterns.
-- **Performance First:** Linted and formatted with **Biome** for a clean, consistent codebase.
+- **🔐 Accès Restreint :** Authentification par MagicLink limitée à la mailing list officielle MDS
+- **👥 Système de Rôles :** Membres Simples (WiFi école), VIP (partout), Admin (modération)
+- **🤖 Modération Hybride :** IA automatisée + modération humaine (Alain)
+- **📍 Contraintes Géographiques :** Vérification IP pour les restrictions de publication
+- **🚀 Performance :** Interface rapide et responsive avec React 19 et Next.js 16
+- **🔌 MCP Native :** Intégration native du Model Context Protocol pour l'extensibilité IA
 
-## 🛠️ Tech Stack
+## 🛠️ Stack Technique
 
-- **Framework:** [Next.js 16](https://nextjs.org/) (App Router)
-- **Language:** [TypeScript](https://www.typescriptlang.org/)
-- **AI Protocol:** [Model Context Protocol (MCP) SDK](https://modelcontextprotocol.io/)
-- **Styling:** [Tailwind CSS 4](https://tailwindcss.com/)
-- **Tooling:** [Biome](https://biomejs.dev/) (Linter & Formatter)
+### Frontend
 
-## 🔌 MCP Integration
+- **Framework :** [Next.js 16](https://nextjs.org/) (App Router)
+- **Langage :** [TypeScript](https://www.typescriptlang.org/)
+- **UI :** [React 19](https://reactjs.org/)
+- **Styling :** [Tailwind CSS 4](https://tailwindcss.com/) + [Framer Motion](https://www.framer.com/motion/)
+- **Icônes :** [Lucide React](https://lucide.dev/)
+- **Tooling :** [Biome](https://biomejs.dev/) (Linter & Formatter)
 
-JumpBoard v3 acts as an **MCP Host**. It can connect to multiple MCP servers via SSE (Server-Sent Events) to expand its capabilities.
+### Backend
 
-### Managing Servers
+- **Framework :** Java Spring Boot
+- **Base de Données :** PostgreSQL
+- **Authentification :** MagicLink + JWT
 
-You can manage your connected MCP servers directly through the dashboard:
+### Infrastructure & IA
 
-1. Navigate to `/settings/mcp`.
-2. View connected servers and their status.
-3. Browse discovered tools and their input schemas.
+- **AI Protocol :** [Model Context Protocol (MCP) SDK](https://modelcontextprotocol.io/)
+- **Package Manager :** [pnpm](https://pnpm.io/)
 
-### API Endpoints
+## 🔐 Sécurité & Modération
 
-- `GET /api/mcp/tools`: Lists all tools available from connected servers.
-- `POST /api/mcp/execute`: Executes a specific tool on a connected server.
+### Accès Contrôlé
 
-## 🚀 Getting Started
+- **Mailing List :** Seules les adresses autorisées peuvent accéder à la plateforme
+- **MagicLink :** Authentification sans mot de passe par token unique email
+- **Rôles Différenciés :**
+  - 🏫 **Membres Simples** : Publication WiFi MDS uniquement
+  - ⭐ **VIP** : Publication partout (intervenants/BDE)
+  - 👨‍💼 **Admin** : Accès modération + gestion complète
 
-### Prerequisites
+### Modération Intelligente
+
+- **IA Automatisée :** Détection contenu inapproprié + bannissement mots-clés
+- **Review Humaine :** Dashboard Alain pour validation/suppression
+- **Flags Dynamiques :** Signalement automatique pour modération
+
+## 🔌 Intégrations MCP
+
+MyDigitalScoop agit comme **MCP Host** et se connecte à plusieurs serveurs :
+
+- **`filesystem`** : Lecture des logs système
+- **`github`** : Vérification PR avant modifications
+- **`Context7`** : Documentation libraries/frameworks à jour
+- **`neon`** : Gestion PostgreSQL serverless
+
+### API Endpoints MCP
+
+- `GET /api/mcp/tools` : Liste outils disponibles serveurs connectés
+- `POST /api/mcp/execute` : Exécution outil spécifique
+
+## 🚀 Démarrage Rapide
+
+### Pré-requis
 
 - [Node.js](https://nodejs.org/) (v20+)
 - [pnpm](https://pnpm.io/) (v10+)
+- [Java JDK](https://openjdk.org/) (v17+)
+- [PostgreSQL](https://postgresql.org/) (v15+)
 
 ### Installation
 
 ```bash
-# Install dependencies
+# Frontend - Installer les dépendances
 pnpm install
 
-# Run the development server
+# Backend - Démarrer Spring Boot (dans un autre terminal)
+cd back
+mvn spring-boot:run
+
+# Frontend - Serveur de développement
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ouvrir [http://localhost:3000](http://localhost:3000) pour voir l'application.
 
-## 📁 Project Structure
+## 📁 Structure du Projet
 
-- `src/app/`: Next.js App Router (Pages & API routes).
-- `src/lib/mcp/`: Core MCP client and manager logic.
-- `src/config/`: Configuration files (e.g., `mcp-servers.json`).
-- `public/`: Static assets.
+```
+├── src/                    # Frontend Next.js
+│   ├── app/               # App Router (pages & API)
+│   ├── components/        # Composants réutilisables
+│   └── hooks/            # Logique React personnalisée
+├── back/                  # Backend Java Spring Boot
+│   └── src/main/java/    # Code source Java
+├── ai_docs/              # Documentation architecture
+├── PRPs/                 # Product Requirements & Personas
+├── concept_library/      # Bibliothèque concepts/templates
+└── public/              # Assets statiques
+```
 
-## 📜 License
+## 🧪 Tests & Qualité
 
-Private. All rights reserved.
+- **Tests :** Jest + React Testing Library
+- **Linting :** Biome (performance + cohérence)
+- **Types :** TypeScript strict mode
+- **Accessibilité :** ARIA labels + standards WCAG
+
+## 📋 Conventions de Développement
+
+- **Composants :** Arrow Functions uniquement
+- **Nommage :** Variables explicites (clarté > concision)
+- **Langues :** Réponses FR, commentaires code EN
+- **Styles :** `clsx` + `tailwind-merge` pour logique conditionnelle
+
+## 📜 Licence
+
+Privé. Tous droits réservés - MyDigitalSchool.
