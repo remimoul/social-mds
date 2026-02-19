@@ -1,10 +1,6 @@
 package com.mds.social.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -15,10 +11,6 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "conversations")
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
 public class Conversation {
 
     @Id
@@ -31,7 +23,6 @@ public class Conversation {
         joinColumns = @JoinColumn(name = "conversation_id"),
         inverseJoinColumns = @JoinColumn(name = "user_id")
     )
-    @Builder.Default
     private Set<User> participants = new HashSet<>();
 
     @CreationTimestamp
@@ -42,8 +33,38 @@ public class Conversation {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    // Helper method
+    public Conversation() {}
+
+    public Conversation(UUID id, Set<User> participants) {
+        this.id = id;
+        this.participants = participants != null ? participants : new HashSet<>();
+    }
+
+    public UUID getId() { return id; }
+    public void setId(UUID id) { this.id = id; }
+    public Set<User> getParticipants() { return participants; }
+    public void setParticipants(Set<User> participants) { this.participants = participants; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+
     public void addParticipant(User user) {
+        if (this.participants == null) this.participants = new HashSet<>();
         this.participants.add(user);
+    }
+
+    public static ConversationBuilder builder() {
+        return new ConversationBuilder();
+    }
+
+    public static class ConversationBuilder {
+        private UUID id;
+        private Set<User> participants = new HashSet<>();
+
+        public ConversationBuilder id(UUID id) { this.id = id; return this; }
+        public ConversationBuilder participants(Set<User> participants) { this.participants = participants; return this; }
+
+        public Conversation build() {
+            return new Conversation(id, participants);
+        }
     }
 }

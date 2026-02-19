@@ -5,9 +5,9 @@ import com.mds.social.model.Post;
 import com.mds.social.model.User;
 import com.mds.social.service.PostService;
 import com.mds.social.service.UserService;
+import com.mds.social.repository.PostRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -16,15 +16,21 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/posts")
-@RequiredArgsConstructor
 public class PostController {
 
     private final PostService postService;
     private final UserService userService;
-    private final com.mds.social.repository.PostRepository postRepository;
+    private final PostRepository postRepository;
+
+    public PostController(PostService postService, UserService userService, PostRepository postRepository) {
+        this.postService = postService;
+        this.userService = userService;
+        this.postRepository = postRepository;
+    }
 
     /**
      * Gets a specific post and increments its view count (Issue #18).

@@ -4,7 +4,6 @@ import com.mds.social.model.Message;
 import com.mds.social.model.User;
 import com.mds.social.repository.UserRepository;
 import com.mds.social.service.MessageService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.messaging.handler.annotation.DestinationVariable;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.Payload;
@@ -16,12 +15,19 @@ import org.springframework.stereotype.Controller;
 import java.util.UUID;
 
 @Controller
-@RequiredArgsConstructor
 public class ChatController {
 
     private final SimpMessagingTemplate messagingTemplate;
     private final MessageService messageService;
     private final UserRepository userRepository;
+
+    public ChatController(SimpMessagingTemplate messagingTemplate, 
+                          MessageService messageService, 
+                          UserRepository userRepository) {
+        this.messagingTemplate = messagingTemplate;
+        this.messageService = messageService;
+        this.userRepository = userRepository;
+    }
 
     /**
      * Handles real-time messages sent via WebSockets.

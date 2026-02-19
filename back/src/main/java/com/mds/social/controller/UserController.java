@@ -3,8 +3,6 @@ package com.mds.social.controller;
 import com.mds.social.model.User;
 import com.mds.social.repository.UserRepository;
 import com.mds.social.service.ProfileService;
-import lombok.Data;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -15,11 +13,15 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/users")
-@RequiredArgsConstructor
 public class UserController {
 
     private final UserRepository userRepository;
     private final ProfileService profileService;
+
+    public UserController(UserRepository userRepository, ProfileService profileService) {
+        this.userRepository = userRepository;
+        this.profileService = profileService;
+    }
 
     /**
      * Gets the current authenticated user's details.
@@ -55,10 +57,18 @@ public class UserController {
         return ResponseEntity.ok(updatedUser);
     }
 
-    @Data
     public static class UpdateUserRequest {
         private String displayName;
         private String bio;
         private String avatarUrl;
+
+        public UpdateUserRequest() {}
+
+        public String getDisplayName() { return displayName; }
+        public void setDisplayName(String displayName) { this.displayName = displayName; }
+        public String getBio() { return bio; }
+        public void setBio(String bio) { this.bio = bio; }
+        public String getAvatarUrl() { return avatarUrl; }
+        public void setAvatarUrl(String avatarUrl) { this.avatarUrl = avatarUrl; }
     }
 }

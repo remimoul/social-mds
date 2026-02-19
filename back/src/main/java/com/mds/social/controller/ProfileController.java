@@ -3,7 +3,6 @@ package com.mds.social.controller;
 import com.mds.social.model.User;
 import com.mds.social.repository.UserRepository;
 import com.mds.social.service.ProfileService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -13,11 +12,15 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/profiles")
-@RequiredArgsConstructor
 public class ProfileController {
 
     private final ProfileService profileService;
     private final UserRepository userRepository;
+
+    public ProfileController(ProfileService profileService, UserRepository userRepository) {
+        this.profileService = profileService;
+        this.userRepository = userRepository;
+    }
 
     /**
      * Gets a user's public profile (Issue #18).

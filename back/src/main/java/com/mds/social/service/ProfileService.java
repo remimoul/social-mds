@@ -4,18 +4,21 @@ import com.mds.social.model.Badge;
 import com.mds.social.model.User;
 import com.mds.social.repository.BadgeRepository;
 import com.mds.social.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
 public class ProfileService {
 
     private final UserRepository userRepository;
     private final BadgeRepository badgeRepository;
+
+    public ProfileService(UserRepository userRepository, BadgeRepository badgeRepository) {
+        this.userRepository = userRepository;
+        this.badgeRepository = badgeRepository;
+    }
 
     /**
      * Gets a user's public profile and increments view count.

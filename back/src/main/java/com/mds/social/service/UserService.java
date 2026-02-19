@@ -4,18 +4,21 @@ import com.mds.social.model.AuthorizedEmail;
 import com.mds.social.model.Role;
 import com.mds.social.model.User;
 import com.mds.social.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
 @Service
-@RequiredArgsConstructor
 public class UserService {
 
     private final UserRepository userRepository;
     private final MailingListService mailingListService;
+
+    public UserService(UserRepository userRepository, MailingListService mailingListService) {
+        this.userRepository = userRepository;
+        this.mailingListService = mailingListService;
+    }
 
     /**
      * Finds or creates a user based on their email and mailing list authorization.

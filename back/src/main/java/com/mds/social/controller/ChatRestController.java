@@ -5,7 +5,6 @@ import com.mds.social.model.Message;
 import com.mds.social.model.User;
 import com.mds.social.repository.UserRepository;
 import com.mds.social.service.MessageService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -17,11 +16,15 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/conversations")
-@RequiredArgsConstructor
 public class ChatRestController {
 
     private final MessageService messageService;
     private final UserRepository userRepository;
+
+    public ChatRestController(MessageService messageService, UserRepository userRepository) {
+        this.messageService = messageService;
+        this.userRepository = userRepository;
+    }
 
     /**
      * Gets all conversations for the authenticated user.

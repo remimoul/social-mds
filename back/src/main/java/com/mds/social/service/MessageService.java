@@ -3,24 +3,30 @@ package com.mds.social.service;
 import com.mds.social.model.*;
 import com.mds.social.repository.ConversationRepository;
 import com.mds.social.repository.MessageRepository;
-import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
 public class MessageService {
 
     private final MessageRepository messageRepository;
     private final ConversationRepository conversationRepository;
     private final ModerationService moderationService;
 
-    @org.springframework.beans.factory.annotation.Value("${mds.wifi.ip.prefix:10.0.}")
+    @Value("${mds.wifi.ip.prefix:10.0.}")
     private String mdsWifiIpPrefix;
+
+    public MessageService(MessageRepository messageRepository, 
+                          ConversationRepository conversationRepository, 
+                          ModerationService moderationService) {
+        this.messageRepository = messageRepository;
+        this.conversationRepository = conversationRepository;
+        this.moderationService = moderationService;
+    }
 
     /**
      * Finds or creates a direct conversation between two users.

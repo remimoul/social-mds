@@ -5,7 +5,7 @@ import com.mds.social.model.PostStatus;
 import com.mds.social.model.Role;
 import com.mds.social.model.User;
 import com.mds.social.repository.PostRepository;
-import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,14 +13,18 @@ import java.util.List;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
 public class PostService {
 
     private final PostRepository postRepository;
     private final ModerationService moderationService;
 
-    @org.springframework.beans.factory.annotation.Value("${mds.wifi.ip.prefix:10.0.}")
+    @Value("${mds.wifi.ip.prefix:10.0.}")
     private String mdsWifiIpPrefix;
+
+    public PostService(PostRepository postRepository, ModerationService moderationService) {
+        this.postRepository = postRepository;
+        this.moderationService = moderationService;
+    }
 
     /**
      * Creates a new post with role-based and location-based restrictions.

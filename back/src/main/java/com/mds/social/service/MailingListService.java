@@ -2,16 +2,18 @@ package com.mds.social.service;
 
 import com.mds.social.model.AuthorizedEmail;
 import com.mds.social.repository.AuthorizedEmailRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
 @Service
-@RequiredArgsConstructor
 public class MailingListService {
 
     private final AuthorizedEmailRepository authorizedEmailRepository;
+
+    public MailingListService(AuthorizedEmailRepository authorizedEmailRepository) {
+        this.authorizedEmailRepository = authorizedEmailRepository;
+    }
 
     /**
      * Checks if an email is in the authorized mailing list.

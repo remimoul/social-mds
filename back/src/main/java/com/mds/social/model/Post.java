@@ -1,10 +1,6 @@
 package com.mds.social.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -13,10 +9,6 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "posts")
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
 public class Post {
 
     @Id
@@ -34,11 +26,9 @@ public class Post {
     private String ipAddress;
 
     @Enumerated(EnumType.STRING)
-    @Builder.Default
     @Column(nullable = false)
     private PostStatus status = PostStatus.VISIBLE;
 
-    @Builder.Default
     private Long viewCount = 0L;
 
     @CreationTimestamp
@@ -49,5 +39,53 @@ public class Post {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    // TODO: Add keywords/tags for Issue #16
+    public Post() {}
+
+    public Post(UUID id, User author, String content, String ipAddress, PostStatus status, Long viewCount) {
+        this.id = id;
+        this.author = author;
+        this.content = content;
+        this.ipAddress = ipAddress;
+        this.status = status != null ? status : PostStatus.VISIBLE;
+        this.viewCount = viewCount != null ? viewCount : 0L;
+    }
+
+    public UUID getId() { return id; }
+    public void setId(UUID id) { this.id = id; }
+    public User getAuthor() { return author; }
+    public void setAuthor(User author) { this.author = author; }
+    public String getContent() { return content; }
+    public void setContent(String content) { this.content = content; }
+    public String getIpAddress() { return ipAddress; }
+    public void setIpAddress(String ipAddress) { this.ipAddress = ipAddress; }
+    public PostStatus getStatus() { return status; }
+    public void setStatus(PostStatus status) { this.status = status; }
+    public Long getViewCount() { return viewCount; }
+    public void setViewCount(Long viewCount) { this.viewCount = viewCount; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+
+    public static PostBuilder builder() {
+        return new PostBuilder();
+    }
+
+    public static class PostBuilder {
+        private UUID id;
+        private User author;
+        private String content;
+        private String ipAddress;
+        private PostStatus status = PostStatus.VISIBLE;
+        private Long viewCount = 0L;
+
+        public PostBuilder id(UUID id) { this.id = id; return this; }
+        public PostBuilder author(User author) { this.author = author; return this; }
+        public PostBuilder content(String content) { this.content = content; return this; }
+        public PostBuilder ipAddress(String ipAddress) { this.ipAddress = ipAddress; return this; }
+        public PostBuilder status(PostStatus status) { this.status = status; return this; }
+        public PostBuilder viewCount(Long viewCount) { this.viewCount = viewCount; return this; }
+
+        public Post build() {
+            return new Post(id, author, content, ipAddress, status, viewCount);
+        }
+    }
 }

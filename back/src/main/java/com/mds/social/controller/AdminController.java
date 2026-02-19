@@ -8,8 +8,6 @@ import com.mds.social.repository.BannedWordRepository;
 import com.mds.social.repository.PostRepository;
 import com.mds.social.service.MailingListService;
 import com.mds.social.service.StatsService;
-import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -21,7 +19,6 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/admin")
-@RequiredArgsConstructor
 @PreAuthorize("hasRole('ADMIN')")
 public class AdminController {
 
@@ -29,6 +26,16 @@ public class AdminController {
     private final BannedWordRepository bannedWordRepository;
     private final PostRepository postRepository;
     private final StatsService statsService;
+
+    public AdminController(MailingListService mailingListService, 
+                           BannedWordRepository bannedWordRepository, 
+                           PostRepository postRepository, 
+                           StatsService statsService) {
+        this.mailingListService = mailingListService;
+        this.bannedWordRepository = bannedWordRepository;
+        this.postRepository = postRepository;
+        this.statsService = statsService;
+    }
 
     // --- Mailing List Management ---
     @PostMapping("/mailing-list")
@@ -70,7 +77,7 @@ public class AdminController {
     public Map<String, Object> getPlatformStats() {
         Map<String, Object> stats = new HashMap<>();
         stats.put("totalPosts", postRepository.count());
-        stats.put("flaggedContentRatio", (double) postRepository.findAllByStatusOrderByCreatedAtDesc(PostStatus.PENDING_MODERATION).size() / postRepository.count());
+        stats.put("flaggedContentRatio", postRepository.count() > 0 ? (double) postRepository.findAllByStatusOrderByCreatedAtDesc(PostStatus.PENDING_MODERATION).size() / postRepository.count() : 0);
         stats.put("trendingTopics", statsService.getTrendingTopics());
         return stats;
     }

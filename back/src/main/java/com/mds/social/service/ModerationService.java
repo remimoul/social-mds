@@ -1,19 +1,22 @@
 package com.mds.social.service;
 
 import com.mds.social.repository.BannedWordRepository;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.regex.Pattern;
 
 @Service
-@RequiredArgsConstructor
-@Slf4j
 public class ModerationService {
 
+    private static final Logger log = LoggerFactory.getLogger(ModerationService.class);
     private final BannedWordRepository bannedWordRepository;
+
+    public ModerationService(BannedWordRepository bannedWordRepository) {
+        this.bannedWordRepository = bannedWordRepository;
+    }
 
     /**
      * Checks if content contains banned words or is toxic.
@@ -28,7 +31,7 @@ public class ModerationService {
         // Check for banned words
         List<String> bannedWords = bannedWordRepository.findAllWords();
         for (String word : bannedWords) {
-            Pattern pattern = Pattern.compile("\b" + Pattern.quote(word) + "\b", Pattern.CASE_INSENSITIVE);
+            Pattern pattern = Pattern.compile("\\b" + Pattern.quote(word) + "\\b", Pattern.CASE_INSENSITIVE);
             if (pattern.matcher(content).find()) {
                 log.info("Content flagged for banned word: {}", word);
                 return false;

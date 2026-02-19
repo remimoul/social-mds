@@ -2,7 +2,6 @@ package com.mds.social.service;
 
 import com.mds.social.model.PostStatus;
 import com.mds.social.repository.PostRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
@@ -10,10 +9,13 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
 public class StatsService {
 
     private final PostRepository postRepository;
+
+    public StatsService(PostRepository postRepository) {
+        this.postRepository = postRepository;
+    }
 
     // List of common French stop words to exclude from analysis
     private static final Set<String> STOP_WORDS = new HashSet<>(Arrays.asList(
@@ -35,7 +37,7 @@ public class StatsService {
         return postRepository.findAllByStatusOrderByCreatedAtDesc(PostStatus.VISIBLE)
                 .stream()
                 .map(post -> post.getContent().toLowerCase())
-                .flatMap(content -> Arrays.stream(content.split("[\s\p{Punct}]+")))
+                .flatMap(content -> Arrays.stream(content.split("[\\s\\p{Punct}]+")))
                 .filter(word -> word.length() > 3 && !STOP_WORDS.contains(word))
                 .collect(Collectors.groupingBy(word -> word, Collectors.counting()))
                 .entrySet()
