@@ -22,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const pathname = usePathname();
-  const isFeed = pathname === "/feed";
+  const isAppPage = pathname === "/feed" || pathname === "/dashboard";
 
   return (
     <html lang="fr" className="dark" style={{ colorScheme: 'dark' }}>
@@ -35,9 +35,9 @@ export default function RootLayout({
         </div>
 
         <div className="relative z-10 flex flex-col min-h-screen">
-          {!isFeed && <Header />}
+          {!isAppPage && <Header />}
           <main className="flex-grow">{children}</main>
-          {!isFeed && <Footer />}
+          {!isAppPage && <Footer />}
         </div>
       </body>
     </html>
