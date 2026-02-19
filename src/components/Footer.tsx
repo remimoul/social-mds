@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import { Zap, Github, Instagram, Twitter } from "lucide-react";
 
+import Link from "next/link";
+
 export const Footer = () => {
   return (
     <footer className="relative z-10 pt-10 pb-6 border-t border-black/[0.05] dark:border-white/[0.05] bg-transparent backdrop-blur-sm">
@@ -10,18 +12,18 @@ export const Footer = () => {
         
         {/* Brand & Socials */}
         <div className="flex items-center gap-6">
-          <div className="flex items-center gap-2 group cursor-default">
+          <Link href="/" className="flex items-center gap-2 group cursor-pointer">
             <div className="w-6 h-6 bg-slate-900 dark:bg-white rounded-lg flex items-center justify-center shadow-lg shadow-black/10 dark:shadow-none">
               <Zap className="text-white dark:text-slate-900 fill-current" size={12} />
             </div>
             <span className="text-[10px] font-black tracking-[0.2em] text-slate-900 dark:text-white uppercase">
               MDS <span className="text-slate-400 font-medium">SCOOP</span>
             </span>
-          </div>
+          </Link>
           <div className="h-4 w-[1px] bg-black/5 dark:bg-white/10 hidden md:block" />
           <div className="flex gap-4">
             {[Instagram, Twitter, Github].map((Icon, i) => (
-              <a key={i} href="#" className="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+              <a key={i} href="#" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
                 <Icon size={18} />
               </a>
             ))}
@@ -30,10 +32,10 @@ export const Footer = () => {
 
         {/* Quick Compact Links */}
         <div className="flex gap-6 text-[9px] font-black uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
-          <a href="#" className="hover:text-slate-900 dark:hover:text-white transition-colors">Le Réseau</a>
-          <a href="#" className="hover:text-blue-500 transition-colors">Confidentialité</a>
-          <a href="#" className="hover:text-blue-500 transition-colors">Conditions</a>
-          <a href="#" className="hover:text-blue-500 transition-colors">Support</a>
+          <Link href="/" className="hover:text-slate-900 dark:hover:text-white transition-colors">Accueil</Link>
+          <Link href="/privacy" className="hover:text-blue-500 transition-colors">Confidentialité</Link>
+          <Link href="/legal" className="hover:text-blue-500 transition-colors">Conditions</Link>
+          <Link href="/support" className="hover:text-blue-500 transition-colors">Support</Link>
         </div>
 
         {/* Status & Copyright */}
