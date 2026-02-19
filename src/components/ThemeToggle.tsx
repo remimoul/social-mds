@@ -1,9 +1,9 @@
 "use client";
 
-import { useTheme } from "next-themes";
-import { Moon, Sun } from "lucide-react";
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
 export function ThemeToggle() {
   const { theme, setTheme, resolvedTheme } = useTheme();
@@ -23,18 +23,30 @@ export function ThemeToggle() {
     >
       {/* Background Labels */}
       <div className="absolute inset-0 flex items-center justify-between px-3 text-[7px] font-black uppercase tracking-widest pointer-events-none">
-        <span className={`transition-opacity duration-300 ${isDark ? "opacity-40" : "opacity-0"}`}>LIGHT</span>
-        <span className={`transition-opacity duration-300 ${isDark ? "opacity-0" : "opacity-40"}`}>DARK</span>
+        <span
+          className={`transition-opacity duration-300 ${isDark ? "opacity-40" : "opacity-0"}`}
+        >
+          LIGHT
+        </span>
+        <span
+          className={`transition-opacity duration-300 ${isDark ? "opacity-0" : "opacity-40"}`}
+        >
+          DARK
+        </span>
       </div>
 
       {/* Sliding Knob */}
-      <div 
+      <div
         className={`relative w-7 h-7 rounded-full bg-white dark:bg-zinc-900 shadow-md transition-transform duration-500 ease-spring flex items-center justify-center z-10 ${
           isDark ? "translate-x-10" : "translate-x-0"
         }`}
       >
-        <Sun className={`h-3.5 w-3.5 transition-all duration-500 ${isDark ? "scale-0 rotate-90 opacity-0" : "scale-100 rotate-0 opacity-100"} text-amber-500`} />
-        <Moon className={`absolute h-3.5 w-3.5 transition-all duration-500 ${isDark ? "scale-100 rotate-0 opacity-100" : "scale-0 -rotate-90 opacity-0"} text-blue-400`} />
+        <Sun
+          className={`h-3.5 w-3.5 transition-all duration-500 ${isDark ? "scale-0 rotate-90 opacity-0" : "scale-100 rotate-0 opacity-100"} text-amber-500`}
+        />
+        <Moon
+          className={`absolute h-3.5 w-3.5 transition-all duration-500 ${isDark ? "scale-100 rotate-0 opacity-100" : "scale-0 -rotate-90 opacity-0"} text-blue-400`}
+        />
       </div>
     </button>
   );

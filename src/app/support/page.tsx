@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MessageCircle, HelpCircle, Mail } from "lucide-react";
+import { HelpCircle, Mail, MessageCircle } from "lucide-react";
 
 export default function SupportPage() {
   return (
@@ -14,9 +14,16 @@ export default function SupportPage() {
         >
           <div className="inline-flex items-center gap-3 px-6 py-2.5 rounded-full glass-card border-slate-300/50 dark:border-white/10 text-slate-900 dark:text-white shadow-none bg-white/40 dark:bg-white/5">
             <HelpCircle size={18} className="text-green-500" />
-            <span className="text-[11px] font-black uppercase tracking-[0.2em]">Support</span>
+            <span className="text-[11px] font-black uppercase tracking-[0.2em]">
+              Support
+            </span>
           </div>
-          <h1 className="text-5xl font-black tracking-tighter text-slate-950 dark:text-white">Besoin d&apos;aide <br/><span className="text-slate-400 dark:opacity-40 font-light">ou d&apos;un conseil ?</span></h1>
+          <h1 className="text-5xl font-black tracking-tighter text-slate-950 dark:text-white">
+            Besoin d&apos;aide <br />
+            <span className="text-slate-400 dark:opacity-40 font-light">
+              ou d&apos;un conseil ?
+            </span>
+          </h1>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -28,8 +35,15 @@ export default function SupportPage() {
           >
             <Mail className="text-blue-400" size={24} />
             <h2 className="text-lg font-black text-white">Email</h2>
-            <p className="text-sm text-white/50 font-medium">Une question technique ? Contactez notre équipe.</p>
-            <a href="mailto:support@mds-scoop.fr" className="text-sm font-black text-white underline underline-offset-4 hover:text-blue-400 transition-colors">support@mds-scoop.fr</a>
+            <p className="text-sm text-white/50 font-medium">
+              Une question technique ? Contactez notre équipe.
+            </p>
+            <a
+              href="mailto:support@mds-scoop.fr"
+              className="text-sm font-black text-white underline underline-offset-4 hover:text-blue-400 transition-colors"
+            >
+              support@mds-scoop.fr
+            </a>
           </motion.div>
 
           <motion.div
@@ -40,8 +54,15 @@ export default function SupportPage() {
           >
             <MessageCircle className="text-purple-400" size={24} />
             <h2 className="text-lg font-black text-white">FAQ</h2>
-            <p className="text-sm text-white/50 font-medium">Consultez les questions les plus fréquentes de la communauté.</p>
-            <a href="#" className="text-sm font-black text-white underline underline-offset-4 hover:text-purple-400 transition-colors">Voir la FAQ</a>
+            <p className="text-sm text-white/50 font-medium">
+              Consultez les questions les plus fréquentes de la communauté.
+            </p>
+            <a
+              href="#"
+              className="text-sm font-black text-white underline underline-offset-4 hover:text-purple-400 transition-colors"
+            >
+              Voir la FAQ
+            </a>
           </motion.div>
         </div>
       </div>
