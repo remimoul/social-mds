@@ -3,15 +3,18 @@ package com.mds.social.service;
 import com.mds.social.dto.AdminStatsResponse;
 import com.mds.social.repository.PostRepository;
 import com.mds.social.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.Map;
 
 @Service
-@RequiredArgsConstructor
 public class AdminService {
     private final PostRepository postRepository;
     private final UserRepository userRepository;
+
+    public AdminService(PostRepository postRepository, UserRepository userRepository) {
+        this.postRepository = postRepository;
+        this.userRepository = userRepository;
+    }
 
     public AdminStatsResponse getStats() {
         // In a real app, these would be real DB counts

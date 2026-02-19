@@ -1,5 +1,6 @@
 package com.mds.social.service;
 
+import com.mds.social.dto.TopicStat;
 import com.mds.social.model.PostStatus;
 import com.mds.social.repository.PostRepository;
 import org.springframework.cache.annotation.Cacheable;
@@ -33,7 +34,7 @@ public class StatsService {
      * @return List of top 10 keywords and their frequencies.
      */
     @Cacheable("trendingTopics")
-    public Map<String, Long> getTrendingTopics() {
+    public List<TopicStat> getTrendingTopics() {
         return postRepository.findAllByStatusOrderByCreatedAtDesc(PostStatus.VISIBLE)
                 .stream()
                 .map(post -> post.getContent().toLowerCase())
@@ -44,11 +45,11 @@ public class StatsService {
                 .stream()
                 .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
                 .limit(10)
-                .collect(Collectors.toMap(
-                    Map.Entry::getKey,
-                    Map.Entry::getValue,
-                    (e1, e2) -> e1,
-                    LinkedHashMap::new
-                ));
+                .map(entry -> TopicStat.builder()
+                        .topic(entry.getKey())
+                        .count(entry.getValue())
+                        .trend(TopicStat.Trend.STABLE)
+                        .build())
+                .collect(Collectors.toList());
     }
 }
