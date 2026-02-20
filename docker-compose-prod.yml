@@ -1,9 +1,9 @@
-version: '3.8'
+version:
 
 services:
   # Backend Service (Java Spring Boot)
   backend:
-    image: remimoul/social-mds-backend:latest
+    image: remimoul/social-mds-backend:${BACKEND_TAG}
     container_name: social-mds-backend
     restart: always
     environment:
@@ -41,7 +41,7 @@ services:
 
   # Frontend Service (Next.js)
   frontend:
-    image: remimoul/social-mds-frontend:latest
+    image: remimoul/social-mds-frontend:${FRONTEND_TAG}
     container_name: social-mds-frontend
     restart: always
     depends_on:
