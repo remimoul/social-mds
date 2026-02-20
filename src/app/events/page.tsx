@@ -3,7 +3,7 @@
 import { Calendar, ChevronRight, MapPin, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Badge } from "@/components/ui/Badge";
@@ -41,7 +41,7 @@ function parseFilters(searchParams: ReturnType<typeof useSearchParams>): {
   };
 }
 
-export default function EventsPage() {
+function EventsPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isLoading, setIsLoading] = useState(true);
@@ -282,5 +282,35 @@ export default function EventsPage() {
         )}
       </div>
     </MainLayout>
+  );
+}
+
+function EventsPageFallback() {
+  return (
+    <MainLayout maxWidth="max-w-5xl">
+      <PageHeader
+        title="Événements"
+        subtitle="Vie étudiante & Campus"
+        className="[&_h1]:text-3xl lg:[&_h1]:text-4xl [&_p]:text-xs [&_p]:tracking-[0.3em]"
+        showBackButton={false}
+        action={<Badge variant="blue">{MOCK_EVENTS.length}</Badge>}
+      />
+      <div className="px-6 py-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+        {[1, 2, 3, 4].map((i) => (
+          <div
+            key={i}
+            className="glass-card rounded-[2.5rem] border border-foreground/10 overflow-hidden h-[400px] animate-pulse bg-foreground/5"
+          />
+        ))}
+      </div>
+    </MainLayout>
+  );
+}
+
+export default function EventsPage() {
+  return (
+    <Suspense fallback={<EventsPageFallback />}>
+      <EventsPageContent />
+    </Suspense>
   );
 }
