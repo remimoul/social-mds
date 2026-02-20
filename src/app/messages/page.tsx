@@ -80,20 +80,11 @@ export default function MessagesPage() {
         onConfirm={confirmState.onConfirm}
         title={confirmState.title}
         description={confirmState.description}
+        confirmText="Supprimer"
+        variant="danger"
       />
 
       <div className="h-[calc(100vh-280px)] min-h-[500px] flex w-full gap-6 mt-8 relative">
-        {/* Toggle Sidebar Button (Desktop only) */}
-        <button
-          onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-          className="hidden lg:flex absolute -left-3 top-1/2 -translate-y-1/2 z-50 w-6 h-12 rounded-full glass-card border-foreground/10 bg-background/90 dark:bg-[#0f172a] items-center justify-center text-muted hover:text-foreground transition-all shadow-xl"
-          title={isSidebarCollapsed ? "Ouvrir la liste" : "Réduire la liste"}
-        >
-          <div className={`transition-transform duration-500 ${isSidebarCollapsed ? "rotate-180" : ""}`}>
-            <ChevronLeft size={14} />
-          </div>
-        </button>
-
         {/* Left Panel: Conversations */}
         <motion.div 
           animate={{ 
@@ -106,7 +97,7 @@ export default function MessagesPage() {
             selectedConversationId ? "hidden lg:flex" : "flex"
           } flex-col h-full shrink-0 overflow-hidden`}
         >
-          <div className="glass-card flex-grow rounded-[3rem] border-foreground/10 overflow-hidden shadow-2xl bg-background/50">
+          <div className="glass-card flex-grow rounded-[3rem] border border-foreground/10 overflow-hidden shadow-lg dark:shadow-2xl bg-background/50">
             <ConversationList
               conversations={conversations}
               isLoading={isLoading}
@@ -121,7 +112,7 @@ export default function MessagesPage() {
         <div 
           className={`${
             !selectedConversationId ? "hidden lg:flex" : "flex"
-          } flex-grow glass-card rounded-[3rem] border-foreground/10 overflow-hidden flex flex-col relative shadow-2xl h-full bg-background/50`}
+          } flex-grow glass-card rounded-[3rem] border border-foreground/10 overflow-hidden flex flex-col relative shadow-lg dark:shadow-2xl h-full bg-background/50`}
         >
           {selectedConversationId && (
             <div className="lg:hidden absolute top-4 left-4 z-[110]">

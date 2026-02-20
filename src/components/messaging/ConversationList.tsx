@@ -60,7 +60,7 @@ export const ConversationList = ({
             >
               {conversations.length === 0 ? (
                 <div className="py-12 text-center px-6">
-                  <div className="w-16 h-16 rounded-2xl bg-foreground/5 flex items-center justify-center mx-auto mb-4 border border-foreground/5 shadow-xl">
+                  <div className="w-16 h-16 rounded-2xl bg-foreground/5 flex items-center justify-center mx-auto mb-4 border border-foreground/10 shadow-lg dark:shadow-xl">
                     <Trash2 size={24} className="text-muted" />
                   </div>
                   <p className="text-[10px] font-black uppercase tracking-widest text-muted mb-1">
@@ -91,7 +91,7 @@ export const ConversationList = ({
                     >
                       <div className="flex gap-4 items-center">
                         <div className={`w-12 h-12 rounded-2xl flex items-center justify-center font-black text-white text-xs border transition-all duration-500 shadow-lg shrink-0 ${
-                          isActive ? "bg-blue-600 border-blue-400 scale-110" : "bg-gradient-to-tr from-slate-700 to-slate-800 border-foreground/10"
+                          isActive ? "bg-blue-600 border-blue-400 scale-110" : "bg-gradient-to-tr from-slate-600 to-slate-700 dark:from-slate-700 dark:to-slate-800 border-foreground/10"
                         }`}>
                           {otherParticipant?.avatar || otherParticipant?.name[0]}
                         </div>

@@ -70,7 +70,7 @@ export const ChatWindow = ({
   return (
     <div className="flex flex-col h-full overflow-hidden bg-background/50">
       {/* Header */}
-      <div className="px-8 py-6 border-b border-foreground/5 flex items-center justify-between backdrop-blur-xl bg-background/80 dark:bg-[#020617]/60 sticky top-0 z-30">
+      <div className="px-8 py-6 border-b border-foreground/10 flex items-center justify-between backdrop-blur-xl bg-background/90 dark:bg-background/70 sticky top-0 z-30">
         <div className="flex items-center gap-4 pl-14 lg:pl-0">
           <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-500 to-indigo-600 flex items-center justify-center font-black text-white text-xs shadow-xl shrink-0 border border-foreground/20">
             {otherParticipant?.avatar || otherParticipant?.name[0]}
@@ -97,7 +97,7 @@ export const ChatWindow = ({
           </button>
 
           {showOptions && (
-            <div className="absolute right-0 top-full mt-3 w-56 glass-card border-foreground/10 bg-background/95 dark:bg-[#0f172a]/95 backdrop-blur-2xl rounded-[2rem] overflow-hidden z-50 shadow-xl py-3">
+            <div className="absolute right-0 top-full mt-3 w-56 glass-card border border-foreground/10 bg-background/95 backdrop-blur-2xl rounded-[2rem] overflow-hidden z-50 shadow-xl py-3">
               <button className="w-full px-6 py-3 text-left text-[10px] font-black uppercase tracking-widest text-muted hover:text-foreground hover:bg-foreground/5 flex items-center gap-4 transition-colors">
                 <User size={16} className="text-blue-500" /> Voir le profil
               </button>
@@ -153,7 +153,7 @@ export const ChatWindow = ({
 
       {/* Input */}
       <div className="p-6 sm:p-8 pt-2">
-        <div className="glass-card rounded-[2.5rem] p-2.5 border-foreground/10 flex items-center gap-3 focus-within:border-blue-500/40 focus-within:shadow-[0_0_50px_rgba(37,99,235,0.1)] transition-all shadow-2xl bg-background/50">
+        <div className="glass-card rounded-[2.5rem] p-2.5 border border-foreground/10 flex items-center gap-3 focus-within:border-blue-500/40 focus-within:ring-2 focus-within:ring-blue-500/20 transition-all shadow-lg dark:shadow-2xl bg-background/50">
           <button className="w-12 h-12 rounded-2xl hover:bg-foreground/5 text-muted hover:text-blue-500 transition-all flex items-center justify-center">
             <Paperclip size={22} />
           </button>

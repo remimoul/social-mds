@@ -13,6 +13,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useToast } from "@/context/ToastContext";
@@ -86,6 +87,7 @@ export default function NotificationsPage() {
   const { showToast } = useToast();
   const [notifs, setNotifs] = useState(MOCK_NOTIFS);
   const [filter, setFilter] = useState("Tous");
+  const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
 
   const getIcon = (type: Notification["type"]) => {
     switch (type) {
@@ -102,9 +104,15 @@ export default function NotificationsPage() {
     }
   };
 
-  const deleteNotif = (e: React.MouseEvent, id: string) => {
+  const openDeleteConfirm = (e: React.MouseEvent, id: string) => {
     e.stopPropagation();
-    setNotifs(notifs.filter((n) => n.id !== id));
+    setDeleteConfirmId(id);
+  };
+
+  const confirmDeleteNotif = () => {
+    if (!deleteConfirmId) return;
+    setNotifs((prev) => prev.filter((n) => n.id !== deleteConfirmId));
+    setDeleteConfirmId(null);
     showToast("Notification supprimée.", "info");
   };
 
@@ -121,6 +129,15 @@ export default function NotificationsPage() {
 
   return (
     <MainLayout>
+      <ConfirmModal
+        isOpen={deleteConfirmId !== null}
+        onClose={() => setDeleteConfirmId(null)}
+        onConfirm={confirmDeleteNotif}
+        title="Supprimer cette notification ?"
+        description="Elle sera retirée définitivement de ta liste."
+        confirmText="Supprimer"
+        variant="danger"
+      />
       <PageHeader
         title="Notifications"
         subtitle="Alertes Pulse"
@@ -129,13 +146,13 @@ export default function NotificationsPage() {
           <button
             type="button"
             onClick={handleMarkAllRead}
-            className="text-[9px] font-black uppercase tracking-widest text-white/20 hover:text-white transition-colors"
+            className="text-[9px] font-black uppercase tracking-widest text-muted hover:text-foreground transition-colors"
           >
             Tout marquer comme lu
           </button>
         }
       >
-        <div className="flex gap-2 p-1 rounded-full glass-card border-white/5 bg-white/5 max-w-fit mx-auto">
+        <div className="flex gap-2 p-1 rounded-full glass-card border border-foreground/10 bg-foreground/5 max-w-fit mx-auto">
           {["Tous", "Likes", "Réponses", "Système"].map((f) => (
             <button
               key={f}
@@ -143,8 +160,8 @@ export default function NotificationsPage() {
               onClick={() => setFilter(f)}
               className={`px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${
                 filter === f
-                  ? "bg-white text-black shadow-xl"
-                  : "text-white/30 hover:text-white"
+                  ? "bg-foreground text-background shadow-lg dark:shadow-xl"
+                  : "text-foreground/70 hover:text-foreground hover:bg-foreground/5"
               }`}
             >
               {f}
@@ -170,23 +187,23 @@ export default function NotificationsPage() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 onClick={() => handleNotifClick(n.scoopId)}
-                className={`glass-card p-6 rounded-[2rem] border-white/5 flex items-center gap-6 group hover:bg-white/[0.02] transition-all ${!n.read ? "bg-white/[0.03] border-white/10" : ""} ${n.scoopId ? "cursor-pointer" : ""}`}
+                className={`glass-card p-6 rounded-[2rem] border border-foreground/10 flex items-center gap-6 group hover:bg-foreground/[0.02] transition-all ${!n.read ? "bg-foreground/[0.03] border-foreground/15" : ""} ${n.scoopId ? "cursor-pointer" : ""}`}
               >
-                <div className="w-12 h-12 rounded-full bg-white/5 border border-white/5 flex items-center justify-center shrink-0 relative">
+                <div className="w-12 h-12 rounded-full bg-foreground/5 border border-foreground/10 flex items-center justify-center shrink-0 relative">
                   {n.user ? (
-                    <div className="w-full h-full rounded-full bg-gradient-to-tr from-slate-800 to-slate-700 flex items-center justify-center font-black text-xs">
+                    <div className="w-full h-full rounded-full bg-gradient-to-tr from-slate-600 to-slate-700 dark:from-slate-700 dark:to-slate-800 flex items-center justify-center font-black text-xs text-white">
                       {n.user.avatar}
                     </div>
                   ) : (
                     <ShieldCheck size={20} className="text-amber-500" />
                   )}
-                  <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#020617] flex items-center justify-center border border-white/5 shadow-xl">
+                  <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-background flex items-center justify-center border border-foreground/10 shadow-lg">
                     {getIcon(n.type)}
                   </div>
                 </div>
 
                 <div className="flex-grow space-y-1">
-                  <p className="text-sm text-white/90 leading-tight">
+                  <p className="text-sm text-foreground/90 leading-tight">
                     {n.user && (
                       <span className="font-black mr-1">{n.user.name}</span>
                     )}
@@ -200,7 +217,7 @@ export default function NotificationsPage() {
                       {n.content}
                     </span>
                   </p>
-                  <p className="text-[10px] font-black text-white/20 uppercase tracking-widest">
+                  <p className="text-[10px] font-black text-muted uppercase tracking-widest">
                     {formatRelativeDate(n.createdAt)}
                   </p>
                 </div>
@@ -211,9 +228,9 @@ export default function NotificationsPage() {
                   )}
                   <button
                     type="button"
-                    onClick={(e) => deleteNotif(e, n.id)}
+                    onClick={(e) => openDeleteConfirm(e, n.id)}
                     aria-label="Supprimer la notification"
-                    className="p-2 rounded-lg hover:bg-red-500/10 text-white/20 hover:text-red-500 transition-all"
+                    className="p-2 rounded-lg hover:bg-red-500/10 text-muted hover:text-red-500 transition-all"
                   >
                     <Trash2 size={14} />
                   </button>
