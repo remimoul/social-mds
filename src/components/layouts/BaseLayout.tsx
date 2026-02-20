@@ -49,18 +49,18 @@ export const BaseLayout = ({
 
         {/* --- LIGHT MODE ONLY (Warm Paper / Premium) --- */}
         <div className="absolute inset-0 dark:hidden block">
-          {/* Base warm tint */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(250,249,247,0.98)_0%,rgba(245,244,240,0.95)_50%,#f5f4f0_100%)]" />
-          {/* Soft orbs: cool top-right, warm bottom-left */}
-          <div className="absolute top-0 right-0 w-[85vw] h-[70vh] max-w-[900px] bg-blue-50/50 blur-[100px] rounded-full translate-x-1/3 -translate-y-1/3" />
-          <div className="absolute bottom-0 left-0 w-[75vw] h-[65vh] max-w-[700px] bg-amber-50/40 blur-[110px] rounded-full -translate-x-1/3 translate-y-1/4" />
-          <div className="absolute top-1/2 left-1/2 w-[60vw] h-[40vh] bg-violet-50/25 blur-[80px] rounded-full -translate-x-1/2 -translate-y-1/2" />
-          {/* Subtle structure: light grid only in center */}
-          <div className="absolute inset-0 opacity-[0.04] bg-[linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-[size:5rem_5rem] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,transparent_20%,black_100%)]" />
+          {/* Base warm gradient */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_70%_at_50%_0%,rgba(253,252,251,0.99)_0%,rgba(250,249,247,0.97)_40%,#f5f4f0_100%)]" />
+          {/* Soft orbs: blue top-right, warm amber bottom-left, violet center */}
+          <div className="absolute top-0 right-0 w-[80vw] h-[65vh] max-w-[800px] bg-blue-100/40 blur-[120px] rounded-full translate-x-1/4 -translate-y-1/4" />
+          <div className="absolute bottom-0 left-0 w-[70vw] h-[55vh] max-w-[600px] bg-amber-100/35 blur-[100px] rounded-full -translate-x-1/4 translate-y-1/3" />
+          <div className="absolute top-1/2 left-1/2 w-[50vw] h-[35vh] bg-violet-100/20 blur-[90px] rounded-full -translate-x-1/2 -translate-y-1/2" />
+          {/* Very subtle grid */}
+          <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_75%_75%_at_50%_50%,transparent_25%,black_100%)]" />
         </div>
 
-        {/* Noise overlay for texture */}
-        <div className="absolute inset-0 bg-[url('https://transparenttextures.com/patterns/asfalt-dark.png')] opacity-[0.02] dark:opacity-[0.05] mix-blend-overlay" />
+        {/* Noise overlay: lighter in light mode */}
+        <div className="absolute inset-0 bg-[url('https://transparenttextures.com/patterns/asfalt-dark.png')] opacity-[0.015] dark:opacity-[0.05] mix-blend-overlay" />
       </div>
 
       {sidebar}

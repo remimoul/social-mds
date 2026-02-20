@@ -3,8 +3,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import {
   BellOff,
-  EyeOff,
-  Flag,
   MoreHorizontal,
   Share2,
   ShieldAlert,
@@ -12,7 +10,6 @@ import {
   User,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
 import { cn } from "@/lib/utils";
 
@@ -24,13 +21,12 @@ interface ScoopMenuProps {
 
 export const ScoopMenu = ({ onShare, authorName, isOwner }: ScoopMenuProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const { user } = useAuth();
+  const containerRef = useRef<HTMLDivElement>(null);
   const { showToast } = useToast();
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
         setIsOpen(false);
       }
     };
@@ -68,7 +64,7 @@ export const ScoopMenu = ({ onShare, authorName, isOwner }: ScoopMenuProps) => {
   }
 
   return (
-    <div className="relative" ref={menuRef}>
+    <div className="relative" ref={containerRef}>
       <button
         type="button"
         onClick={(e) => {
@@ -88,10 +84,11 @@ export const ScoopMenu = ({ onShare, authorName, isOwner }: ScoopMenuProps) => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 10 }}
+            initial={{ opacity: 0, scale: 0.96, y: 4 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            className="absolute right-0 mt-2 w-56 glass-card rounded-2xl border-foreground/10 shadow-2xl z-[100] py-2 overflow-hidden bg-background/95 dark:bg-[#0f172a]/95 backdrop-blur-2xl"
+            exit={{ opacity: 0, scale: 0.96, y: 4 }}
+            transition={{ duration: 0.15 }}
+            className="absolute right-0 bottom-full mb-2 w-56 glass-card rounded-2xl border-foreground/10 shadow-2xl z-[9999] py-2 overflow-hidden bg-background/95 dark:bg-[#0f172a]/95 backdrop-blur-2xl"
           >
             {items.map((item, i) => (
               <button

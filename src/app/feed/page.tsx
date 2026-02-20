@@ -11,9 +11,7 @@ import {
   WifiOff,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import LeftSidebar from "@/components/LeftSidebar";
 import { MainLayout } from "@/components/layouts/MainLayout";
-import { RightPanel } from "@/components/RightPanel";
 import { ScoopCard } from "@/components/ScoopCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ScoopSkeleton } from "@/components/ui/Skeleton";
@@ -126,8 +124,14 @@ export default function FeedPage() {
                 {currentUser?.avatar || "R"}
               </div>
             )}
-            <div className="flex-grow">
+            <div className="flex-grow min-w-0">
+              <label htmlFor="scoop-composer-input" className="sr-only italic">
+                {!canPublish && currentUser?.type === "STUDENT"
+                  ? "Zone de rédaction (WiFi MDS requis)"
+                  : "Écrire un scoop"}
+              </label>
               <textarea
+                id="scoop-composer-input"
                 ref={textareaRef}
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
@@ -138,7 +142,15 @@ export default function FeedPage() {
                     ? "Connectez-vous au WiFi MDS pour scoop..."
                     : "Un scoop ?"
                 }
-                className={`w-full bg-transparent text-foreground placeholder:text-muted outline-none resize-none transition-all duration-300 ${isTyping ? "text-base min-h-[80px] mt-2" : "text-sm min-h-[20px] pt-1 cursor-pointer"}`}
+                rows={1}
+                maxLength={500}
+                aria-invalid={false}
+                aria-describedby={isTyping ? "scoop-composer-actions" : undefined}
+                className={`w-full bg-transparent text-foreground placeholder:text-muted/90 placeholder:italic outline-none resize-none transition-all duration-300 focus:ring-0 ${
+                  isTyping
+                    ? "text-base min-h-[100px] mt-2 leading-relaxed"
+                    : "text-sm min-h-[28px] py-0 leading-[28px] cursor-pointer"
+                }`}
               />
 
               <AnimatePresence>
@@ -147,6 +159,7 @@ export default function FeedPage() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
+                    id="scoop-composer-actions"
                     className="flex items-center justify-between pt-4 border-t border-foreground/5 mt-3"
                   >
                     <div className="flex gap-4 text-muted">
