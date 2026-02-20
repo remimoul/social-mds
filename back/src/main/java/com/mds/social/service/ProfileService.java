@@ -1,12 +1,16 @@
 package com.mds.social.service;
 
 import com.mds.social.model.Badge;
+import com.mds.social.model.Post;
+import com.mds.social.model.PostStatus;
 import com.mds.social.model.User;
 import com.mds.social.repository.BadgeRepository;
+import com.mds.social.repository.PostRepository;
 import com.mds.social.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -14,10 +18,12 @@ public class ProfileService {
 
     private final UserRepository userRepository;
     private final BadgeRepository badgeRepository;
+    private final PostRepository postRepository;
 
-    public ProfileService(UserRepository userRepository, BadgeRepository badgeRepository) {
+    public ProfileService(UserRepository userRepository, BadgeRepository badgeRepository, PostRepository postRepository) {
         this.userRepository = userRepository;
         this.badgeRepository = badgeRepository;
+        this.postRepository = postRepository;
     }
 
     /**
@@ -37,6 +43,13 @@ public class ProfileService {
         }
 
         return user;
+    }
+
+    /**
+     * Gets all visible posts from a user.
+     */
+    public List<Post> getUserPosts(UUID userId) {
+        return postRepository.findByAuthorIdAndStatusOrderByCreatedAtDesc(userId, PostStatus.VISIBLE);
     }
 
     /**

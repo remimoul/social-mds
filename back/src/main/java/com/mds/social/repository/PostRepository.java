@@ -11,5 +11,6 @@ import java.util.UUID;
 @Repository
 public interface PostRepository extends JpaRepository<Post, UUID> {
     List<Post> findByAuthorIdOrderByCreatedAtDesc(UUID authorId);
+    List<Post> findByAuthorIdAndStatusOrderByCreatedAtDesc(UUID authorId, PostStatus status);
     List<Post> findAllByStatusOrderByCreatedAtDesc(PostStatus status);
 }

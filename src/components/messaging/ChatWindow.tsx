@@ -3,6 +3,7 @@
 import { MoreHorizontal, Paperclip, Send, Smile, User } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Conversation, Message } from "@/hooks/useMessaging";
+import { useAuth } from "@/context/AuthContext";
 import { MessageBubble } from "./MessageBubble";
 
 interface ChatWindowProps {
@@ -18,6 +19,7 @@ export const ChatWindow = ({
   onSendMessage,
   conversation,
 }: ChatWindowProps) => {
+  const { user } = useAuth();
   const [inputText, setInputText] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -25,7 +27,7 @@ export const ChatWindow = ({
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, []);
+  }, [messages]);
 
   if (!conversationId) {
     return (
@@ -40,7 +42,7 @@ export const ChatWindow = ({
     );
   }
 
-  const otherParticipant = conversation?.participants.find((p) => p.id !== "1");
+  const otherParticipant = conversation?.participants.find((p) => p.id !== user?.id);
 
   const handleSend = () => {
     if (inputText.trim()) {
@@ -79,7 +81,7 @@ export const ChatWindow = ({
             key={msg.id}
             content={msg.content}
             sentAt={msg.sentAt}
-            isMe={msg.senderId === "1"}
+            isMe={msg.senderId === user?.id}
           />
         ))}
       </div>

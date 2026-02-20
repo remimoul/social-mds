@@ -3,7 +3,7 @@
 import { Client } from "@stomp/stompjs";
 import { useCallback, useEffect, useRef, useState } from "react";
 import SockJS from "sockjs-client";
-import { CONVERSATIONS, MESSAGES } from "@/lib/mock-data";
+import { useAuth } from "@/context/AuthContext";
 
 export type User = {
   id: string;
@@ -34,35 +34,37 @@ export type Conversation = {
 };
 
 export function useMessaging() {
-  const [conversations, setConversations] = useState<Conversation[]>(
-    CONVERSATIONS as unknown as Conversation[],
-  );
-  const [messages, setMessages] = useState<Record<string, Message[]>>(
-    MESSAGES as unknown as Record<string, Message[]>,
-  );
-  const [isLoading, setIsLoading] = useState(false);
+  const { user, token } = useAuth();
+  const [conversations, setConversations] = useState<Conversation[]>([]);
+  const [messages, setMessages] = useState<Record<string, Message[]>>({});
+  const [isLoading, setIsLoading] = useState(true);
   const stompClient = useRef<Client | null>(null);
 
-  // Fetch conversations (keep as backup for real API)
+  // Fetch conversations from real API
   const fetchConversations = useCallback(async () => {
+    if (!token) return;
     try {
-      const response = await fetch("/api/conversations");
+      const response = await fetch("http://localhost:8080/api/conversations", {
+        headers: { "Authorization": `Bearer ${token}` }
+      });
       if (response.ok) {
         const data = await response.json();
         setConversations(data);
       }
     } catch (error) {
-      console.log("Using mock data for conversations");
+      console.error("Failed to fetch conversations", error);
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [token]);
 
-  // Fetch messages for a conversation (keep as backup)
+  // Fetch messages for a conversation from real API
   const fetchMessages = useCallback(async (conversationId: string) => {
+    if (!token) return;
     try {
       const response = await fetch(
-        `/api/conversations/${conversationId}/messages`,
+        `http://localhost:8080/api/conversations/${conversationId}/messages`,
+        { headers: { "Authorization": `Bearer ${token}` } }
       );
       if (response.ok) {
         const data = await response.json();
@@ -72,9 +74,9 @@ export function useMessaging() {
         }));
       }
     } catch (error) {
-      console.log("Using mock data for messages");
+      console.error("Failed to fetch messages", error);
     }
-  }, []);
+  }, [token]);
 
   // Mark conversation as read
   const markAsRead = useCallback((conversationId: string) => {
@@ -95,12 +97,14 @@ export function useMessaging() {
 
   // Send message
   const sendMessage = useCallback((conversationId: string, content: string) => {
-    // Add message locally for immediate feedback (Mock)
+    if (!user) return;
+    
+    // Add message locally for immediate feedback (optimistic UI)
     const newMessage: Message = {
       id: Math.random().toString(36).substr(2, 9),
-      senderId: "1", // Current user ID
+      senderId: user.id, 
       content: content,
-      sentAt: "À l'instant",
+      sentAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       isRead: false,
     };
 
@@ -109,40 +113,27 @@ export function useMessaging() {
       [conversationId]: [...(prev[conversationId] || []), newMessage],
     }));
 
-    // Update last message in conversation list
-    setConversations((prev) =>
-      prev.map((c) =>
-        c.id === conversationId
-          ? {
-              ...c,
-              lastMessage: {
-                content: content,
-                sentAt: "À l'instant",
-                isRead: true,
-                senderId: "1",
-              },
-            }
-          : c,
-      ),
-    );
-
     if (stompClient.current?.connected) {
       stompClient.current.publish({
         destination: `/app/chat/${conversationId}`,
         body: content,
       });
     }
-  }, []);
+  }, [user]);
 
   // WebSocket setup
   useEffect(() => {
+    if (!token) return;
     fetchConversations();
 
     const client = new Client({
-      webSocketFactory: () => new SockJS("/ws"),
+      brokerURL: "ws://localhost:8080/ws",
+      webSocketFactory: () => new SockJS("http://localhost:8080/ws"),
+      connectHeaders: {
+        Authorization: `Bearer ${token}`
+      },
       onConnect: () => {
         console.log("Connected to WebSocket");
-        // Subscribe to user-specific error queue
         client.subscribe("/user/queue/errors", (message) => {
           console.error("Messaging error:", message.body);
         });
@@ -158,35 +149,43 @@ export function useMessaging() {
     return () => {
       client.deactivate();
     };
-  }, [fetchConversations]);
+  }, [fetchConversations, token]);
 
-  // Subscribe to conversation topics when they change or are loaded
+  // Subscribe to conversation topics
   useEffect(() => {
-    if (!stompClient.current?.connected) return;
+    if (!stompClient.current?.connected || !user) return;
 
     const subscriptions = conversations.map((conv) => {
       return stompClient.current?.subscribe(
         `/topic/conversation/${conv.id}`,
         (payload) => {
-          const newMessage: Message = JSON.parse(payload.body);
+          const newMessage = JSON.parse(payload.body);
+          
+          // Don't add if it's our own message (already added via optimistic UI)
+          if (newMessage.sender.id === user.id) return;
 
-          // Update messages list
+          const formattedMessage: Message = {
+            id: newMessage.id,
+            senderId: newMessage.sender.id,
+            content: newMessage.content,
+            sentAt: new Date(newMessage.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          };
+
           setMessages((prev) => ({
             ...prev,
-            [conv.id]: [...(prev[conv.id] || []), newMessage],
+            [conv.id]: [...(prev[conv.id] || []), formattedMessage],
           }));
 
-          // Update last message in conversation list
           setConversations((prev) =>
             prev.map((c) =>
               c.id === conv.id
                 ? {
                     ...c,
                     lastMessage: {
-                      content: newMessage.content,
-                      sentAt: newMessage.sentAt,
+                      content: formattedMessage.content,
+                      sentAt: formattedMessage.sentAt,
                       isRead: false,
-                      senderId: newMessage.senderId,
+                      senderId: formattedMessage.senderId,
                     },
                   }
                 : c,
@@ -198,10 +197,10 @@ export function useMessaging() {
 
     return () => {
       for (const sub of subscriptions) {
-        sub.unsubscribe();
+        if (sub) sub.unsubscribe();
       }
     };
-  }, [conversations]);
+  }, [conversations, user]);
 
   return {
     conversations,
