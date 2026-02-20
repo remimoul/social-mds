@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Badge } from "@/components/ui/Badge";
 import { MOCK_CHANNELS } from "@/lib/mockData";
 
 export default function ChannelsPage() {
@@ -21,10 +22,16 @@ export default function ChannelsPage() {
     <MainLayout maxWidth="max-w-5xl">
       <PageHeader
         title="Canaux"
-        subtitle="de discussion mds"
+        subtitle="Espaces de discussion"
+        className="[&_h1]:text-3xl lg:[&_h1]:text-4xl [&_p]:text-xs [&_p]:tracking-[0.3em]"
         showBackButton={false}
+        action={
+          <Badge variant="emerald" pulse>
+            {MOCK_CHANNELS.length} Salons Live
+          </Badge>
+        }
       >
-        <div className="relative group max-w-2xl">
+        <div className="relative group max-w-2xl mx-auto">
           <Search
             className="absolute left-6 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-blue-500 transition-colors"
             size={20}
@@ -33,44 +40,55 @@ export default function ChannelsPage() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Chercher un canal..."
-            className="glass-input w-full rounded-full py-5 pl-16 pr-8 text-sm font-medium text-white outline-none shadow-2xl border-white/5"
+            placeholder="Chercher un salon, un projet ou un campus..."
+            className="glass-input w-full rounded-full py-5 pl-16 pr-8 text-sm font-medium text-white outline-none shadow-2xl border-white/5 bg-white/[0.02] focus:bg-white/[0.05] transition-all"
           />
         </div>
       </PageHeader>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 px-6 py-10">
+      <div className="flex flex-col gap-4 px-6 py-12 max-w-4xl mx-auto">
         {filteredChannels.map((channel) => (
           <Link
             key={channel.id}
             href={`/channel/${channel.id}`}
-            className="glass-card group rounded-[2.5rem] border-white/10 overflow-hidden hover:scale-[1.02] transition-all"
+            className="glass-card group rounded-3xl border-white/10 p-1 hover:bg-white/[0.03] transition-all duration-500 shadow-xl block relative overflow-hidden"
           >
-            <div
-              className={`h-24 bg-gradient-to-r ${channel.bannerColor} opacity-50 group-hover:opacity-80 transition-opacity`}
-            />
-            <div className="p-8 relative">
-              <div className="absolute -top-10 left-8 w-20 h-20 rounded-3xl bg-[#020617] border border-white/10 flex items-center justify-center text-4xl shadow-2xl">
+            {/* Background Accent Gradient (Subtle) */}
+            <div className={`absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b ${channel.bannerColor} opacity-60`} />
+            
+            <div className="flex items-center gap-6 p-5">
+              {/* Channel Icon */}
+              <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-500 shadow-inner shrink-0">
                 {channel.icon}
               </div>
-              <div className="mt-8 space-y-4">
-                <div className="flex justify-between items-start">
-                  <div>
-                    <h3 className="text-xl font-black uppercase tracking-tight">
-                      {channel.name}
-                    </h3>
-                    <div className="flex items-center gap-2 text-[10px] font-black text-white/20 uppercase tracking-widest mt-1">
-                      <Users size={12} className="text-blue-500" />{" "}
-                      {channel.activeUsers} membres actifs
-                    </div>
-                  </div>
-                  <div className="w-10 h-10 rounded-full glass-card border-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all">
-                    <ChevronRight size={20} />
-                  </div>
+
+              {/* Channel Info */}
+              <div className="flex-grow min-w-0 space-y-1">
+                <div className="flex items-center gap-3">
+                  <h3 className="text-lg lg:text-xl font-black uppercase tracking-tight text-white group-hover:text-blue-400 transition-colors truncate">
+                    {channel.name}
+                  </h3>
+                  <Badge variant="blue" size="xs">
+                    {channel.activeUsers} actifs
+                  </Badge>
                 </div>
-                <p className="text-sm text-white/40 font-medium italic line-clamp-2">
+                <p className="text-sm text-white/30 font-medium italic truncate pr-8">
                   {channel.description}
                 </p>
+              </div>
+
+              {/* Action */}
+              <div className="shrink-0 flex items-center gap-4">
+                <div className="hidden sm:flex -space-x-2">
+                  {[1, 2, 3].map((i) => (
+                    <div key={i} className="w-6 h-6 rounded-full bg-slate-800 border-2 border-[#020617] flex items-center justify-center text-[8px] font-black text-white/20">
+                      {String.fromCharCode(64 + i)}
+                    </div>
+                  ))}
+                </div>
+                <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/20 group-hover:bg-white group-hover:text-black transition-all shadow-xl">
+                  <ChevronRight size={20} />
+                </div>
               </div>
             </div>
           </Link>

@@ -176,7 +176,7 @@ const LeftSidebar = ({
       {/* --- DESKTOP SIDEBAR --- */}
       <aside className="hidden lg:flex fixed left-0 top-0 bottom-0 flex flex-col items-end z-50 pointer-events-none pr-8">
         <motion.nav
-          animate={{ width: isExpanded ? 240 : 80 }}
+          animate={{ width: isExpanded ? "var(--sidebar-expanded-width)" : "var(--sidebar-collapsed-width)" }}
           className="h-full pointer-events-auto relative"
         >
           <SidebarContent />

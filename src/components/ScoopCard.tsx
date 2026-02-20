@@ -18,7 +18,7 @@ import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
 import { MOCK_CHANNELS } from "@/lib/mockData";
-import { formatRelativeDate } from "@/lib/utils";
+import { formatRelativeDate, formatUserName } from "@/lib/utils";
 import type { Comment, Scoop } from "@/types";
 import { FollowButton } from "./ui/FollowButton";
 import { LikeButton } from "./ui/LikeButton";
@@ -133,7 +133,7 @@ export const ScoopCard = ({
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1 sm:gap-2 mb-0.5">
                 <h3 className="font-black text-white text-xs sm:text-sm tracking-tight truncate group-hover/user:text-blue-400 transition-colors">
-                  {scoop.user.name.split(' ')[0]}
+                  {formatUserName(scoop.user.name)}
                 </h3>
                 <RoleBadge role={scoop.user.type} />
               </div>

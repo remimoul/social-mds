@@ -9,6 +9,7 @@ import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { useModal } from "@/context/ModalContext";
 import { useToast } from "@/context/ToastContext";
+import { formatUserName } from "@/lib/utils";
 
 interface ProfileHeaderProps {
   user: User;
@@ -96,7 +97,7 @@ export const ProfileHeader = ({ user }: ProfileHeaderProps) => {
             <div className="space-y-1">
               <div className="flex flex-col lg:flex-row items-center gap-3 lg:gap-4">
                 <h1 className="text-3xl lg:text-5xl font-black text-white tracking-tighter uppercase leading-none">
-                  {user.name.split(' ')[0]}
+                  {formatUserName(user.name)}
                 </h1>
                 <RoleBadge role={user.type} />
               </div>
