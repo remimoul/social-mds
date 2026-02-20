@@ -125,77 +125,56 @@ export default function EventsPage() {
         className="[&_h1]:text-3xl lg:[&_h1]:text-4xl [&_p]:text-xs [&_p]:tracking-[0.3em]"
         showBackButton={false}
         action={
-          <Badge variant="blue" pulse>
-            {filteredEvents.length}{" "}
-            {filteredEvents.length === 1 ? "résultat" : "résultats"}
-          </Badge>
-        }
-      />
-
-      {/* Barre de filtres */}
-      <div
-        className="px-6 sm:px-8 py-4 bg-muted/40 dark:bg-muted/20 border-b border-foreground/5"
-        role="group"
-        aria-label="Filtres des événements"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-center gap-4 max-w-5xl mx-auto">
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <div className="flex items-center gap-2" role="group" aria-label="Période">
-              <span className="text-xs font-medium text-muted shrink-0">Période</span>
-              <span className="inline-flex p-0.5 rounded-lg bg-foreground/5 border border-foreground/10">
-                {TIME_OPTIONS.map(({ id, label }) => (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => setFilters({ time: id })}
-                    aria-pressed={timeFilter === id}
-                    className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
-                      timeFilter === id
-                        ? "bg-foreground text-background shadow-sm"
-                        : "text-foreground/70 hover:text-foreground hover:bg-foreground/5"
-                    }`}
-                  >
-                    {label}
-                    <span className="ml-1 opacity-80">({counts.time[id]})</span>
-                  </button>
-                ))}
-              </span>
-            </div>
-            <div className="flex items-center gap-2 min-w-0" role="group" aria-label="Catégorie">
-              <span className="text-xs font-medium text-muted shrink-0">Catégorie</span>
-              <div className="flex flex-wrap gap-1.5">
-                {CATEGORIES.map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setFilters({ category: cat })}
-                    aria-pressed={categoryFilter === cat}
-                    className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
-                      categoryFilter === cat
-                        ? "bg-foreground text-background"
-                        : "bg-foreground/5 text-foreground/80 hover:bg-foreground/10 hover:text-foreground border border-transparent"
-                    }`}
-                  >
-                    {cat}
-                    <span className="ml-0.5 opacity-70">({counts.category[cat]})</span>
-                  </button>
-                ))}
-              </div>
-            </div>
+          <div className="flex items-center gap-1.5">
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="p-1.5 rounded text-muted hover:text-foreground hover:bg-foreground/10 transition-colors"
+                aria-label="Réinitialiser les filtres"
+                title="Réinitialiser"
+              >
+                <RotateCcw size={14} />
+              </button>
+            )}
+            <Badge variant="blue" pulse>
+              {filteredEvents.length}
+            </Badge>
           </div>
-          {hasActiveFilters && (
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="sm:ml-auto flex items-center gap-1.5 text-xs font-medium text-muted hover:text-foreground transition-colors shrink-0"
-              aria-label="Réinitialiser les filtres"
-            >
-              <RotateCcw size={14} />
-              Réinitialiser
-            </button>
-          )}
+        }
+      >
+        <div className="flex items-center gap-2 -mt-2" role="group" aria-label="Filtres période et catégorie">
+          <span className="inline-flex rounded-md bg-foreground/5 border border-foreground/10 p-0.5">
+            {TIME_OPTIONS.map(({ id, label }) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setFilters({ time: id })}
+                aria-pressed={timeFilter === id}
+                className={`px-2 py-1 rounded text-[11px] font-medium transition-colors ${
+                  timeFilter === id
+                    ? "bg-foreground text-background"
+                    : "text-foreground/70 hover:text-foreground"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </span>
+          <select
+            value={categoryFilter}
+            onChange={(e) => setFilters({ category: e.target.value })}
+            aria-label="Catégorie"
+            className="h-7 min-w-0 rounded-md border border-foreground/10 bg-foreground/5 px-2 text-[11px] font-medium text-foreground focus:outline-none focus:ring-1 focus:ring-foreground/20"
+          >
+            {CATEGORIES.map((cat) => (
+              <option key={cat} value={cat}>
+                {cat} ({counts.category[cat]})
+              </option>
+            ))}
+          </select>
         </div>
-      </div>
+      </PageHeader>
 
       <div className="px-6 py-10">
         {isLoading ? (
