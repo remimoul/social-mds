@@ -8,6 +8,7 @@ import { Header } from "@/components/Header";
 import { AuthProvider } from "@/context/AuthContext";
 import { ModalProvider } from "@/context/ModalContext";
 import { ToastProvider } from "@/context/ToastContext";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,21 +33,23 @@ export default function RootLayout({
     pathname === "/support";
 
   return (
-    <html lang="fr" className="dark" style={{ colorScheme: "dark" }}>
+    <html lang="fr" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-[#020617] text-white selection:bg-blue-500/30 overflow-x-hidden`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-background text-foreground selection:bg-blue-500/30 overflow-x-hidden`}
       >
-        <div className="relative z-10 flex flex-col min-h-screen">
-          <AuthProvider>
-            <ToastProvider>
-              <ModalProvider>
-                {showHeaderFooter && <Header />}
-                <main className="flex-grow">{children}</main>
-                {showHeaderFooter && <Footer />}
-              </ModalProvider>
-            </ToastProvider>
-          </AuthProvider>
-        </div>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+          <div className="relative z-10 flex flex-col min-h-screen">
+            <AuthProvider>
+              <ToastProvider>
+                <ModalProvider>
+                  {showHeaderFooter && <Header />}
+                  <main className="flex-grow">{children}</main>
+                  {showHeaderFooter && <Footer />}
+                </ModalProvider>
+              </ToastProvider>
+            </AuthProvider>
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   );

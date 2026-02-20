@@ -30,9 +30,9 @@ export const SidebarItem = ({
   const baseStyles =
     "flex items-center gap-4 p-2 rounded-full cursor-pointer transition-all min-h-[44px]";
   const activeStyles = active
-    ? "bg-white/10 text-white font-black"
-    : "text-white/40 hover:bg-white/5 hover:text-white";
-  const dangerStyles = "text-red-500/60 hover:bg-red-500/10 hover:text-red-500";
+    ? "bg-foreground/10 text-foreground font-black"
+    : "text-muted hover:bg-foreground/5 hover:text-foreground";
+  const dangerStyles = "text-red-600 hover:bg-red-500/10 font-bold";
 
   return (
     <Link
@@ -48,7 +48,7 @@ export const SidebarItem = ({
       <div className="w-10 h-10 flex items-center justify-center shrink-0 relative">
         {icon}
         {badgeCount !== undefined && badgeCount > 0 && (
-          <div className="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-blue-500 shadow-[0_0_15px_rgba(59,130,246,1)] border-2 border-[#020617] z-10 animate-pulse" />
+          <div className="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-blue-600 shadow-lg border-2 border-background z-10 animate-pulse" />
         )}
       </div>
       {isExpanded && (

@@ -52,8 +52,8 @@ export const FollowButton = ({
       className={cn(
         "relative flex items-center justify-center gap-2 rounded-xl font-black uppercase tracking-[0.1em] transition-all duration-300",
         isFollowing
-          ? "bg-white/5 border border-white/10 text-white/40 hover:text-red-500 hover:bg-red-500/10 hover:border-red-500/20 group/unfollow"
-          : "bg-white text-slate-900 hover:bg-blue-50 hover:scale-105 active:scale-95 shadow-[0_10px_20px_rgba(255,255,255,0.1)]",
+          ? "bg-foreground/5 border border-foreground/10 text-muted hover:text-red-500 hover:bg-red-500/10 hover:border-red-500/20 group/unfollow"
+          : "bg-foreground text-background border-2 border-foreground/20 shadow-md shadow-black/10 dark:bg-slate-200 dark:text-slate-900 dark:border-slate-300/80 dark:shadow-lg dark:shadow-black/20 hover:opacity-90 hover:scale-105 active:scale-95",
         size === "sm" ? "px-4 py-2 text-[8px]" : "px-6 py-2.5 text-[9px]",
         className,
       )}

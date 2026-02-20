@@ -86,19 +86,19 @@ export const EditProfileModal = ({ isOpen, onClose }: EditProfileModalProps) => 
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
               role="dialog"
               aria-modal="true"
-              className="w-full max-w-2xl glass-card rounded-[3rem] border-white/10 shadow-[0_0_100px_rgba(37,99,235,0.1)] overflow-hidden pointer-events-auto bg-[#020617]/90"
+              className="w-full max-w-2xl glass-card rounded-[3rem] border-foreground/10 shadow-[0_0_100px_rgba(37,99,235,0.08)] dark:shadow-[0_0_100px_rgba(37,99,235,0.1)] overflow-hidden pointer-events-auto bg-background/95 dark:bg-[#020617]/90"
             >
               {/* Header */}
-              <div className="px-8 py-6 border-b border-white/5 flex items-center justify-between">
+              <div className="px-8 py-6 border-b border-foreground/5 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-2xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
                     <User size={20} className="text-white" />
                   </div>
                   <div>
-                    <h2 className="text-lg font-black tracking-tight text-white uppercase">
+                    <h2 className="text-lg font-black tracking-tight text-foreground uppercase">
                       Modifier le profil
                     </h2>
-                    <p className="text-[10px] font-bold text-white/30 uppercase tracking-[0.2em]">
+                    <p className="text-[10px] font-bold text-muted uppercase tracking-[0.2em]">
                       Personnalisez votre présence sur MDS
                     </p>
                   </div>
@@ -106,7 +106,7 @@ export const EditProfileModal = ({ isOpen, onClose }: EditProfileModalProps) => 
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-10 h-10 rounded-full flex items-center justify-center text-white/20 hover:text-white hover:bg-white/5 transition-all"
+                  className="w-10 h-10 rounded-full flex items-center justify-center text-muted hover:text-foreground hover:bg-foreground/5 transition-all"
                 >
                   <X size={20} />
                 </button>
@@ -117,7 +117,7 @@ export const EditProfileModal = ({ isOpen, onClose }: EditProfileModalProps) => 
                   {/* Avatar Edit */}
                   <div className="flex flex-col items-center gap-4">
                     <div className="relative group cursor-pointer">
-                      <div className="w-32 h-32 rounded-[2.5rem] bg-zinc-800 flex items-center justify-center text-4xl font-bold text-white/20 border-2 border-dashed border-white/10 group-hover:border-indigo-500 transition-all overflow-hidden">
+                      <div className="w-32 h-32 rounded-[2.5rem] bg-foreground/10 flex items-center justify-center text-4xl font-bold text-muted border-2 border-dashed border-foreground/10 group-hover:border-indigo-500 transition-all overflow-hidden">
                         {formData.avatar ? (
                           formData.avatar.length === 1 ? (
                             <span>{formData.avatar}</span>
@@ -132,54 +132,54 @@ export const EditProfileModal = ({ isOpen, onClose }: EditProfileModalProps) => 
                         <Camera size={32} className="text-white" />
                       </div>
                     </div>
-                    <p className="text-[10px] font-black uppercase tracking-widest text-white/20">Cliquez pour changer d&apos;avatar</p>
+                    <p className="text-[10px] font-black uppercase tracking-widest text-muted">Cliquez pour changer d&apos;avatar</p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-[0.2em] text-white/30 ml-4">Nom complet</label>
+                      <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted ml-4">Nom complet</label>
                       <input
                         type="text"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full glass-card bg-white/5 border-white/5 rounded-2xl px-6 py-4 text-sm text-white outline-none focus:border-white/20 transition-all"
+                        className="w-full glass-input rounded-2xl px-6 py-4 text-sm text-foreground outline-none focus:border-foreground/20 transition-all"
                         placeholder="Votre nom"
                         required
                       />
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-[0.2em] text-white/30 ml-4">Campus</label>
+                      <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted ml-4">Campus</label>
                       <div className="relative">
                         <select
                           value={formData.campus}
                           onChange={(e) => setFormData({ ...formData, campus: e.target.value })}
-                          className="w-full glass-card bg-white/5 border-white/5 rounded-2xl px-6 py-4 text-sm text-white outline-none focus:border-white/20 transition-all appearance-none"
+                          className="w-full glass-input rounded-2xl px-6 py-4 text-sm text-foreground outline-none focus:border-foreground/20 transition-all appearance-none"
                         >
                           {CAMPUSES.map(c => <option key={c} value={c}>{c}</option>)}
                         </select>
-                        <MapPin size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/20 pointer-events-none" />
+                        <MapPin size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
                       </div>
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black uppercase tracking-[0.2em] text-white/30 ml-4">Ma Bio</label>
+                    <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted ml-4">Ma Bio</label>
                     <textarea
                       value={formData.bio}
                       onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-                      className="w-full glass-card bg-white/5 border-white/5 rounded-[2rem] px-6 py-4 text-sm text-white outline-none focus:border-white/20 transition-all min-h-[120px] resize-none"
+                      className="w-full glass-input rounded-[2rem] px-6 py-4 text-sm text-foreground outline-none focus:border-foreground/20 transition-all min-h-[120px] resize-none"
                       placeholder="Dites-en un peu plus sur vous..."
                     />
                   </div>
                 </div>
 
                 {/* Footer */}
-                <div className="px-8 py-6 bg-white/5 border-t border-white/5 flex items-center justify-end gap-4">
+                <div className="px-8 py-6 bg-foreground/5 border-t border-foreground/5 flex items-center justify-end gap-4">
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-8 py-3 rounded-full text-[10px] font-black uppercase tracking-widest text-white/30 hover:text-white transition-all"
+                    className="px-8 py-3 rounded-full text-[10px] font-black uppercase tracking-widest text-muted hover:text-foreground transition-all"
                   >
                     Annuler
                   </button>

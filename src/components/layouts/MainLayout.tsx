@@ -41,7 +41,7 @@ export const MainLayout = ({
       {/* Floating Mobile Burger Button */}
       <button
         onClick={toggleMobileMenu}
-        className="lg:hidden fixed top-4 left-4 z-[100] w-11 h-11 rounded-xl glass-card border-white/10 bg-[#020617]/80 backdrop-blur-lg flex items-center justify-center text-white/60 hover:text-white transition-all shadow-2xl active:scale-90"
+        className="lg:hidden fixed top-4 left-4 z-[100] w-11 h-11 rounded-xl glass-card border-foreground/10 bg-background/80 dark:bg-[#020617]/80 backdrop-blur-lg flex items-center justify-center text-muted hover:text-foreground transition-all shadow-2xl active:scale-90"
         aria-label="Menu"
       >
         <Menu size={22} />

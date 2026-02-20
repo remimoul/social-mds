@@ -23,12 +23,12 @@ export const MessageBubble = ({
         className={`max-w-[80%] px-4 py-3 rounded-2xl text-sm ${
           isMe
             ? "bg-gradient-to-tr from-blue-600 to-indigo-600 text-white rounded-tr-none"
-            : "bg-white/5 border border-white/10 text-white rounded-tl-none"
+            : "bg-foreground/5 border border-foreground/10 text-foreground rounded-tl-none"
         }`}
       >
         <p className="leading-relaxed">{content}</p>
       </div>
-      <span className="text-[10px] font-bold text-white/20 mt-1 uppercase tracking-tighter">
+      <span className="text-[10px] font-bold text-muted mt-1 uppercase tracking-tighter">
         {sentAt}
       </span>
     </motion.div>

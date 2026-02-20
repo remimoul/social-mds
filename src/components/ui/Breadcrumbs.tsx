@@ -47,10 +47,10 @@ export const Breadcrumbs = () => {
   };
 
   return (
-    <nav className="flex items-center gap-3 text-[11px] font-black uppercase tracking-[0.2em] text-white/30 mb-8 px-2">
+    <nav className="flex items-center gap-3 text-[11px] font-black uppercase tracking-[0.2em] text-muted mb-8 px-2">
       <Link
         href="/feed"
-        className="hover:text-blue-400 transition-colors flex items-center gap-2"
+        className="hover:text-blue-500 transition-colors flex items-center gap-2"
       >
         <Home size={14} />
       </Link>
@@ -67,7 +67,7 @@ export const Breadcrumbs = () => {
         ) {
           return (
             <div key={href} className="flex items-center gap-3">
-              <ChevronRight size={12} className="text-white/10" />
+              <ChevronRight size={12} className="text-muted" />
               <Link
                 href={
                   segment === "channel"
@@ -76,7 +76,7 @@ export const Breadcrumbs = () => {
                       ? "/events"
                       : "/feed"
                 }
-                className="hover:text-white transition-colors"
+                className="hover:text-foreground transition-colors"
               >
                 {segment === "channel"
                   ? "Canaux"
@@ -90,13 +90,13 @@ export const Breadcrumbs = () => {
 
         return (
           <div key={href} className="flex items-center gap-3">
-            <ChevronRight size={12} className="text-white/10" />
+            <ChevronRight size={12} className="text-muted" />
             {isLast ? (
-              <span className="text-white/80 truncate max-w-[200px]">
+              <span className="text-foreground truncate max-w-[200px]">
                 {label}
               </span>
             ) : (
-              <Link href={href} className="hover:text-white transition-colors">
+              <Link href={href} className="hover:text-foreground transition-colors">
                 {label}
               </Link>
             )}
