@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
+import { useToast } from "@/context/ToastContext";
 import { cn } from "@/lib/utils";
 
 interface ScoopMenuProps {
@@ -25,6 +26,7 @@ export const ScoopMenu = ({ onShare, authorName, isOwner }: ScoopMenuProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const { user } = useAuth();
+  const { showToast } = useToast();
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -43,11 +45,15 @@ export const ScoopMenu = ({ onShare, authorName, isOwner }: ScoopMenuProps) => {
       label: `Profil de ${authorName.split(" ")[0]}`,
       onClick: () => {},
     },
-    { icon: <BellOff size={14} />, label: "Masquer", onClick: () => {} },
+    { 
+      icon: <BellOff size={14} />, 
+      label: "Masquer", 
+      onClick: () => showToast("Ce scoop sera masqué pour vous.", "info") 
+    },
     {
       icon: <ShieldAlert size={14} />,
       label: "Signaler",
-      onClick: () => {},
+      onClick: () => showToast("Signalement envoyé à la modération.", "error"),
       variant: "danger",
     },
   ];
@@ -56,7 +62,7 @@ export const ScoopMenu = ({ onShare, authorName, isOwner }: ScoopMenuProps) => {
     items.push({
       icon: <Trash2 size={14} />,
       label: "Supprimer",
-      onClick: () => {},
+      onClick: () => showToast("Scoop supprimé définitivement.", "success"),
       variant: "danger",
     });
   }

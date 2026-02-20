@@ -17,13 +17,17 @@ import {
   WifiOff,
   Zap,
   X,
+  LogOut,
 } from "lucide-react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { useModal } from "@/context/ModalContext";
+import { useToast } from "@/context/ToastContext";
 import { SidebarItem } from "./ui/SidebarItem";
 import { SidebarProfile } from "./ui/SidebarProfile";
+import { ConfirmModal } from "./ui/ConfirmModal";
 
 const LeftSidebar = ({
   isExpanded,
@@ -34,7 +38,31 @@ const LeftSidebar = ({
 }) => {
   const pathname = usePathname();
   const { openCreateScoop, isMobileMenuOpen, setIsMobileMenuOpen } = useModal();
-  const { user: currentUser, isMdsWifi, setWifiStatus } = useAuth();
+  const { user: currentUser, isMdsWifi, setWifiStatus, logout } = useAuth();
+  const { showToast } = useToast();
+  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
+
+  const handleLogout = () => {
+    setIsLogoutModalOpen(true);
+  };
+
+  const confirmLogout = () => {
+    showToast("Déconnexion réussie.", "info");
+    logout();
+    if (isMobileMenuOpen) setIsMobileMenuOpen(false);
+    setIsLogoutModalOpen(false);
+  };
+
+  const handleWifiToggle = () => {
+    const newStatus = !isMdsWifi;
+    setWifiStatus(newStatus);
+    showToast(
+      newStatus 
+        ? "Connecté au WiFi MDS. Tu peux maintenant publier !" 
+        : "Hors réseau MDS. Publication restreinte.",
+      newStatus ? "success" : "info"
+    );
+  };
 
   const dashboardHref = currentUser?.type === "ADMIN" ? "/admin" : "/dashboard";
 
@@ -58,7 +86,7 @@ const LeftSidebar = ({
   ];
 
   const SidebarContent = ({ mobile = false }: { mobile?: boolean }) => (
-    <div className="h-full flex flex-col glass-card lg:rounded-r-[40px] border-l-0 border-white/10 shadow-2xl pointer-events-auto relative overflow-hidden">
+    <div className="h-full flex flex-col glass-card lg:rounded-r-[40px] border-l-0 border-white/10 shadow-2xl pointer-events-auto relative">
       <div className="shrink-0 pt-8 pb-6 flex justify-between items-center px-6 lg:justify-center">
         <Link href="/" onClick={() => mobile && setIsMobileMenuOpen(false)} className="block hover:scale-110 transition-transform">
           <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-xl">
@@ -75,7 +103,7 @@ const LeftSidebar = ({
         )}
       </div>
 
-      <nav className="flex-1 min-h-0 flex flex-col gap-1 w-full px-3 overflow-y-auto no-scrollbar">
+      <nav className="flex-1 min-h-0 flex flex-col gap-1 w-full px-3 overflow-y-auto no-scrollbar overflow-x-hidden">
         {menuItems.map((item) => (
           <SidebarItem
             key={item.href}
@@ -88,6 +116,17 @@ const LeftSidebar = ({
             onClick={() => mobile && setIsMobileMenuOpen(false)}
           />
         ))}
+        
+        <SidebarItem 
+          icon={<LogOut size={22} />}
+          label="Déconnexion"
+          href="#"
+          active={false}
+          isExpanded={mobile ? true : isExpanded}
+          variant="danger"
+          onClick={handleLogout}
+          className="mt-4"
+        />
       </nav>
 
       <div className="shrink-0 flex flex-col items-center gap-4 w-full px-3 pt-4 pb-6 border-t border-white/5">
@@ -110,31 +149,15 @@ const LeftSidebar = ({
           {(mobile || isExpanded) && <span className="font-black uppercase tracking-widest text-xs">Créer un Scoop</span>}
         </button>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-center w-full px-2 mt-2">
           <button
-            onClick={() => setWifiStatus(!isMdsWifi)}
-            aria-label={
-              isMdsWifi ? "WiFi MDS Connecté" : "WiFi MDS Déconnecté"
-            }
-            className={`w-10 h-10 flex items-center justify-center rounded-full transition-all ${isMdsWifi ? "text-green-500 bg-green-500/10" : "text-white/20 hover:bg-white/5"}`}
+            onClick={handleWifiToggle}
+            aria-label={isMdsWifi ? "WiFi MDS Connecté" : "WiFi MDS Déconnecté"}
+            className={`w-10 h-10 flex items-center justify-center rounded-xl transition-all ${isMdsWifi ? "text-green-500 bg-green-500/10 border border-green-500/20" : "text-white/20 hover:bg-white/5 border border-white/5"}`}
             type="button"
           >
             {isMdsWifi ? <Wifi size={20} /> : <WifiOff size={20} />}
           </button>
-          {!mobile && (
-            <button
-              type="button"
-              onClick={() => setIsExpanded(!isExpanded)}
-              aria-label={isExpanded ? "Réduire" : "Agrandir"}
-              className="w-10 h-10 flex items-center justify-center rounded-full text-white/20 hover:bg-white/5 hover:text-white transition-colors"
-            >
-              {isExpanded ? (
-                <ChevronLeft size={20} />
-              ) : (
-                <ChevronRight size={20} />
-              )}
-            </button>
-          )}
         </div>
       </div>
     </div>
@@ -142,17 +165,39 @@ const LeftSidebar = ({
 
   return (
     <>
+      <ConfirmModal
+        isOpen={isLogoutModalOpen}
+        onClose={() => setIsLogoutModalOpen(false)}
+        onConfirm={confirmLogout}
+        title="Se déconnecter ?"
+        description="Voulez-vous vraiment quitter votre session Pulse ?"
+      />
+
       {/* --- DESKTOP SIDEBAR --- */}
       <aside className="hidden lg:flex fixed left-0 top-0 bottom-0 flex flex-col items-end z-50 pointer-events-none pr-8">
         <motion.nav
           animate={{ width: isExpanded ? 240 : 80 }}
-          className="h-full pointer-events-auto"
+          className="h-full pointer-events-auto relative"
         >
           <SidebarContent />
+          
+          {/* Floating Toggle Button - OUTSIDE glass-card to avoid overflow:hidden */}
+          <button
+            type="button"
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="absolute -right-5 top-[15%] w-10 h-10 rounded-full bg-white text-slate-950 flex items-center justify-center shadow-[0_0_20px_rgba(0,0,0,0.4)] z-[60] hover:scale-110 active:scale-90 transition-all border-[5px] border-[#020617] cursor-pointer"
+            aria-label={isExpanded ? "Réduire" : "Agrandir"}
+          >
+            {isExpanded ? (
+              <ChevronLeft size={20} strokeWidth={3} />
+            ) : (
+              <ChevronRight size={20} strokeWidth={3} />
+            )}
+          </button>
         </motion.nav>
       </aside>
 
-      {/* --- MOBILE DRAWER (Burger Menu) --- */}
+      {/* --- MOBILE DRAWER --- */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <>

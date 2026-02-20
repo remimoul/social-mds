@@ -14,6 +14,7 @@ import {
 import Link from "next/link";
 import { useState } from "react";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { useToast } from "@/context/ToastContext";
 
 // --- Types ---
 type FlaggedPost = {
@@ -54,10 +55,14 @@ const MOCK_FLAGGED: FlaggedPost[] = [
 
 export default function ModerationPage() {
   const [items, setItems] = useState(MOCK_FLAGGED);
+  const { showToast } = useToast();
 
-  const handleAction = (id: string, _action: string) => {
+  const handleAction = (id: string, action: string) => {
     setItems(items.filter((item) => item.id !== id));
-    // In real app: call API /api/admin/moderation/action
+    
+    if (action === "approve") showToast("Contenu approuvé et restauré.", "success");
+    if (action === "reject") showToast("Contenu supprimé définitivement.", "info");
+    if (action === "ban") showToast("Utilisateur banni et contenu retiré.", "error");
   };
 
   return (

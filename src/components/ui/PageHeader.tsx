@@ -9,6 +9,7 @@ interface PageHeaderProps {
   title: string;
   subtitle?: string;
   showBackButton?: boolean;
+  showBreadcrumbs?: boolean;
   action?: React.ReactNode;
   sticky?: boolean;
   className?: string;
@@ -19,6 +20,7 @@ export const PageHeader = ({
   title,
   subtitle,
   showBackButton = true,
+  showBreadcrumbs = true,
   action,
   sticky = true,
   className,
@@ -35,7 +37,7 @@ export const PageHeader = ({
       )}
     >
       <div className="px-8 py-8 space-y-6">
-        <Breadcrumbs />
+        {showBreadcrumbs && <Breadcrumbs />}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-6">
             {showBackButton && (

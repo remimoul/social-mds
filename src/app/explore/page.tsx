@@ -9,6 +9,7 @@ import { MainLayout } from "@/components/layouts/MainLayout";
 import { FollowButton } from "@/components/ui/FollowButton";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ScoopSkeleton, UserSkeleton } from "@/components/ui/Skeleton";
+import { useToast } from "@/context/ToastContext";
 
 const TOP_SCOOPS = [
   {
@@ -54,6 +55,7 @@ const SUGGESTED_PEOPLE = [
 
 export default function ExplorePage() {
   const router = useRouter();
+  const { showToast } = useToast();
   const [activeTab, setActiveFilter] = useState("Tous");
   const [searchQuery, setSearchQuery] = useState("");
   const [isLoading, setIsLoading] = useState(true);
@@ -70,6 +72,10 @@ export default function ExplorePage() {
     if (searchQuery.trim()) {
       router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
     }
+  };
+
+  const handleTagClick = (tag: string) => {
+    showToast(`Abonné au tag #${tag}`, "info");
   };
 
   return (
@@ -209,6 +215,7 @@ export default function ExplorePage() {
               )}
               <button
                 type="button"
+                onClick={() => showToast("Chargement de plus de suggestions...", "info")}
                 className="w-full py-3 mt-4 rounded-full bg-white/5 border border-white/5 text-[9px] font-black uppercase tracking-widest text-white/40 hover:text-white transition-all"
               >
                 Voir plus
@@ -235,6 +242,7 @@ export default function ExplorePage() {
               ].map((tag) => (
                 <span
                   key={tag}
+                  onClick={() => handleTagClick(tag)}
                   className="px-4 py-2 rounded-full glass-card border-white/10 text-[9px] font-black uppercase tracking-widest text-white/40 hover:text-white hover:border-white/30 cursor-pointer transition-all"
                 >
                   #{tag}

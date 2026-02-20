@@ -101,6 +101,11 @@ export const ScoopCard = ({
 
   const isOwner = currentUser?.handle === scoop.user.handle;
 
+  const handleRepost = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    showToast("Scoop partagé sur ton profil !", "success");
+  };
+
   return (
     <>
       <motion.div
@@ -204,7 +209,7 @@ export const ScoopCard = ({
 
             <button
               type="button"
-              onClick={(e) => e.stopPropagation()}
+              onClick={handleRepost}
               aria-label="Partager ce scoop"
               className="flex items-center gap-2 text-white/40 hover:text-green-400 transition-all hover:scale-110"
             >

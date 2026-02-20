@@ -83,7 +83,7 @@ export default function ProfilePage({ params }: ProfilePageProps) {
 
   return (
     <MainLayout maxWidth="max-w-5xl">
-      <PageHeader title={user.name} showBackButton />
+      <PageHeader title={user.name.split(' ')[0]} showBackButton showBreadcrumbs={false} />
       
       <div className="pb-32 px-4 lg:px-0">
         <ProfileHeader user={user} />
