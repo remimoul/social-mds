@@ -30,9 +30,9 @@ export default function MessagesPage() {
   const {
     conversations,
     messages,
-    sendMessage,
     isLoading,
     fetchMessages,
+    sendMessage,
     markAsRead,
     deleteConversation,
     deleteMessage,
@@ -40,8 +40,9 @@ export default function MessagesPage() {
 
   const handleSelectConversation = (id: string) => {
     setSelectedConversationId(id);
-    fetchMessages(id);
-    markAsRead(id);
+    if (!messages[id]) {
+      fetchMessages(id);
+    }
   };
 
   const openDeleteConversationConfirm = (id: string) => {

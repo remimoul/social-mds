@@ -1,13 +1,14 @@
 package com.mds.social.controller;
 
+import com.mds.social.model.Post;
 import com.mds.social.model.User;
 import com.mds.social.repository.UserRepository;
 import com.mds.social.service.ProfileService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -22,18 +23,11 @@ public class ProfileController {
         this.userRepository = userRepository;
     }
 
-    /**
-     * Gets a user's public profile (Issue #18).
-     * @param id The ID of the user.
-     * @param jwt The authenticated user (viewer).
-     * @return Public user profile.
-     */
     @GetMapping("/{id}")
     public ResponseEntity<User> getProfile(@PathVariable UUID id,
-                                         @AuthenticationPrincipal Jwt jwt) {
+                                         @AuthenticationPrincipal String email) {
         UUID viewerId = null;
-        if (jwt != null) {
-            String email = jwt.getClaimAsString("email");
+        if (email != null) {
             viewerId = userRepository.findByEmail(email).map(User::getId).orElse(null);
         }
 
@@ -43,5 +37,10 @@ public class ProfileController {
         } catch (IllegalArgumentException e) {
             return ResponseEntity.notFound().build();
         }
+    }
+
+    @GetMapping("/{id}/posts")
+    public ResponseEntity<List<Post>> getProfilePosts(@PathVariable UUID id) {
+        return ResponseEntity.ok(profileService.getUserPosts(id));
     }
 }

@@ -1,4 +1,5 @@
 com/mds/social/service/AdminService.class
+com/mds/social/model/AuthToken.class
 com/mds/social/service/MessageService.class
 com/mds/social/config/SecurityConfig.class
 com/mds/social/dto/TopicStat$TopicStatBuilder.class
@@ -6,6 +7,7 @@ com/mds/social/model/AuthorizedEmail$AuthorizedEmailBuilder.class
 com/mds/social/controller/StatsController.class
 com/mds/social/controller/HealthController.class
 com/mds/social/model/Post$PostBuilder.class
+com/mds/social/service/AuthService.class
 com/mds/social/config/OpenApiConfig.class
 com/mds/social/config/WebSocketConfig.class
 com/mds/social/model/Role.class
@@ -15,17 +17,21 @@ com/mds/social/model/Conversation$ConversationBuilder.class
 com/mds/social/dto/TopicStat$Trend.class
 com/mds/social/model/BannedWord$BannedWordBuilder.class
 com/mds/social/dto/PostResponse$PostResponseBuilder.class
+com/mds/social/controller/AuthController.class
 com/mds/social/model/User.class
 com/mds/social/SocialMdsApplication.class
 com/mds/social/controller/UserController.class
 com/mds/social/service/MailingListService.class
 com/mds/social/controller/UserController$UpdateUserRequest.class
 com/mds/social/model/Badge$BadgeBuilder.class
+com/mds/social/repository/AuthTokenRepository.class
 com/mds/social/controller/ChatRestController.class
 com/mds/social/repository/BannedWordRepository.class
+com/mds/social/security/JwtService.class
 com/mds/social/repository/ConversationRepository.class
 com/mds/social/repository/BadgeRepository.class
 com/mds/social/controller/ChatController.class
+com/mds/social/service/IpVerificationService.class
 com/mds/social/service/ModerationService.class
 com/mds/social/dto/AdminStatsResponse$AdminStatsResponseBuilder.class
 com/mds/social/controller/AdminController.class
@@ -47,6 +53,7 @@ com/mds/social/service/ProfileService.class
 com/mds/social/dto/TopicStat.class
 com/mds/social/model/Conversation.class
 com/mds/social/dto/PostResponse.class
+com/mds/social/security/JwtAuthenticationFilter.class
 com/mds/social/dto/PostRequestDTO.class
 com/mds/social/dto/AdminStatsResponse.class
 com/mds/social/repository/PostRepository.class

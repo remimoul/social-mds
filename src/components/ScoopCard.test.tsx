@@ -14,7 +14,8 @@ const mockScoop = {
   },
   content: "Ceci est un scoop de test #MDS",
   time: "2m",
-  stats: { comments: 0, likes: 10 },
+  createdAt: new Date().toISOString(),
+  stats: { comments: 0, likes: 10, views: 100 },
   campus: "Paris",
 };
 
