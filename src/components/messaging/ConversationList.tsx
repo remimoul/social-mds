@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import type { Conversation } from "@/hooks/useMessaging";
+import { useAuth } from "@/context/AuthContext";
 
 interface ConversationListProps {
   conversations: Conversation[];
@@ -16,6 +17,7 @@ export const ConversationList = ({
   onSelectConversation,
   selectedId,
 }: ConversationListProps) => {
+  const { user } = useAuth();
   if (isLoading) {
     return (
       <div className="p-4 flex flex-col gap-4">
@@ -38,7 +40,7 @@ export const ConversationList = ({
         <div className="space-y-2">
           {conversations.map((conv) => {
             const otherParticipant = conv.participants.find(
-              (p) => p.id !== "1",
+              (p) => p.id !== user?.id,
             );
             const isActive = selectedId === conv.id;
 
@@ -72,7 +74,7 @@ export const ConversationList = ({
                     </p>
                   </div>
                   {!conv.lastMessage.isRead &&
-                    conv.lastMessage.senderId !== "1" && (
+                    conv.lastMessage.senderId !== user?.id && (
                       <div className="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)] animate-pulse" />
                     )}
                 </div>

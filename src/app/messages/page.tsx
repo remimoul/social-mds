@@ -1,80 +1,54 @@
 "use client";
 
-import { Plus, Search } from "lucide-react";
 import { useState } from "react";
-import LeftSidebar from "@/components/LeftSidebar";
-import { ChatWindow } from "@/components/messaging/ChatWindow";
+import { MainLayout } from "@/components/layouts/MainLayout";
 import { ConversationList } from "@/components/messaging/ConversationList";
-
+import { ChatWindow } from "@/components/messaging/ChatWindow";
 import { useMessaging } from "@/hooks/useMessaging";
 
 export default function MessagesPage() {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [selectedConversationId, setSelectedConversationId] = useState<
-    string | null
-  >(null);
   const {
     conversations,
     messages,
-    sendMessage,
     isLoading,
     fetchMessages,
-    markAsRead,
+    sendMessage,
   } = useMessaging();
+
+  const [selectedConversationId, setSelectedConversationId] = useState<string | null>(null);
 
   const handleSelectConversation = (id: string) => {
     setSelectedConversationId(id);
-    fetchMessages(id);
-    markAsRead(id);
+    if (!messages[id]) {
+      fetchMessages(id);
+    }
   };
 
+  const selectedConversation = conversations.find(c => c.id === selectedConversationId);
+
   return (
-    <div className="min-h-screen bg-[#020617] text-white overflow-hidden flex">
-      {/* Background blobs */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
-        <div className="absolute top-0 right-0 w-[60vw] h-[60vw] bg-blue-600/5 blur-[120px] rounded-full" />
-        <div className="absolute bottom-0 left-0 w-[50vw] h-[50vw] bg-purple-600/5 blur-[120px] rounded-full" />
-      </div>
-
-      <LeftSidebar isExpanded={isExpanded} setIsExpanded={setIsExpanded} />
-
-      <main
-        className={`flex-grow transition-all duration-500 flex h-screen ${isExpanded ? "pl-[280px]" : "pl-32"}`}
-      >
-        <div className="flex-grow max-w-7xl mx-auto flex w-full h-full py-8 pr-8 gap-6">
-          {/* Left Panel: Conversations */}
-          <div className="w-[350px] flex flex-col gap-6 h-full">
-            {/* List */}
-            <div className="glass-card flex-grow rounded-[32px] border-white/5 overflow-hidden">
-              <ConversationList
-                conversations={conversations}
-                isLoading={isLoading}
-                selectedId={selectedConversationId}
-                onSelectConversation={handleSelectConversation}
-              />
-            </div>
-          </div>
-
-          {/* Right Panel: Chat Window */}
-          <div className="flex-grow glass-card rounded-[40px] border-white/5 overflow-hidden flex flex-col relative shadow-2xl">
-            <ChatWindow
-              conversationId={selectedConversationId}
-              messages={
-                selectedConversationId
-                  ? messages[selectedConversationId] || []
-                  : []
-              }
-              onSendMessage={(content) =>
-                selectedConversationId &&
-                sendMessage(selectedConversationId, content)
-              }
-              conversation={conversations.find(
-                (c) => c.id === selectedConversationId,
-              )}
-            />
-          </div>
+    <MainLayout>
+      <div className="flex h-[calc(100vh-140px)] gap-6">
+        {/* Sidebar */}
+        <div className="w-80 glass-card rounded-[40px] border-white/5 overflow-hidden flex flex-col">
+          <ConversationList
+            conversations={conversations}
+            isLoading={isLoading}
+            onSelectConversation={handleSelectConversation}
+            selectedId={selectedConversationId}
+          />
         </div>
-      </main>
-    </div>
+
+        {/* Chat Window */}
+        <div className="flex-grow glass-card rounded-[40px] border-white/5 overflow-hidden">
+          <ChatWindow
+            conversationId={selectedConversationId}
+            messages={selectedConversationId ? (messages[selectedConversationId] || []) : []}
+            onSendMessage={(content) => selectedConversationId && sendMessage(selectedConversationId, content)}
+            conversation={selectedConversation}
+          />
+        </div>
+      </div>
+    </MainLayout>
   );
 }
