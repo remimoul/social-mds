@@ -108,32 +108,32 @@ export const ScoopCard = ({
         onClick={handleCardClick}
         role="article"
         aria-label={`Scoop de ${scoop.user.name}`}
-        className={`glass-card p-8 rounded-[2.5rem] border-white/10 shadow-2xl relative overflow-hidden group mb-8 ${
+        className={`glass-card p-4 sm:p-8 rounded-[1.5rem] sm:rounded-[2.5rem] border-white/10 shadow-2xl relative overflow-hidden group mb-4 sm:mb-8 ${
           !isDetailView
             ? "cursor-pointer hover:bg-white/[0.02] transition-colors"
             : ""
         }`}
       >
-        <div className="flex justify-between items-start mb-6 relative z-10">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-slate-800 to-slate-700 border border-white/10 flex items-center justify-center text-sm font-black uppercase text-white shadow-inner">
+        <div className="flex justify-between items-start mb-4 sm:mb-6 relative z-10">
+          <div className="flex items-center gap-2 sm:gap-4">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-tr from-slate-800 to-slate-700 border border-white/10 flex items-center justify-center text-xs sm:text-sm font-black uppercase text-white shadow-inner shrink-0">
               {scoop.user.avatar}
             </div>
-            <div>
-              <div className="flex items-center gap-2 mb-0.5">
-                <h3 className="font-black text-white text-sm tracking-tight">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1 sm:gap-2 mb-0.5">
+                <h3 className="font-black text-white text-xs sm:text-sm tracking-tight truncate">
                   {scoop.user.name}
                 </h3>
                 <RoleBadge role={scoop.user.type} />
               </div>
-              <div className="flex items-center gap-2">
-                <p className="text-[10px] font-bold text-white/30 uppercase tracking-[0.2em]">
+              <div className="flex items-center gap-1 sm:gap-2">
+                <p className="text-[8px] sm:text-[10px] font-bold text-white/30 uppercase tracking-[0.1em] sm:tracking-[0.2em] truncate">
                   {scoop.user.role}
                 </p>
                 {channel && (
                   <>
                     <span className="text-white/10">•</span>
-                    <div className="flex items-center gap-1 text-[9px] font-black text-blue-400/60 uppercase tracking-widest">
+                    <div className="flex items-center gap-1 text-[8px] sm:text-[9px] font-black text-blue-400/60 uppercase tracking-widest truncate">
                       <Hash size={10} /> {channel.name}
                     </div>
                   </>
@@ -141,19 +141,21 @@ export const ScoopCard = ({
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3">
             {!isOwner && (
-              <FollowButton
-                size="sm"
-                username={scoop.user.name}
-                initialIsFollowing={false}
-              />
+              <div className="hidden xs:block">
+                <FollowButton
+                  size="sm"
+                  username={scoop.user.name}
+                  initialIsFollowing={false}
+                />
+              </div>
             )}
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full glass-card border-white/10 text-[9px] font-black text-white/60 uppercase bg-white/5 shadow-none">
+            <div className="flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full glass-card border-white/10 text-[8px] sm:text-[9px] font-black text-white/60 uppercase bg-white/5">
               <MapPin size={10} className="text-blue-500" />
-              {scoop.campus}
+              <span className="truncate max-w-[40px] sm:max-w-none">{scoop.campus}</span>
             </div>
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-card border-white/10 text-[9px] font-black text-white/30 uppercase bg-white/5">
+            <div className="hidden xxs:flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full glass-card border-white/10 text-[8px] sm:text-[9px] font-black text-white/30 uppercase bg-white/5">
               <Clock size={10} />
               {formatRelativeDate(scoop.createdAt)}
             </div>
@@ -164,11 +166,11 @@ export const ScoopCard = ({
             />
           </div>
         </div>
-        <p className="text-white/90 text-lg leading-relaxed mb-10 font-medium italic relative z-10 px-2">
+        <p className="text-white/90 text-sm sm:text-lg leading-relaxed mb-6 sm:mb-10 font-medium italic relative z-10 px-1 sm:px-2">
           &ldquo;{renderContent(scoop.content)}&rdquo;
         </p>
         {scoop.image && (
-          <div className="relative w-full h-80 rounded-[2.5rem] overflow-hidden mb-10 border border-white/10 shadow-2xl">
+          <div className="relative w-full h-48 sm:h-80 rounded-[1.5rem] sm:rounded-[2.5rem] overflow-hidden mb-6 sm:mb-10 border border-white/10 shadow-2xl">
             <Image
               src={scoop.image}
               alt="Scoop visual"
@@ -179,8 +181,8 @@ export const ScoopCard = ({
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
           </div>
         )}
-        <div className="flex items-center justify-between pt-6 border-t border-white/5 relative z-10">
-          <div className="flex gap-6 md:gap-8">
+        <div className="flex items-center justify-between pt-4 sm:pt-6 border-t border-white/5 relative z-10">
+          <div className="flex gap-4 sm:gap-8">
             <button
               type="button"
               onClick={(e) => {
@@ -188,20 +190,20 @@ export const ScoopCard = ({
                 setShowComments(!showComments);
               }}
               aria-label={`${scoop.stats.comments} commentaires`}
-              className={`flex items-center gap-2.5 transition-all hover:scale-110 ${showComments ? "text-blue-400" : "text-white/40 hover:text-blue-400"}`}
+              className={`flex items-center gap-2 transition-all hover:scale-110 ${showComments ? "text-blue-400" : "text-white/40 hover:text-blue-400"}`}
             >
-              <MessageSquare size={20} />
-              <span className="text-sm font-black">{scoop.stats.comments}</span>
+              <MessageSquare size={18} className="sm:w-5 sm:h-5" />
+              <span className="text-xs sm:text-sm font-black">{scoop.stats.comments}</span>
             </button>
 
             <button
               type="button"
               onClick={(e) => e.stopPropagation()}
               aria-label="Partager ce scoop"
-              className="flex items-center gap-2.5 text-white/40 hover:text-green-400 transition-all hover:scale-110"
+              className="flex items-center gap-2 text-white/40 hover:text-green-400 transition-all hover:scale-110"
             >
-              <Repeat2 size={20} />
-              <span className="text-sm font-black">5</span>
+              <Repeat2 size={18} className="sm:w-5 sm:h-5" />
+              <span className="text-xs sm:text-sm font-black">5</span>
             </button>
             <LikeButton
               count={scoop.stats.likes}
@@ -211,7 +213,7 @@ export const ScoopCard = ({
               }}
             />
 
-            <div className="hidden sm:flex items-center gap-2.5 text-white/20">
+            <div className="hidden md:flex items-center gap-2.5 text-white/20">
               <BarChart3 size={20} />
               <span className="text-sm font-black">1.2k</span>
             </div>
@@ -224,9 +226,9 @@ export const ScoopCard = ({
               setIsShareModalOpen(true);
             }}
             aria-label="Options de partage"
-            className="text-white/20 hover:text-white transition-colors"
+            className="text-white/20 hover:text-white transition-colors p-1"
           >
-            <Share2 size={18} />
+            <Share2 size={16} className="sm:w-[18px] sm:h-[18px]" />
           </button>
         </div>
         <AnimatePresence>

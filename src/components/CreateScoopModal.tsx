@@ -109,32 +109,33 @@ export const CreateScoopModal = ({
           />
 
           {/* Modal Container */}
-          <div className="fixed inset-0 flex items-center justify-center z-[201] pointer-events-none p-4">
+          <div className="fixed inset-0 flex items-end sm:items-center justify-center z-[201] pointer-events-none p-0 sm:p-4">
             <motion.div
-              initial={{ scale: 0.9, opacity: 0, y: 20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.9, opacity: 0, y: 20 }}
+              initial={{ y: "100%", opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: "100%", opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 200 }}
               role="dialog"
               aria-modal="true"
               aria-labelledby="modal-title"
-              className="w-full max-w-2xl glass-card rounded-[3rem] border-white/10 shadow-[0_0_100px_rgba(37,99,235,0.2)] overflow-hidden pointer-events-auto bg-[#020617]/90"
+              className="w-full max-w-2xl h-[92vh] sm:h-auto glass-card rounded-t-[2rem] sm:rounded-[3rem] border-white/10 shadow-[0_0_100px_rgba(37,99,235,0.2)] overflow-hidden pointer-events-auto bg-[#020617]/90"
             >
               {/* Header */}
-              <div className="px-8 py-6 border-b border-white/5 flex items-center justify-between">
+              <div className="px-6 sm:px-8 py-4 sm:py-6 border-b border-white/5 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
-                    <Sparkles size={20} className="text-white" />
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
+                    <Sparkles size={18} className="text-white" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
                       <h2
                         id="modal-title"
-                        className="text-lg font-black tracking-tight text-white uppercase"
+                        className="text-base sm:text-lg font-black tracking-tight text-white uppercase"
                       >
                         Nouveau Scoop
                       </h2>
                     </div>
-                    <p className="text-[10px] font-bold text-white/30 uppercase tracking-[0.2em]">
+                    <p className="text-[8px] sm:text-[10px] font-bold text-white/30 uppercase tracking-[0.2em]">
                       Partagez avec la communauté
                     </p>
                   </div>
@@ -150,22 +151,22 @@ export const CreateScoopModal = ({
               </div>
 
               {/* Body */}
-              <div className="p-8 space-y-8">
+              <div className="p-6 sm:p-8 space-y-6 sm:space-y-8 max-h-[calc(92vh-160px)] sm:max-h-none overflow-y-auto no-scrollbar">
                 {/* WiFi Warning for Students */}
                 {!canPublish && currentUser?.type === "STUDENT" && (
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex gap-4 items-center"
+                    className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-amber-500/10 border border-amber-500/20 flex gap-3 sm:gap-4 items-center"
                   >
-                    <div className="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center shrink-0">
-                      <WifiOff size={20} className="text-amber-500" />
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-amber-500/20 flex items-center justify-center shrink-0">
+                      <WifiOff size={18} className="text-amber-500" />
                     </div>
-                    <div className="space-y-1">
-                      <p className="text-xs font-black text-amber-500 uppercase tracking-widest">
+                    <div className="space-y-0.5">
+                      <p className="text-[10px] sm:text-xs font-black text-amber-500 uppercase tracking-widest">
                         Zone restreinte
                       </p>
-                      <p className="text-[10px] font-medium text-amber-500/60 leading-tight">
+                      <p className="text-[9px] sm:text-[10px] font-medium text-amber-500/60 leading-tight">
                         En tant qu&apos;étudiant, vous devez être connecté au
                         WiFi du campus MyDigitalSchool pour publier un scoop.
                       </p>
@@ -174,15 +175,15 @@ export const CreateScoopModal = ({
                 )}
 
                 {/* Content Area */}
-                <div className="flex gap-4">
+                <div className="flex gap-3 sm:gap-4">
                   {!canPublish && currentUser?.type === "STUDENT" ? (
                     <Tooltip content="WiFi MDS Requis">
-                      <div className="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center shrink-0 border border-amber-500/20 shadow-lg">
-                        <WifiOff size={18} className="text-amber-500" />
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-amber-500/20 flex items-center justify-center shrink-0 border border-amber-500/20 shadow-lg">
+                        <WifiOff size={16} className="text-amber-500" />
                       </div>
                     </Tooltip>
                   ) : (
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-slate-800 to-slate-700 border border-white/10 flex items-center justify-center text-sm font-black text-white shrink-0">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-tr from-slate-800 to-slate-700 border border-white/10 flex items-center justify-center text-xs sm:text-sm font-black text-white shrink-0">
                       {currentUser?.avatar || "R"}
                     </div>
                   )}
@@ -192,25 +193,25 @@ export const CreateScoopModal = ({
                       value={content}
                       onChange={(e) => setContent(e.target.value)}
                       placeholder="Quoi de neuf aujourd'hui ?"
-                      className="w-full bg-transparent text-white text-xl placeholder:text-white/10 outline-none resize-none min-h-[120px] font-medium"
+                      className="w-full bg-transparent text-white text-lg sm:text-xl placeholder:text-white/10 outline-none resize-none min-h-[100px] sm:min-h-[120px] font-medium"
                     />
 
                     {/* Image Preview */}
                     {images.length > 0 && (
-                      <div className="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
+                      <div className="flex gap-2 sm:gap-3 overflow-x-auto pb-2 no-scrollbar">
                         {images.map((img, i) => (
                           <div key={i} className="relative group shrink-0">
                             <img
                               src={img}
                               alt="Preview"
-                              className="w-32 h-32 object-cover rounded-2xl border border-white/10"
+                              className="w-24 h-24 sm:w-32 sm:h-32 object-cover rounded-xl sm:rounded-2xl border border-white/10"
                             />
                             <button
                               type="button"
                               onClick={() =>
                                 setImages(images.filter((_, idx) => idx !== i))
                               }
-                              className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"
+                              className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center shadow-lg opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity"
                             >
                               <X size={12} />
                             </button>
@@ -222,18 +223,18 @@ export const CreateScoopModal = ({
                 </div>
 
                 {/* Options Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   {/* Campus Selector */}
                   <div className="relative">
                     <button
                       type="button"
                       onClick={() => setShowCampusList(!showCampusList)}
-                      className="w-full glass-card bg-white/5 border-white/5 p-4 rounded-2xl flex items-center justify-between group hover:border-white/20 transition-all"
+                      className="w-full glass-card bg-white/5 border-white/5 p-3 sm:p-4 rounded-xl sm:rounded-2xl flex items-center justify-between group hover:border-white/20 transition-all"
                     >
                       <div className="flex items-center gap-3">
-                        <MapPin size={18} className="text-blue-500" />
+                        <MapPin size={16} className="text-blue-500" />
                         <div className="text-left">
-                          <p className="text-[9px] font-black text-white/30 uppercase tracking-widest">
+                          <p className="text-[8px] sm:text-[9px] font-black text-white/30 uppercase tracking-widest">
                             Campus
                           </p>
                           <p className="text-xs font-bold text-white">
@@ -253,7 +254,7 @@ export const CreateScoopModal = ({
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 10 }}
-                          className="absolute bottom-full mb-2 left-0 right-0 glass-card border-white/10 bg-[#0f172a] rounded-2xl overflow-hidden z-10 shadow-2xl"
+                          className="absolute bottom-full mb-2 left-0 right-0 glass-card border-white/10 bg-[#0f172a] rounded-xl sm:rounded-2xl overflow-hidden z-10 shadow-2xl"
                         >
                           {CAMPUSES.map((c) => (
                             <button
@@ -263,7 +264,7 @@ export const CreateScoopModal = ({
                                 setCampus(c);
                                 setShowCampusList(false);
                               }}
-                              className="w-full px-6 py-3 text-left text-xs font-bold text-white/60 hover:text-white hover:bg-white/5 transition-all"
+                              className="w-full px-5 py-2.5 sm:px-6 sm:py-3 text-left text-[10px] sm:text-xs font-bold text-white/60 hover:text-white hover:bg-white/5 transition-all"
                             >
                               {c}
                             </button>
@@ -274,10 +275,10 @@ export const CreateScoopModal = ({
                   </div>
 
                   {/* Tags Input */}
-                  <div className="glass-card bg-white/5 border-white/5 p-4 rounded-2xl flex items-center gap-3 focus-within:border-white/20 transition-all">
-                    <Hash size={18} className="text-purple-500" />
+                  <div className="glass-card bg-white/5 border-white/5 p-3 sm:p-4 rounded-xl sm:rounded-2xl flex items-center gap-3 focus-within:border-white/20 transition-all">
+                    <Hash size={16} className="text-purple-500" />
                     <div className="flex-grow">
-                      <p className="text-[9px] font-black text-white/30 uppercase tracking-widest">
+                      <p className="text-[8px] sm:text-[9px] font-black text-white/30 uppercase tracking-widest">
                         Tags
                       </p>
                       <input
@@ -298,7 +299,7 @@ export const CreateScoopModal = ({
                     {tags.map((tag) => (
                       <span
                         key={tag}
-                        className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-[10px] font-black text-blue-400 uppercase tracking-tighter"
+                        className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-[9px] sm:text-[10px] font-black text-blue-400 uppercase tracking-tighter"
                       >
                         #{tag}
                         <button
@@ -307,7 +308,7 @@ export const CreateScoopModal = ({
                           aria-label={`Supprimer le tag ${tag}`}
                           className="text-blue-400/40 hover:text-blue-400 transition-colors"
                         >
-                          <X size={12} />
+                          <X size={10} />
                         </button>
                       </span>
                     ))}
@@ -316,8 +317,8 @@ export const CreateScoopModal = ({
               </div>
 
               {/* Footer */}
-              <div className="px-8 py-6 bg-white/5 border-t border-white/5 flex items-center justify-between">
-                <div className="flex items-center gap-2">
+              <div className="px-6 sm:px-8 py-4 sm:py-6 bg-white/5 border-t border-white/5 flex flex-col sm:flex-row gap-4 items-center justify-between">
+                <div className="flex items-center gap-2 w-full sm:w-auto justify-start">
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
@@ -343,32 +344,23 @@ export const CreateScoopModal = ({
                   />
                 </div>
 
-                <div className="flex items-center gap-6">
-                  <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full border border-white/5 bg-white/5 relative group/info">
+                <div className="flex items-center gap-4 sm:gap-6 w-full sm:w-auto justify-between sm:justify-end">
+                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/5 bg-white/5 relative group/info">
                     <Globe size={14} className="text-green-500" />
-                    <span className="text-[10px] font-black uppercase text-white/40 tracking-widest">
+                    <span className="text-[9px] sm:text-[10px] font-black uppercase text-white/40 tracking-widest">
                       Public
                     </span>
-                    <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 px-3 py-2 rounded-xl bg-white text-black text-[9px] font-bold w-48 opacity-0 group-hover/info:opacity-100 transition-all pointer-events-none shadow-2xl">
-                      Visible par tous les membres de la communauté MDS.
-                    </div>
                   </div>
-                  <div className="relative group/publish">
+                  <div className="relative group/publish flex-grow sm:flex-grow-0">
                     <Button
                       variant="secondary"
                       disabled={!content.trim() || !canPublish}
                       onClick={handlePublish}
-                      className="px-8"
+                      className="w-full sm:w-auto px-6 sm:px-8 py-3"
                       icon={<Send size={16} />}
                     >
-                      Publier le Scoop
+                      Publier
                     </Button>
-                    {!canPublish && currentUser?.type === "STUDENT" && (
-                      <div className="absolute bottom-full right-0 mb-3 px-4 py-3 rounded-2xl bg-amber-500 text-black text-[10px] font-black uppercase tracking-widest w-64 opacity-0 group-hover/publish:opacity-100 transition-all pointer-events-none shadow-2xl flex items-center gap-3">
-                        <Info size={16} />
-                        WiFi MDS Requis
-                      </div>
-                    )}
                   </div>
                 </div>
               </div>

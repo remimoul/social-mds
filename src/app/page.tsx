@@ -152,14 +152,14 @@ const HomeContent = () => {
                 </span>
               </div>
 
-              <h1 className="text-6xl lg:text-[7rem] font-black tracking-tighter leading-[0.8] mb-8 text-white">
+              <h1 className="text-4xl sm:text-6xl lg:text-[7rem] font-black tracking-tighter leading-[0.8] mb-8 text-white">
                 Le campus, <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-white/40 to-white/10 font-light italic">
                   sans filtre.
                 </span>
               </h1>
 
-              <p className="text-white/60 text-lg max-w-lg mx-auto lg:mx-0 leading-relaxed font-medium">
+              <p className="text-white/60 text-base md:text-lg max-w-lg mx-auto lg:mx-0 leading-relaxed font-medium">
                 L&apos;endroit où tout se partage, des scoops aux bons plans,
                 rien que pour nous à la MDS.
               </p>
@@ -170,7 +170,7 @@ const HomeContent = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
-              className="flex flex-col sm:flex-row items-center lg:justify-start justify-center gap-4"
+              className="flex flex-wrap justify-center lg:justify-start gap-3 md:gap-4"
             >
               {[
                 { icon: <MapPin size={18} />, text: "WiFi MDS Only" },
@@ -179,7 +179,7 @@ const HomeContent = () => {
               ].map((item) => (
                 <div
                   key={item.text}
-                  className="flex items-center gap-3 px-7 py-4 rounded-full glass-card text-sm font-black text-white/90 border-white/10 hover:bg-white/10 transition-all duration-500 group whitespace-nowrap"
+                  className="flex items-center gap-2 md:gap-3 px-5 md:px-7 py-3 md:py-4 rounded-full glass-card text-xs md:text-sm font-black text-white/90 border-white/10 hover:bg-white/10 transition-all duration-500 group whitespace-nowrap"
                 >
                   <span className="text-blue-400 group-hover:scale-110 transition-transform">
                     {item.icon}
