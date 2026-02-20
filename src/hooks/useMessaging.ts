@@ -134,6 +134,24 @@ export function useMessaging() {
     }
   }, []);
 
+  // Delete conversation
+  const deleteConversation = useCallback((conversationId: string) => {
+    setConversations((prev) => prev.filter((c) => c.id !== conversationId));
+    setMessages((prev) => {
+      const newMessages = { ...prev };
+      delete newMessages[conversationId];
+      return newMessages;
+    });
+  }, []);
+
+  // Delete message
+  const deleteMessage = useCallback((conversationId: string, messageId: string) => {
+    setMessages((prev) => ({
+      ...prev,
+      [conversationId]: prev[conversationId].filter((m) => m.id !== messageId),
+    }));
+  }, []);
+
   // WebSocket setup
   useEffect(() => {
     fetchConversations();
@@ -198,7 +216,7 @@ export function useMessaging() {
 
     return () => {
       for (const sub of subscriptions) {
-        sub.unsubscribe();
+        if (sub) sub.unsubscribe();
       }
     };
   }, [conversations]);
@@ -210,5 +228,7 @@ export function useMessaging() {
     fetchMessages,
     sendMessage,
     markAsRead,
+    deleteConversation,
+    deleteMessage,
   };
 }

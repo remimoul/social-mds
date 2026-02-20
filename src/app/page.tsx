@@ -200,7 +200,7 @@ const HomeContent = () => {
           >
             <div className="glass-card p-10 lg:p-12 rounded-[60px] max-w-sm mx-auto relative overflow-hidden group shadow-2xl border-white/20">
               <AnimatePresence mode="wait">
-                {authState === "IDLE" && (
+                {(authState === "IDLE" || (authState === "VERIFYING" && !token)) && (
                   <motion.div
                     key="idle"
                     initial={{ opacity: 0, x: 20 }}
@@ -235,7 +235,7 @@ const HomeContent = () => {
 
                       <Button
                         type="submit"
-                        isLoading={authState === "VERIFYING" && !token}
+                        isLoading={authState === "VERIFYING"}
                         className="w-full"
                         icon={<ArrowRight size={16} />}
                       >

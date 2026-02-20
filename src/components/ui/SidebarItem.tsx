@@ -12,6 +12,7 @@ interface SidebarItemProps {
   isExpanded: boolean;
   className?: string;
   variant?: "default" | "danger";
+  onClick?: () => void;
 }
 
 export const SidebarItem = ({
@@ -22,6 +23,7 @@ export const SidebarItem = ({
   isExpanded,
   className,
   variant = "default",
+  onClick,
 }: SidebarItemProps) => {
   const baseStyles =
     "flex items-center gap-4 p-2 rounded-full cursor-pointer transition-all min-h-[44px]";
@@ -33,6 +35,7 @@ export const SidebarItem = ({
   return (
     <Link
       href={href}
+      onClick={onClick}
       aria-label={label}
       className={cn(
         baseStyles,
