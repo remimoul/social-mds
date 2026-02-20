@@ -45,7 +45,7 @@ export const ScoopSkeleton = () => {
 
 export const UserSkeleton = () => {
   return (
-    <div className="glass-card p-6 rounded-3xl border-white/10 flex items-center justify-between">
+    <div className="glass-card p-6 rounded-3xl border-foreground/10 flex items-center justify-between">
       <div className="flex items-center gap-4">
         <Skeleton className="w-12 h-12 rounded-2xl" />
         <div className="space-y-2">
