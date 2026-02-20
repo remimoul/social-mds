@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { AlertCircle, CheckCircle2, Info, X } from "lucide-react";
+import { AlertCircle, AlertTriangle, CheckCircle2, Info, X } from "lucide-react";
 import {
   createContext,
   type ReactNode,
@@ -10,7 +10,7 @@ import {
   useState,
 } from "react";
 
-type ToastType = "success" | "error" | "info";
+type ToastType = "success" | "error" | "info" | "warning";
 
 interface Toast {
   id: string;
@@ -50,6 +50,8 @@ export const ToastProvider = ({ children }: { children: ReactNode }) => {
         return <AlertCircle size={18} className="text-red-400" />;
       case "info":
         return <Info size={18} className="text-blue-400" />;
+      case "warning":
+        return <AlertTriangle size={18} className="text-amber-400" />;
     }
   };
 
