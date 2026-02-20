@@ -5,6 +5,11 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+export function formatUserName(name: string | undefined): string {
+  if (!name) return "Utilisateur";
+  return name.split(" ")[0];
+}
+
 export function formatRelativeDate(date: string | Date): string {
   const now = new Date();
   const past = new Date(date);

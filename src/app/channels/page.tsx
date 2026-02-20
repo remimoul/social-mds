@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Badge } from "@/components/ui/Badge";
 import { MOCK_CHANNELS } from "@/lib/mockData";
 
 export default function ChannelsPage() {
@@ -25,15 +26,9 @@ export default function ChannelsPage() {
         className="[&_h1]:text-3xl lg:[&_h1]:text-4xl [&_p]:text-xs [&_p]:tracking-[0.3em]"
         showBackButton={false}
         action={
-          <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.1)]">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            <span className="text-[10px] font-black uppercase tracking-[0.2em]">
-              {MOCK_CHANNELS.length} Salons Live
-            </span>
-          </div>
+          <Badge variant="emerald" pulse>
+            {MOCK_CHANNELS.length} Salons Live
+          </Badge>
         }
       >
         <div className="relative group max-w-2xl mx-auto">
@@ -73,11 +68,9 @@ export default function ChannelsPage() {
                   <h3 className="text-lg lg:text-xl font-black uppercase tracking-tight text-white group-hover:text-blue-400 transition-colors truncate">
                     {channel.name}
                   </h3>
-                  <div className="flex items-center justify-center px-3 py-1.5 rounded-md bg-blue-500/10 border border-blue-500/20">
-                    <span className="text-[8px] font-black uppercase text-blue-400 tracking-[0.1em] leading-none">
-                      {channel.activeUsers} actifs
-                    </span>
-                  </div>
+                  <Badge variant="blue" size="xs">
+                    {channel.activeUsers} actifs
+                  </Badge>
                 </div>
                 <p className="text-sm text-white/30 font-medium italic truncate pr-8">
                   {channel.description}

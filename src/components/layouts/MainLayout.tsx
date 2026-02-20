@@ -32,9 +32,11 @@ export const MainLayout = ({
       contentClassName={cn(
         "transition-all duration-500",
         // Desktop: Shift content to the right to clear the fixed sidebar
-        isExpanded ? "lg:ml-[300px]" : "lg:ml-[120px]",
+        isExpanded 
+          ? "lg:ml-[var(--sidebar-expanded-width)]" 
+          : "lg:ml-[var(--sidebar-collapsed-width)]",
         // Desktop XL: Add margin right only if panel is present to avoid overlap
-        showRightPanel ? "xl:mr-[420px]" : "mr-auto",
+        showRightPanel ? "xl:mr-[var(--right-panel-width)]" : "mr-auto",
         // On very large screens, reset to auto-center the whole block
         "2xl:mx-auto",
         "px-4 lg:px-0"
