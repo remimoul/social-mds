@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Ban,
   ChevronLeft,
@@ -10,200 +11,285 @@ import {
   MoreHorizontal,
   Search,
   UserCheck,
-  Users,
 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { useToast } from "@/context/ToastContext";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
+import { UserMenu } from "@/components/ui/UserMenu";
+
+import { Badge } from "@/components/ui/Badge";
 
 const MOCK_USERS = [
   {
     id: "u1",
-    name: "Alain Admin",
+    name: "Alain MARQUAND",
     email: "alain.admin@mydigitalschool.com",
     role: "ADMIN",
     status: "Active",
     joinDate: "12 Jan 2026",
+    campus: "Paris",
   },
   {
     id: "u2",
-    name: "Rémi Moul",
+    name: "Rémi MOUL",
     email: "remi.m@mydigitalschool.com",
     role: "VIP",
     status: "Active",
     joinDate: "15 Jan 2026",
+    campus: "Paris",
   },
   {
     id: "u3",
-    name: "Sophie Dev",
+    name: "Sophie BERTRAND",
     email: "sophie.d@mydigitalschool.com",
     role: "SIMPLE",
     status: "Active",
     joinDate: "18 Jan 2026",
+    campus: "Lyon",
   },
   {
     id: "u4",
-    name: "Marc BDE",
+    name: "Marc DUPONT",
     email: "marc.bde@mydigitalschool.com",
     role: "VIP",
     status: "Warning",
     joinDate: "20 Jan 2026",
+    campus: "Bordeaux",
   },
   {
     id: "u5",
-    name: "Lucie K.",
+    name: "Lucie KOSMANN",
     email: "lucie.k@mydigitalschool.com",
     role: "SIMPLE",
     status: "Banned",
     joinDate: "22 Jan 2026",
+    campus: "Lille",
   },
 ];
 
 export default function UsersManagementPage() {
   const [search, setSearch] = useState("");
+  const [showFilters, setShowFilters] = useState(false);
+  const [activeRole, setActiveRole] = useState("Tous");
+  const [confirmBan, setConfirmBan] = useState<{ isOpen: boolean; user: typeof MOCK_USERS[0] | null }>({
+    isOpen: false,
+    user: null,
+  });
+  const { showToast } = useToast();
 
-  const getStatusColor = (status: string) => {
+  const getStatusVariant = (status: string) => {
     switch (status) {
-      case "Active":
-        return "text-green-400 bg-green-400/10";
-      case "Warning":
-        return "text-amber-400 bg-amber-400/10";
-      case "Banned":
-        return "text-red-400 bg-red-400/10";
-      default:
-        return "text-white/40 bg-white/5";
+      case "Active": return "emerald";
+      case "Warning": return "amber";
+      case "Banned": return "red";
+      default: return "glass";
     }
   };
 
+  const handleBan = () => {
+    if (confirmBan.user) {
+      showToast(`Utilisateur ${confirmBan.user.name} banni de la plateforme.`, "error");
+      setConfirmBan({ isOpen: false, user: null });
+    }
+  };
+
+  const filteredUsers = MOCK_USERS.filter(u => {
+    const matchesSearch = u.name.toLowerCase().includes(search.toLowerCase()) || 
+                         u.email.toLowerCase().includes(search.toLowerCase());
+    const matchesRole = activeRole === "Tous" || u.role.includes(activeRole);
+    return matchesSearch && matchesRole;
+  });
+
   return (
-    <div className="space-y-16">
+    <div className="space-y-12 pb-20">
       <PageHeader
-        title="Communauté"
-        subtitle="Gestion des membres"
+        title="Membres"
+        subtitle="Contrôle d'Identité & Communauté"
+        className="[&_h1]:text-3xl lg:[&_h1]:text-4xl [&_p]:text-xs [&_p]:tracking-[0.3em]"
+        showBackButton={false}
         action={
-          <div className="flex gap-4">
-            <Button variant="glass" size="sm" icon={<Download size={14} />}>
-              Export CSV
-            </Button>
-            <Button
-              variant="secondary"
-              size="sm"
-              icon={<UserCheck size={14} />}
+          <div className="flex items-center gap-3 p-1.5 rounded-2xl glass-card border-white/5 bg-white/5">
+            <button className="p-2.5 rounded-xl hover:bg-white/10 text-white/40 hover:text-white transition-all" title="Exporter les données">
+              <Download size={18} />
+            </button>
+            <div className="w-px h-6 bg-white/5" />
+            <button 
+              onClick={() => showToast("Invitation envoyée.", "success")}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest hover:bg-blue-500 transition-all shadow-lg shadow-blue-900/20"
             >
-              Inviter VIP
-            </Button>
+              <UserCheck size={14} /> Inviter VIP
+            </button>
           </div>
         }
       />
 
-      {/* Toolbar */}
-      <div className="flex flex-col md:flex-row gap-4 mb-8">
-        <div className="relative flex-grow group">
-          <Search
-            className="absolute left-5 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-blue-500 transition-colors"
-            size={18}
-          />
-          <input
-            type="text"
-            placeholder="Rechercher un membre par nom ou email..."
-            className="glass-input w-full rounded-2xl py-4 pl-14 pr-6 text-sm font-medium text-white outline-none"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+      <ConfirmModal
+        isOpen={confirmBan.isOpen}
+        onClose={() => setConfirmBan({ isOpen: false, user: null })}
+        onConfirm={handleBan}
+        title="Bannir l'utilisateur ?"
+        description={`Êtes-vous sûr de vouloir bannir ${confirmBan.user?.name} ? Il ne pourra plus accéder à la plateforme.`}
+      />
+
+      {/* Stats Dashboard */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {[
+          { label: "Total Membres", value: "1,248", color: "blue" },
+          { label: "Nouveaux (30j)", value: "84", color: "emerald" },
+          { label: "Alertes", value: "12", color: "amber" },
+          { label: "Bannis", value: "3", color: "red" },
+        ].map((stat, i) => (
+          <div key={i} className="glass-card p-6 rounded-[2rem] border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-all group">
+            <p className="text-[10px] font-black uppercase tracking-widest text-white/20 mb-1 group-hover:text-white/40 transition-colors">{stat.label}</p>
+            <p className="text-3xl font-black text-white">{stat.value}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Enhanced Toolbar */}
+      <div className="space-y-6">
+        <div className="flex flex-col md:flex-row gap-4 items-center">
+          <div className="relative flex-grow max-w-xl group w-full">
+            <Search
+              className="absolute left-6 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-blue-500 transition-colors"
+              size={20}
+            />
+            <input
+              type="text"
+              placeholder="Rechercher un membre, un email, un campus..."
+              className="glass-input w-full rounded-full py-5 pl-16 pr-8 text-sm font-medium text-white outline-none shadow-2xl border-white/5 bg-white/[0.02]"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+          <button 
+            onClick={() => setShowFilters(!showFilters)}
+            className={`flex items-center gap-3 px-8 py-5 rounded-full border transition-all text-[10px] font-black uppercase tracking-widest w-full md:w-auto justify-center ${
+              showFilters 
+                ? "bg-white text-black border-white shadow-xl scale-105" 
+                : "glass-card border-white/10 text-white/60 hover:text-white"
+            }`}
+          >
+            <Filter size={16} /> {showFilters ? "Masquer Filtres" : "Filtres Avancés"}
+          </button>
         </div>
-        <button className="flex items-center gap-2 px-6 py-4 rounded-2xl glass-card border-white/10 text-xs font-bold text-white/60">
-          <Filter size={16} /> Filtres
-        </button>
+
+        <AnimatePresence>
+          {showFilters && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="overflow-hidden"
+            >
+              <div className="p-8 rounded-[2.5rem] glass-card border-white/10 bg-white/[0.02] flex flex-wrap gap-10">
+                <div className="space-y-4">
+                  <p className="text-[9px] font-black uppercase tracking-[0.2em] text-white/20">Filtrer par Rôle</p>
+                  <div className="flex flex-wrap gap-2">
+                    {["Tous", "ADMIN", "VIP", "SIMPLE"].map((role) => (
+                      <button
+                        key={role}
+                        onClick={() => setActiveRole(role)}
+                        className={`px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${
+                          activeRole === role 
+                            ? "bg-blue-600 text-white shadow-lg shadow-blue-900/20" 
+                            : "bg-white/5 border border-white/5 text-white/40 hover:text-white"
+                        }`}
+                      >
+                        {role}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                
+                <div className="space-y-4">
+                  <p className="text-[9px] font-black uppercase tracking-[0.2em] text-white/20">Trier par</p>
+                  <div className="flex gap-2">
+                    {["Plus récent", "Plus ancien", "Ordre Alpha"].map((sort) => (
+                      <button key={sort} className="px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest bg-white/5 border border-white/5 text-white/40 hover:text-white transition-all">
+                        {sort}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* User Table */}
-      <div className="glass-card rounded-[3rem] border-white/10 overflow-hidden shadow-2xl">
+      <div className="glass-card rounded-[3rem] border-white/10 overflow-hidden shadow-2xl bg-white/[0.01]">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-white/5 bg-white/[0.02]">
-                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-white/40">
-                  Utilisateur
-                </th>
-                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-white/40">
-                  Rôle
-                </th>
-                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-white/40">
-                  Statut
-                </th>
-                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-white/40">
-                  Membre depuis
-                </th>
-                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-white/40 text-right">
-                  Actions
-                </th>
+                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-white/40">Utilisateur</th>
+                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-white/40">Campus & Rôle</th>
+                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-white/40">Statut</th>
+                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-white/40 text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
-              {MOCK_USERS.map((user) => (
-                <tr
-                  key={user.id}
-                  className="border-b border-white/5 hover:bg-white/[0.02] transition-colors group"
-                >
-                  <td className="px-8 py-6">
-                    <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-slate-800 to-slate-700 flex items-center justify-center font-black text-xs border border-white/5">
-                        {user.name[0]}
+              <AnimatePresence mode="popLayout">
+                {filteredUsers.map((user) => (
+                  <motion.tr
+                    key={user.id}
+                    layout
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="border-b border-white/5 hover:bg-white/[0.03] transition-colors group"
+                  >
+                    <td className="px-8 py-6">
+                      <div className="flex items-center gap-4">
+                        <div className="w-12 h-12 rounded-2xl bg-slate-800 border border-white/10 flex items-center justify-center font-black text-sm text-white shadow-xl shrink-0 group-hover:scale-110 group-hover:border-blue-500/50 transition-all duration-500">
+                          {user.name[0]}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-sm font-black text-white uppercase tracking-tight truncate group-hover:text-blue-400 transition-colors">{user.name}</p>
+                          <p className="text-[10px] text-white/20 font-medium truncate">{user.email}</p>
+                        </div>
                       </div>
-                      <div>
-                        <p className="text-sm font-bold text-white">
-                          {user.name}
-                        </p>
-                        <p className="text-[10px] text-white/30 font-medium">
-                          {user.email}
-                        </p>
+                    </td>
+                    <td className="px-8 py-6">
+                      <div className="flex flex-col gap-1">
+                        <span className="text-[10px] font-black text-blue-400/60 uppercase tracking-widest group-hover:text-blue-400 transition-colors">{user.campus}</span>
+                        <span className="text-[9px] font-bold text-white/20 uppercase">{user.role}</span>
                       </div>
-                    </div>
-                  </td>
-                  <td className="px-8 py-6">
-                    <span
-                      className={`text-[9px] font-black px-2 py-1 rounded-md border ${
-                        user.role === "ADMIN"
-                          ? "text-red-400 border-red-400/20 bg-red-400/5"
-                          : user.role === "VIP"
-                            ? "text-blue-400 border-blue-400/20 bg-blue-400/5"
-                            : "text-white/40 border-white/10"
-                      }`}
-                    >
-                      {user.role}
-                    </span>
-                  </td>
-                  <td className="px-8 py-6">
-                    <span
-                      className={`text-[9px] font-black px-2.5 py-1 rounded-full ${getStatusColor(user.status)}`}
-                    >
-                      {user.status}
-                    </span>
-                  </td>
-                  <td className="px-8 py-6 text-[11px] font-medium text-white/40">
-                    {user.joinDate}
-                  </td>
-                  <td className="px-8 py-6 text-right">
-                    <div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button
-                        className="p-2 rounded-lg hover:bg-white/5 text-white/40 hover:text-white transition-colors"
-                        title="Envoyer mail"
-                      >
-                        <Mail size={16} />
-                      </button>
-                      <button
-                        className="p-2 rounded-lg hover:bg-red-500/10 text-white/40 hover:text-red-500 transition-colors"
-                        title="Bannir"
-                      >
-                        <Ban size={16} />
-                      </button>
-                      <button className="p-2 rounded-lg hover:bg-white/5 text-white/40 hover:text-white transition-colors">
-                        <MoreHorizontal size={16} />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
+                    </td>
+                    <td className="px-8 py-6">
+                      <Badge variant={getStatusVariant(user.status)} size="xs">
+                        {user.status}
+                      </Badge>
+                    </td>
+                    <td className="px-8 py-6 text-right">
+                      <div className="flex justify-end gap-3 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-x-4 group-hover:translate-x-0">
+                        <button className="w-10 h-10 rounded-xl bg-white/5 border border-white/5 text-white/40 hover:text-blue-400 hover:bg-blue-400/10 transition-all flex items-center justify-center shadow-lg" title="Message">
+                          <Mail size={16} />
+                        </button>
+                        <button 
+                          onClick={() => setConfirmBan({ isOpen: true, user })}
+                          className="p-3 rounded-xl bg-white/5 border border-white/5 text-white/40 hover:text-red-500 hover:bg-red-500/10 transition-all flex items-center justify-center shadow-lg" 
+                          title="Bannir"
+                        >
+                          <Ban size={16} />
+                        </button>
+                        <UserMenu 
+                          userName={user.name} 
+                          onAction={(action) => {
+                            if (action === "ban") setConfirmBan({ isOpen: true, user });
+                            else if (action === "warn") showToast(`Avertissement envoyé à ${user.name}`, "warning");
+                            else showToast(`Action ${action} en cours...`, "info");
+                          }} 
+                        />
+                      </div>
+                    </td>
+                  </motion.tr>
+                ))}
+              </AnimatePresence>
             </tbody>
           </table>
         </div>
