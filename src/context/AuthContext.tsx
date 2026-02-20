@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import type { User, UserRole } from "@/types";
+import type { User } from "@/types";
 
 interface AuthContextType {
   user: User | null;
@@ -46,7 +46,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     if (storedToken && storedUser) {
       setToken(storedToken);
       setUser(JSON.parse(storedUser));
-    } else if (process.env.NODE_ENV === 'development') {
+    } else if (process.env.NODE_ENV === "development") {
       // Keep mock user in dev if not logged in
       setUser(MOCK_STUDENT);
     }
@@ -55,7 +55,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const login = async (email: string) => {
     try {
-      const response = await fetch("http://localhost:8080/api/auth/magic-link", {
+      const apiUrl = process.env.JAVA_BACK_API_URL || "http://localhost:8080";
+      const response = await fetch(`${apiUrl}/api/auth/magic-link`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
@@ -74,7 +75,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const verifyToken = async (token: string) => {
     try {
-      const response = await fetch(`http://localhost:8080/api/auth/verify?token=${token}`);
+      const apiUrl = process.env.JAVA_BACK_API_URL || "http://localhost:8080";
+      const response = await fetch(`${apiUrl}/api/auth/verify?token=${token}`);
       const data = await response.json();
 
       if (response.ok) {
@@ -98,22 +100,21 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     router.push("/");
   };
 
-  const canPublish =
-    user?.type === "VIP" || user?.type === "ADMIN" || isMdsWifi;
+  const canPublish = user?.type === "VIP" || user?.type === "ADMIN" || isMdsWifi;
 
   return (
-    <AuthContext.Provider 
-      value={{ 
-        user, 
-        token, 
-        isLoading, 
-        isMdsWifi, 
-        canPublish, 
-        setUser, 
-        setWifiStatus, 
-        login, 
-        verifyToken, 
-        logout 
+    <AuthContext.Provider
+      value={{
+        user,
+        token,
+        isLoading,
+        isMdsWifi,
+        canPublish,
+        setUser,
+        setWifiStatus,
+        login,
+        verifyToken,
+        logout,
       }}
     >
       {children}
