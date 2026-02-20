@@ -228,7 +228,7 @@ const HomeContent = () => {
 
                       <Button
                         type="submit"
-                        isLoading={authState === "VERIFYING" && !token}
+                        isLoading={(authState as string) === "VERIFYING" && !token}
                         className="w-full"
                         icon={<ArrowRight size={16} />}
                       >

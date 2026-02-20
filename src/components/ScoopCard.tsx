@@ -12,6 +12,7 @@ import {
   Share2,
 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
@@ -24,6 +25,7 @@ import { LikeButton } from "./ui/LikeButton";
 import { RoleBadge } from "./ui/RoleBadge";
 import { ScoopMenu } from "./ui/ScoopMenu";
 import { ShareModal } from "./ui/ShareModal";
+import { ViewCounter } from "./profile/ViewCounter";
 
 interface ScoopCardProps {
   scoop: Scoop;
@@ -115,13 +117,17 @@ export const ScoopCard = ({
         }`}
       >
         <div className="flex justify-between items-start mb-6 relative z-10">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-slate-800 to-slate-700 border border-white/10 flex items-center justify-center text-sm font-black uppercase text-white shadow-inner">
+          <Link 
+            href={`/profile/${scoop.user.handle}`}
+            onClick={(e) => e.stopPropagation()}
+            className="flex items-center gap-4 group/user"
+          >
+            <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-slate-800 to-slate-700 border border-white/10 flex items-center justify-center text-sm font-black uppercase text-white shadow-inner group-hover/user:border-blue-500/50 transition-colors">
               {scoop.user.avatar}
             </div>
             <div>
               <div className="flex items-center gap-2 mb-0.5">
-                <h3 className="font-black text-white text-sm tracking-tight">
+                <h3 className="font-black text-white text-sm tracking-tight group-hover/user:text-blue-400 transition-colors">
                   {scoop.user.name}
                 </h3>
                 <RoleBadge role={scoop.user.type} />
@@ -140,7 +146,7 @@ export const ScoopCard = ({
                 )}
               </div>
             </div>
-          </div>
+          </Link>
           <div className="flex items-center gap-3">
             {!isOwner && (
               <FollowButton
@@ -211,10 +217,9 @@ export const ScoopCard = ({
               }}
             />
 
-            <div className="hidden sm:flex items-center gap-2.5 text-white/20">
-              <BarChart3 size={20} />
-              <span className="text-sm font-black">1.2k</span>
-            </div>
+            {(isOwner || currentUser?.type === "ADMIN") && scoop.stats.views !== undefined && (
+              <ViewCounter count={scoop.stats.views} />
+            )}
           </div>
 
           <button

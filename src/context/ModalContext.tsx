@@ -2,24 +2,39 @@
 
 import { createContext, type ReactNode, useContext, useState } from "react";
 import { CreateScoopModal } from "@/components/CreateScoopModal";
+import { EditProfileModal } from "@/components/profile/EditProfileModal";
 
 interface ModalContextType {
   openCreateScoop: () => void;
   closeCreateScoop: () => void;
+  openEditProfile: () => void;
+  closeEditProfile: () => void;
 }
 
 const ModalContext = createContext<ModalContextType | undefined>(undefined);
 
 export const ModalProvider = ({ children }: { children: ReactNode }) => {
   const [isCreateScoopOpen, setIsCreateScoopOpen] = useState(false);
+  const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
 
   const openCreateScoop = () => setIsCreateScoopOpen(true);
   const closeCreateScoop = () => setIsCreateScoopOpen(false);
+  
+  const openEditProfile = () => setIsEditProfileOpen(true);
+  const closeEditProfile = () => setIsEditProfileOpen(false);
 
   return (
-    <ModalContext.Provider value={{ openCreateScoop, closeCreateScoop }}>
+    <ModalContext.Provider 
+      value={{ 
+        openCreateScoop, 
+        closeCreateScoop,
+        openEditProfile,
+        closeEditProfile
+      }}
+    >
       {children}
       <CreateScoopModal isOpen={isCreateScoopOpen} onClose={closeCreateScoop} />
+      <EditProfileModal isOpen={isEditProfileOpen} onClose={closeEditProfile} />
     </ModalContext.Provider>
   );
 };
