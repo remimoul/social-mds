@@ -84,7 +84,7 @@ export const MOCK_EVENTS: CalendarEvent[] = [
 export const MOCK_USERS: (User & { type: UserRole })[] = [
   {
     id: "1",
-    name: "Maxime",
+    name: "Maxime FONTAINE",
     handle: "max_digital",
     avatar: "M",
     role: "B3 Digital",
@@ -99,7 +99,7 @@ export const MOCK_USERS: (User & { type: UserRole })[] = [
   },
   {
     id: "2",
-    name: "Sophie",
+    name: "Sophie BERTRAND",
     handle: "sophie_dev",
     avatar: "S",
     role: "M1 Tech",
@@ -114,7 +114,7 @@ export const MOCK_USERS: (User & { type: UserRole })[] = [
   },
   {
     id: "4",
-    name: "Alain",
+    name: "Alain MARQUAND",
     handle: "alain_mod",
     avatar: "A",
     role: "Admin",
@@ -128,7 +128,7 @@ export const MOCK_USERS: (User & { type: UserRole })[] = [
   },
   {
     id: "u1",
-    name: "Rémi Moul",
+    name: "Rémi MOUL",
     handle: "remi_moul",
     avatar: "R",
     role: "B3 Digital",
@@ -182,7 +182,7 @@ export const INITIAL_SCOOPS: Scoop[] = [
   {
     id: "3",
     user: {
-      name: "Marc BDE",
+      name: "Marc DUPONT",
       handle: "marc_bde",
       avatar: "M",
       role: "BDE MDS",

@@ -20,29 +20,53 @@ export default function EventsPage() {
   }, []);
 
   const categories = ["Tous", "GALA", "BDE", "CONFERENCE", "SPORTS"];
+  const filteredEvents = MOCK_EVENTS.filter(
+    (e) => activeFilter === "Tous" || e.category === activeFilter,
+  );
 
   return (
     <MainLayout maxWidth="max-w-5xl">
       <PageHeader
         title="Événements"
-        subtitle="vie étudiante mds"
+        subtitle="Vie étudiante & Campus"
+        className="[&_h1]:text-3xl lg:[&_h1]:text-4xl [&_p]:text-xs [&_p]:tracking-[0.3em]"
         showBackButton={false}
+        action={
+          <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 shadow-[0_0_20px_rgba(59,130,246,0.1)]">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+            </span>
+            <span className="text-[10px] font-black uppercase tracking-[0.2em]">
+              {MOCK_EVENTS.length} Programmés
+            </span>
+          </div>
+        }
       >
         <div className="flex flex-wrap items-center gap-3">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setActiveFilter(cat)}
-              className={`px-6 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${
-                activeFilter === cat
-                  ? "bg-white text-black shadow-xl scale-105"
-                  : "glass-card border-white/5 text-white/30 hover:text-white"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+          {categories.map((cat) => {
+            const count = cat === "Tous" 
+              ? MOCK_EVENTS.length 
+              : MOCK_EVENTS.filter(e => e.category === cat).length;
+            
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveFilter(cat)}
+                className={`px-6 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-2 ${
+                  activeFilter === cat
+                    ? "bg-white text-black shadow-xl scale-105"
+                    : "glass-card border-white/5 text-white/30 hover:text-white"
+                }`}
+              >
+                {cat}
+                <span className={`opacity-40 text-[8px] ${activeFilter === cat ? "text-blue-600" : ""}`}>
+                  ({count})
+                </span>
+              </button>
+            );
+          })}
         </div>
       </PageHeader>
 
@@ -54,9 +78,7 @@ export default function EventsPage() {
                 className="glass-card rounded-[2.5rem] border-white/10 overflow-hidden h-[400px] animate-pulse bg-white/5"
               />
             ))
-          : MOCK_EVENTS.filter(
-              (e) => activeFilter === "Tous" || e.category === activeFilter,
-            ).map((event) => (
+          : filteredEvents.map((event) => (
               <Link
                 key={event.id}
                 href={`/event/${event.id}`}

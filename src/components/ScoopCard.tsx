@@ -101,6 +101,11 @@ export const ScoopCard = ({
 
   const isOwner = currentUser?.handle === scoop.user.handle;
 
+  const handleRepost = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    showToast("Scoop partagé sur ton profil !", "success");
+  };
+
   return (
     <>
       <motion.div
@@ -128,7 +133,7 @@ export const ScoopCard = ({
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1 sm:gap-2 mb-0.5">
                 <h3 className="font-black text-white text-xs sm:text-sm tracking-tight truncate group-hover/user:text-blue-400 transition-colors">
-                  {scoop.user.name}
+                  {scoop.user.name.split(' ')[0]}
                 </h3>
                 <RoleBadge role={scoop.user.type} />
               </div>
@@ -204,7 +209,7 @@ export const ScoopCard = ({
 
             <button
               type="button"
-              onClick={(e) => e.stopPropagation()}
+              onClick={handleRepost}
               aria-label="Partager ce scoop"
               className="flex items-center gap-2 text-white/40 hover:text-green-400 transition-all hover:scale-110"
             >

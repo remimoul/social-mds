@@ -50,11 +50,11 @@ export const FollowButton = ({
         isFollowing ? `Ne plus suivre ${username}` : `Suivre ${username}`
       }
       className={cn(
-        "relative flex items-center justify-center gap-2 rounded-full font-black uppercase tracking-widest transition-all overflow-hidden",
+        "relative flex items-center justify-center gap-2 rounded-xl font-black uppercase tracking-[0.1em] transition-all duration-300",
         isFollowing
-          ? "bg-white/5 border border-white/10 text-white/40 hover:text-red-500 hover:border-red-500/30 hover:bg-red-500/5 group/unfollow"
-          : "bg-white text-black hover:scale-105 active:scale-95 shadow-xl",
-        size === "sm" ? "px-4 py-1.5 text-[8px]" : "px-6 py-2.5 text-[9px]",
+          ? "bg-white/5 border border-white/10 text-white/40 hover:text-red-500 hover:bg-red-500/10 hover:border-red-500/20 group/unfollow"
+          : "bg-white text-slate-900 hover:bg-blue-50 hover:scale-105 active:scale-95 shadow-[0_10px_20px_rgba(255,255,255,0.1)]",
+        size === "sm" ? "px-4 py-2 text-[8px]" : "px-6 py-2.5 text-[9px]",
         className,
       )}
     >
@@ -71,27 +71,27 @@ export const FollowButton = ({
         ) : isFollowing ? (
           <motion.div
             key="following"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
             className="flex items-center gap-2"
           >
-            <span className="group-hover/unfollow:hidden flex items-center gap-2">
-              <UserCheck size={size === "sm" ? 12 : 14} /> Suivi
+            <span className="group-hover/unfollow:hidden flex items-center gap-1.5">
+              <UserCheck size={size === "sm" ? 12 : 14} strokeWidth={3} /> Suivi
             </span>
             <span className="hidden group-hover/unfollow:inline">
-              Se désabonner
+              Quitter
             </span>
           </motion.div>
         ) : (
           <motion.div
             key="follow"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
             className="flex items-center gap-2"
           >
-            <UserPlus size={size === "sm" ? 12 : 14} /> Suivre
+            <UserPlus size={size === "sm" ? 12 : 14} strokeWidth={3} /> Suivre
           </motion.div>
         )}
       </AnimatePresence>

@@ -15,6 +15,7 @@ import { useState } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { useToast } from "@/context/ToastContext";
 
 import { formatRelativeDate } from "@/lib/utils";
 
@@ -82,6 +83,7 @@ const MOCK_NOTIFS: Notification[] = [
 
 export default function NotificationsPage() {
   const router = useRouter();
+  const { showToast } = useToast();
   const [notifs, setNotifs] = useState(MOCK_NOTIFS);
   const [filter, setFilter] = useState("Tous");
 
@@ -103,6 +105,12 @@ export default function NotificationsPage() {
   const deleteNotif = (e: React.MouseEvent, id: string) => {
     e.stopPropagation();
     setNotifs(notifs.filter((n) => n.id !== id));
+    showToast("Notification supprimée.", "info");
+  };
+
+  const handleMarkAllRead = () => {
+    setNotifs(notifs.map(n => ({ ...n, read: true })));
+    showToast("Toutes les notifications sont marquées comme lues.", "success");
   };
 
   const handleNotifClick = (scoopId?: string) => {
@@ -120,7 +128,7 @@ export default function NotificationsPage() {
         action={
           <button
             type="button"
-            onClick={() => setNotifs([])}
+            onClick={handleMarkAllRead}
             className="text-[9px] font-black uppercase tracking-widest text-white/20 hover:text-white transition-colors"
           >
             Tout marquer comme lu

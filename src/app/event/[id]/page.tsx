@@ -20,6 +20,7 @@ import { use, useEffect, useState } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { MOCK_EVENTS } from "@/lib/mockData";
+import { useToast } from "@/context/ToastContext";
 
 export default function EventDetailPage({
   params,
@@ -27,6 +28,7 @@ export default function EventDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const router = useRouter();
+  const { showToast } = useToast();
   const { id } = use(params);
   const [isRegistered, setIsRegistered] = useState(false);
 
@@ -51,6 +53,23 @@ export default function EventDetailPage({
     );
   }
 
+  const handleShare = () => {
+    const url = typeof window !== "undefined" ? window.location.href : "";
+    navigator.clipboard.writeText(url);
+    showToast("Lien de l'événement copié !", "success");
+  };
+
+  const handleToggleRegistration = () => {
+    const newState = !isRegistered;
+    setIsRegistered(newState);
+    showToast(
+      newState 
+        ? `Ton inscription à ${event.title} est confirmée !` 
+        : `Tu t'es désinscrit de ${event.title}.`,
+      newState ? "success" : "info"
+    );
+  };
+
   const getCategoryIcon = (cat: string) => {
     switch (cat) {
       case "GALA":
@@ -70,7 +89,10 @@ export default function EventDetailPage({
         title="Détails de l'événement"
         subtitle={event.category}
         action={
-          <button className="w-10 h-10 rounded-full glass-card border-white/10 flex items-center justify-center text-white/20 hover:text-white transition-all">
+          <button 
+            onClick={handleShare}
+            className="w-10 h-10 rounded-full glass-card border-white/10 flex items-center justify-center text-white/20 hover:text-white transition-all"
+          >
             <Share2 size={18} />
           </button>
         }
@@ -191,7 +213,7 @@ export default function EventDetailPage({
               </div>
 
               <button
-                onClick={() => setIsRegistered(!isRegistered)}
+                onClick={handleToggleRegistration}
                 className={`w-full py-5 rounded-full font-black text-xs uppercase tracking-[0.3em] transition-all shadow-2xl flex items-center justify-center gap-3 ${
                   isRegistered
                     ? "bg-green-500 text-black hover:bg-red-500 hover:text-white"

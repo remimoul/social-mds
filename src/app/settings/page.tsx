@@ -16,6 +16,7 @@ import {
   Moon,
   Sun,
   Monitor,
+  LogOut,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
@@ -35,10 +36,17 @@ const CAMPUSES = [
 ];
 
 export default function SettingsPage() {
-  const { user, setUser, isMdsWifi } = useAuth();
+  const { user, setUser, isMdsWifi, logout } = useAuth();
   const { showToast } = useToast();
   const [activeSection, setActiveSection] = useState("Profil");
   const [isSaving, setIsSaving] = useState(false);
+
+  const handleLogout = () => {
+    if (confirm("Voulez-vous vraiment vous déconnecter ?")) {
+      showToast("Déconnexion réussie.", "info");
+      logout();
+    }
+  };
 
   const [formData, setFormData] = useState({
     name: "",
@@ -344,9 +352,12 @@ export default function SettingsPage() {
             </AnimatePresence>
 
             <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-6">
-              <p className="text-[10px] font-bold text-white/10 uppercase tracking-widest">
-                Dernière modification : Aujourd&apos;hui
-              </p>
+              <button 
+                onClick={handleLogout}
+                className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-red-500/60 hover:text-red-500 transition-colors"
+              >
+                <LogOut size={14} /> Se déconnecter
+              </button>
               <Button
                 onClick={handleSave}
                 isLoading={isSaving}

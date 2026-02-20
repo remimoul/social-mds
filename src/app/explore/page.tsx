@@ -9,6 +9,7 @@ import { MainLayout } from "@/components/layouts/MainLayout";
 import { FollowButton } from "@/components/ui/FollowButton";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ScoopSkeleton, UserSkeleton } from "@/components/ui/Skeleton";
+import { useToast } from "@/context/ToastContext";
 
 const TOP_SCOOPS = [
   {
@@ -54,6 +55,7 @@ const SUGGESTED_PEOPLE = [
 
 export default function ExplorePage() {
   const router = useRouter();
+  const { showToast } = useToast();
   const [activeTab, setActiveFilter] = useState("Tous");
   const [searchQuery, setSearchQuery] = useState("");
   const [isLoading, setIsLoading] = useState(true);
@@ -70,6 +72,10 @@ export default function ExplorePage() {
     if (searchQuery.trim()) {
       router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
     }
+  };
+
+  const handleTagClick = (tag: string) => {
+    showToast(`Abonné au tag #${tag}`, "info");
   };
 
   return (
@@ -173,7 +179,7 @@ export default function ExplorePage() {
               </h2>
             </div>
 
-            <div className="glass-card p-8 rounded-[3rem] border-white/10 space-y-6">
+            <div className="glass-card p-5 lg:p-6 rounded-[2.5rem] border-white/10 space-y-6 bg-white/5">
               {isLoading ? (
                 <>
                   <UserSkeleton />
@@ -181,37 +187,44 @@ export default function ExplorePage() {
                   <UserSkeleton />
                 </>
               ) : (
-                SUGGESTED_PEOPLE.map((user) => (
-                  <div
-                    key={user.handle}
-                    className="flex items-center justify-between group cursor-pointer"
-                  >
-                    <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-slate-800 to-slate-700 flex items-center justify-center font-black text-xs border border-white/5">
-                        {user.avatar}
-                      </div>
-                      <div>
-                        <p className="text-xs font-bold text-white group-hover:text-blue-400 transition-colors">
-                          {user.name}
-                        </p>
-                        <p className="text-[9px] text-white/20 font-black uppercase tracking-widest">
-                          @{user.handle}
-                        </p>
-                      </div>
+                <div className="space-y-5">
+                  {SUGGESTED_PEOPLE.map((user) => (
+                    <div
+                      key={user.handle}
+                      className="flex items-center justify-between gap-2 group"
+                    >
+                      <Link
+                        href={`/profile/${user.handle}`}
+                        className="flex items-center gap-2.5 min-w-0 flex-1"
+                      >
+                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-slate-800 to-slate-700 flex items-center justify-center font-black text-[10px] border border-white/5 shadow-inner shrink-0 group-hover:scale-105 transition-transform">
+                          {user.avatar}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-black text-white group-hover:text-blue-400 transition-colors whitespace-nowrap overflow-visible">
+                            {user.name.split(' ')[0]}
+                          </p>
+                          <p className="text-[9px] text-white/20 font-black uppercase tracking-widest truncate">
+                            @{user.handle}
+                          </p>
+                        </div>
+                      </Link>
+                      <FollowButton
+                        size="sm"
+                        username={user.name}
+                        initialIsFollowing={false}
+                        className="shrink-0 scale-90 origin-right"
+                      />
                     </div>
-                    <FollowButton
-                      size="sm"
-                      username={user.name}
-                      initialIsFollowing={false}
-                    />
-                  </div>
-                ))
+                  ))}
+                </div>
               )}
               <button
                 type="button"
-                className="w-full py-3 mt-4 rounded-full bg-white/5 border border-white/5 text-[9px] font-black uppercase tracking-widest text-white/40 hover:text-white transition-all"
+                onClick={() => showToast("Chargement de plus de suggestions...", "info")}
+                className="w-full py-4 rounded-2xl bg-white/5 border border-white/5 text-[9px] font-black uppercase tracking-widest text-white/40 hover:text-white hover:bg-white/10 transition-all"
               >
-                Voir plus
+                Voir plus de profils
               </button>
             </div>
           </section>
@@ -235,6 +248,7 @@ export default function ExplorePage() {
               ].map((tag) => (
                 <span
                   key={tag}
+                  onClick={() => handleTagClick(tag)}
                   className="px-4 py-2 rounded-full glass-card border-white/10 text-[9px] font-black uppercase tracking-widest text-white/40 hover:text-white hover:border-white/30 cursor-pointer transition-all"
                 >
                   #{tag}
