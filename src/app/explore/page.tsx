@@ -86,7 +86,7 @@ export default function ExplorePage() {
         showBackButton={false}
       >
         <div className="space-y-8">
-          <form onSubmit={handleSearch} className="relative group max-w-2xl">
+          <form onSubmit={handleSearch} className="relative group max-w-xl">
             <Search
               className="absolute left-6 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-blue-500 transition-colors"
               size={20}
