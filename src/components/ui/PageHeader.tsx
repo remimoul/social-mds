@@ -15,6 +15,8 @@ interface PageHeaderProps {
   className?: string;
   /** Optional extra classes for the title (e.g. gradient, size) */
   titleClassName?: string;
+  /** Optional extra classes for the subtitle */
+  subtitleClassName?: string;
   children?: React.ReactNode;
 }
 
@@ -27,6 +29,7 @@ export const PageHeader = ({
   sticky = true,
   className,
   titleClassName,
+  subtitleClassName,
   children,
 }: PageHeaderProps) => {
   const router = useRouter();
@@ -58,7 +61,7 @@ export const PageHeader = ({
                 {title}
               </h1>
               {subtitle && (
-                <p className="text-[10px] font-bold text-muted uppercase tracking-[0.2em]">
+                <p className={cn("text-[10px] font-bold text-muted uppercase tracking-[0.2em]", subtitleClassName)}>
                   {subtitle}
                 </p>
               )}

@@ -90,6 +90,8 @@ export default function ExplorePage() {
       <PageHeader
         title="Explorer"
         subtitle="le campus mds"
+        titleClassName="text-3xl sm:text-4xl font-extrabold tracking-tight uppercase bg-gradient-to-r from-foreground to-muted bg-clip-text text-transparent"
+        subtitleClassName="text-xs sm:text-sm font-bold tracking-[0.25em] mt-1.5 text-muted"
         showBackButton={false}
       >
         <div className="space-y-8">
@@ -126,9 +128,9 @@ export default function ExplorePage() {
         </div>
       </PageHeader>
 
-      <div className="px-6 py-10 grid grid-cols-1 lg:grid-cols-3 gap-12">
+      <div className="px-6 py-10 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-10 lg:gap-12">
         {/* Main Trending Section */}
-        <div className="lg:col-span-2 space-y-12">
+        <div className="min-w-0 space-y-12">
           <section className="space-y-8">
             <div className="flex items-center gap-3">
               <Flame className="text-orange-500" size={20} />
@@ -177,8 +179,8 @@ export default function ExplorePage() {
         </div>
 
         {/* Sidebar Suggestions */}
-        <div className="space-y-12">
-          <section className="space-y-8">
+        <div className="min-w-0 space-y-12 lg:w-[340px]">
+          <section className="space-y-6">
             <div className="flex items-center gap-3">
               <Users className="text-blue-500" size={20} />
               <h2 className="text-xs font-black uppercase tracking-[0.2em] text-muted">
@@ -186,9 +188,9 @@ export default function ExplorePage() {
               </h2>
             </div>
 
-            <div className="glass-card rounded-[2.5rem] border border-foreground/10 overflow-hidden shadow-xl">
+            <div className="glass-card rounded-2xl lg:rounded-[2rem] border border-foreground/10 overflow-hidden shadow-xl w-full">
               {isLoading ? (
-                <div className="p-5 lg:p-6 space-y-4">
+                <div className="p-4 space-y-3 sm:p-5 sm:space-y-4">
                   <UserSkeleton />
                   <UserSkeleton />
                   <UserSkeleton />
@@ -198,15 +200,15 @@ export default function ExplorePage() {
                   <ul className="divide-y divide-foreground/5" role="list">
                     {SUGGESTED_PEOPLE.map((user) => (
                       <li key={user.handle} className="group/list">
-                        <div className="flex items-center justify-between gap-3 px-5 lg:px-6 py-4 hover:bg-foreground/[0.03] dark:hover:bg-foreground/[0.02] transition-colors duration-200 first:pt-5 lg:first:pt-6 last:pb-5 lg:last:pb-6">
+                        <div className="flex items-center justify-between gap-2 px-4 py-3.5 sm:px-5 sm:py-4 hover:bg-foreground/[0.03] dark:hover:bg-foreground/[0.02] transition-colors duration-200 first:pt-4 sm:first:pt-5 last:pb-4 sm:last:pb-5">
                           <Link
                             href={`/profile/${user.handle}`}
                             className="flex items-center gap-3 min-w-0 flex-1 rounded-xl -m-1 p-1 focus-visible:ring-2 focus-visible:ring-blue-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent outline-none"
                           >
-                            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center font-black text-sm text-white border border-foreground/10 shadow-md shrink-0 group-hover/list:scale-105 transition-transform duration-200 ring-2 ring-transparent group-hover/list:ring-foreground/10">
+                            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center font-black text-xs sm:text-sm text-white border border-foreground/10 shadow-md shrink-0 group-hover/list:scale-105 transition-transform duration-200 ring-2 ring-transparent group-hover/list:ring-foreground/10">
                               {user.avatar}
                             </div>
-                            <div className="min-w-0 flex-1">
+                            <div className="min-w-0 flex-1 overflow-hidden">
                               <p className="text-sm font-black text-foreground group-hover/list:text-blue-600 dark:group-hover/list:text-blue-500 transition-colors whitespace-nowrap overflow-hidden text-ellipsis">
                                 {user.name.split(" ")[0]}
                               </p>
@@ -225,11 +227,11 @@ export default function ExplorePage() {
                       </li>
                     ))}
                   </ul>
-                  <div className="p-4 pt-0">
+                  <div className="p-3 pt-0 sm:p-4 sm:pt-0">
                     <button
                       type="button"
                       onClick={() => setIsSuggestionsModalOpen(true)}
-                      className="w-full py-3.5 rounded-2xl bg-foreground/5 dark:bg-foreground/10 border border-foreground/10 dark:border-foreground/20 text-[10px] font-black uppercase tracking-widest text-muted hover:text-foreground hover:bg-foreground/10 dark:hover:bg-foreground/15 hover:border-foreground/15 dark:hover:border-foreground/25 transition-all duration-200 flex items-center justify-center gap-2"
+                      className="w-full py-3 rounded-xl sm:rounded-2xl sm:py-3.5 bg-foreground/5 dark:bg-foreground/10 border border-foreground/10 dark:border-foreground/20 text-[10px] font-black uppercase tracking-widest text-muted hover:text-foreground hover:bg-foreground/10 dark:hover:bg-foreground/15 hover:border-foreground/15 dark:hover:border-foreground/25 transition-all duration-200 flex items-center justify-center gap-2"
                     >
                       <Users size={14} />
                       Voir plus de profils
