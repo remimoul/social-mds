@@ -13,12 +13,19 @@ export default function MessagesPage() {
   const [selectedConversationId, setSelectedConversationId] = useState<
     string | null
   >(null);
-  const { conversations, messages, sendMessage, isLoading, fetchMessages } =
-    useMessaging();
+  const {
+    conversations,
+    messages,
+    sendMessage,
+    isLoading,
+    fetchMessages,
+    markAsRead,
+  } = useMessaging();
 
   const handleSelectConversation = (id: string) => {
     setSelectedConversationId(id);
     fetchMessages(id);
+    markAsRead(id);
   };
 
   return (
@@ -37,27 +44,6 @@ export default function MessagesPage() {
         <div className="flex-grow max-w-7xl mx-auto flex w-full h-full py-8 pr-8 gap-6">
           {/* Left Panel: Conversations */}
           <div className="w-[350px] flex flex-col gap-6 h-full">
-            {/* Search & Actions */}
-            <div className="flex gap-3">
-              <div className="relative flex-grow group">
-                <Search
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-blue-500 transition-colors"
-                  size={16}
-                />
-                <input
-                  type="text"
-                  placeholder="Rechercher..."
-                  className="glass-input w-full rounded-2xl py-3 pl-11 pr-4 text-xs text-white placeholder:text-white/20 outline-none"
-                />
-              </div>
-              <button
-                type="button"
-                className="w-11 h-11 rounded-2xl bg-blue-600 flex items-center justify-center text-white shadow-lg hover:scale-105 transition-transform active:scale-95 shrink-0"
-              >
-                <Plus size={20} />
-              </button>
-            </div>
-
             {/* List */}
             <div className="glass-card flex-grow rounded-[32px] border-white/5 overflow-hidden">
               <ConversationList

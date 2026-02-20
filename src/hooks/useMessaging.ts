@@ -3,13 +3,15 @@
 import { Client } from "@stomp/stompjs";
 import { useCallback, useEffect, useRef, useState } from "react";
 import SockJS from "sockjs-client";
+import { CONVERSATIONS, MESSAGES } from "@/lib/mock-data";
 
 export type User = {
   id: string;
   name: string;
-  email: string;
   avatar: string;
   role: string;
+  handle?: string;
+  campus?: string;
 };
 
 export type Message = {
@@ -17,7 +19,7 @@ export type Message = {
   senderId: string;
   content: string;
   sentAt: string;
-  isRead: boolean;
+  isRead?: boolean;
 };
 
 export type Conversation = {
@@ -32,12 +34,16 @@ export type Conversation = {
 };
 
 export function useMessaging() {
-  const [conversations, setConversations] = useState<Conversation[]>([]);
-  const [messages, setMessages] = useState<Record<string, Message[]>>({});
-  const [isLoading, setIsLoading] = useState(true);
+  const [conversations, setConversations] = useState<Conversation[]>(
+    CONVERSATIONS as unknown as Conversation[],
+  );
+  const [messages, setMessages] = useState<Record<string, Message[]>>(
+    MESSAGES as unknown as Record<string, Message[]>,
+  );
+  const [isLoading, setIsLoading] = useState(false);
   const stompClient = useRef<Client | null>(null);
 
-  // Fetch conversations
+  // Fetch conversations (keep as backup for real API)
   const fetchConversations = useCallback(async () => {
     try {
       const response = await fetch("/api/conversations");
@@ -46,13 +52,13 @@ export function useMessaging() {
         setConversations(data);
       }
     } catch (error) {
-      console.error("Failed to fetch conversations", error);
+      console.log("Using mock data for conversations");
     } finally {
       setIsLoading(false);
     }
   }, []);
 
-  // Fetch messages for a conversation
+  // Fetch messages for a conversation (keep as backup)
   const fetchMessages = useCallback(async (conversationId: string) => {
     try {
       const response = await fetch(
@@ -66,12 +72,60 @@ export function useMessaging() {
         }));
       }
     } catch (error) {
-      console.error("Failed to fetch messages", error);
+      console.log("Using mock data for messages");
     }
+  }, []);
+
+  // Mark conversation as read
+  const markAsRead = useCallback((conversationId: string) => {
+    setConversations((prev) =>
+      prev.map((c) =>
+        c.id === conversationId
+          ? {
+              ...c,
+              lastMessage: {
+                ...c.lastMessage,
+                isRead: true,
+              },
+            }
+          : c,
+      ),
+    );
   }, []);
 
   // Send message
   const sendMessage = useCallback((conversationId: string, content: string) => {
+    // Add message locally for immediate feedback (Mock)
+    const newMessage: Message = {
+      id: Math.random().toString(36).substr(2, 9),
+      senderId: "1", // Current user ID
+      content: content,
+      sentAt: "À l'instant",
+      isRead: false,
+    };
+
+    setMessages((prev) => ({
+      ...prev,
+      [conversationId]: [...(prev[conversationId] || []), newMessage],
+    }));
+
+    // Update last message in conversation list
+    setConversations((prev) =>
+      prev.map((c) =>
+        c.id === conversationId
+          ? {
+              ...c,
+              lastMessage: {
+                content: content,
+                sentAt: "À l'instant",
+                isRead: true,
+                senderId: "1",
+              },
+            }
+          : c,
+      ),
+    );
+
     if (stompClient.current?.connected) {
       stompClient.current.publish({
         destination: `/app/chat/${conversationId}`,
@@ -155,5 +209,6 @@ export function useMessaging() {
     isLoading,
     fetchMessages,
     sendMessage,
+    markAsRead,
   };
 }

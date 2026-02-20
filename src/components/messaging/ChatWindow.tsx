@@ -67,12 +67,6 @@ export const ChatWindow = ({
             </p>
           </div>
         </div>
-        <button
-          type="button"
-          className="p-2 rounded-full hover:bg-white/5 text-white/20 transition-colors"
-        >
-          <MoreHorizontal size={20} />
-        </button>
       </div>
 
       {/* Messages */}
@@ -93,12 +87,6 @@ export const ChatWindow = ({
       {/* Input */}
       <div className="p-6 pt-2">
         <div className="glass-card rounded-2xl p-2 border-white/5 flex items-center gap-2 focus-within:border-blue-500/30 transition-all shadow-2xl">
-          <button
-            type="button"
-            className="p-2.5 rounded-xl hover:bg-white/5 text-white/20 transition-colors"
-          >
-            <Paperclip size={18} />
-          </button>
           <input
             type="text"
             value={inputText}

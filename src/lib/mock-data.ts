@@ -31,6 +31,22 @@ export const USERS = [
     role: "Admin",
     campus: "Paris",
   },
+  {
+    id: "5",
+    name: "Julie",
+    handle: "julie_design",
+    avatar: "J",
+    role: "B2 Design",
+    campus: "Bordeaux",
+  },
+  {
+    id: "6",
+    name: "Lucas",
+    handle: "lucas_data",
+    avatar: "L",
+    role: "M2 Data",
+    campus: "Paris",
+  },
 ];
 
 export const CONVERSATIONS = [
@@ -54,6 +70,26 @@ export const CONVERSATIONS = [
       senderId: "3",
     },
   },
+  {
+    id: "conv3",
+    participants: [USERS[0], USERS[4]],
+    lastMessage: {
+      content: "Je t'envoie le figma du projet demain.",
+      sentAt: "14:20",
+      isRead: true,
+      senderId: "5",
+    },
+  },
+  {
+    id: "conv4",
+    participants: [USERS[0], USERS[5]],
+    lastMessage: {
+      content: "On se capte à la cafét' à 16h ?",
+      sentAt: "Il y a 5 min",
+      isRead: false,
+      senderId: "6",
+    },
+  },
 ];
 
 export const MESSAGES = {
@@ -68,11 +104,23 @@ export const MESSAGES = {
     {
       id: "m3",
       senderId: "1",
-      content: "Oui et toi ? Je galère un peu sur le TP.",
+      content: "Oui et toi ? Je galère un peu sur le TP de Kubernetes.",
       sentAt: "10:35",
     },
     {
       id: "m4",
+      senderId: "2",
+      content: "C'est vrai qu'il est costaud. Tu bloques sur quelle partie ?",
+      sentAt: "10:38",
+    },
+    {
+      id: "m5",
+      senderId: "1",
+      content: "Le déploiement des pods avec Helm, je comprends pas l'erreur de config.",
+      sentAt: "10:40",
+    },
+    {
+      id: "m6",
       senderId: "2",
       content: "Tu as fini le TP de Kubernetes ?",
       sentAt: "10:45",
@@ -80,10 +128,62 @@ export const MESSAGES = {
   ],
   conv2: [
     {
-      id: "m5",
+      id: "m7",
       senderId: "3",
       content: "Salut l'équipe ! Les places pour le gala sont en vente !",
       sentAt: "Hier",
+    },
+    {
+      id: "m8",
+      senderId: "1",
+      content: "Trop cool ! C'est combien la place ?",
+      sentAt: "Hier",
+    },
+    {
+      id: "m9",
+      senderId: "3",
+      content: "15€ en early bird, dépêchez-vous !",
+      sentAt: "Hier",
+    },
+  ],
+  conv3: [
+    {
+      id: "m10",
+      senderId: "5",
+      content: "Coucou Maxime ! J'ai avancé sur les maquettes de l'app.",
+      sentAt: "14:15",
+    },
+    {
+      id: "m11",
+      senderId: "1",
+      content: "Super Julie ! Hâte de voir ça.",
+      sentAt: "14:18",
+    },
+    {
+      id: "m12",
+      senderId: "5",
+      content: "Je t'envoie le figma du projet demain.",
+      sentAt: "14:20",
+    },
+  ],
+  conv4: [
+    {
+      id: "m13",
+      senderId: "6",
+      content: "Hey ! T'as vu les résultats du partiel de Data ?",
+      sentAt: "Il y a 10 min",
+    },
+    {
+      id: "m14",
+      senderId: "1",
+      content: "Non pas encore, c'est sorti ?",
+      sentAt: "Il y a 8 min",
+    },
+    {
+      id: "m15",
+      senderId: "6",
+      content: "Ouais, tout le monde a validé visiblement. On se capte à la cafét' à 16h ?",
+      sentAt: "Il y a 5 min",
     },
   ],
 };
