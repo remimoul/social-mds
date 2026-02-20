@@ -77,19 +77,19 @@ export default function AdminSettingsPage() {
               <div className="w-8 h-8 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
                 <Mail className="text-blue-400" size={16} />
               </div>
-              <h2 className="text-xs font-black uppercase tracking-[0.2em] text-white/60">
+              <h2 className="text-xs font-black uppercase tracking-[0.2em] text-muted">
                 Whitelist Académique
               </h2>
             </div>
-            <span className="text-[10px] font-black text-white/20 uppercase tracking-widest">{authorizedEmails.length} Entrées</span>
+            <span className="text-[10px] font-black text-muted uppercase tracking-widest">{authorizedEmails.length} Entrées</span>
           </div>
 
-          <div className="glass-card p-8 rounded-[2.5rem] border-white/10 space-y-8 bg-white/[0.02] shadow-2xl">
+          <div className="glass-card p-8 rounded-[2.5rem] border border-foreground/10 space-y-8 bg-foreground/[0.02] shadow-lg dark:shadow-2xl">
             <div className="relative group">
               <input
                 type="email"
                 placeholder="prenom.nom@mydigitalschool.com"
-                className="glass-input w-full rounded-full py-5 pl-8 pr-20 text-sm font-medium text-white outline-none shadow-xl border-white/5 bg-white/[0.02]"
+                className="glass-input w-full rounded-full py-5 pl-8 pr-20 text-sm font-medium text-foreground placeholder:text-muted outline-none shadow-lg dark:shadow-xl border border-foreground/10 bg-foreground/[0.02]"
                 value={newEmail}
                 onChange={(e) => setNewEmail(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && addEmail()}
@@ -110,15 +110,15 @@ export default function AdminSettingsPage() {
                 return (
                   <div
                     key={email}
-                    className="flex items-center justify-between p-4 rounded-2xl bg-white/[0.02] border border-white/5 group hover:border-white/10 transition-all"
+                    className="flex items-center justify-between p-4 rounded-2xl bg-foreground/[0.02] border border-foreground/10 group hover:border-foreground/20 transition-all"
                   >
                     <div className="flex items-center gap-4">
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center border ${isMds ? 'bg-purple-500/10 border-purple-500/20 text-purple-400' : 'bg-blue-500/10 border-blue-500/20 text-blue-400'}`}>
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center border ${isMds ? 'bg-purple-500/10 border-purple-500/20 text-purple-500 dark:text-purple-400' : 'bg-blue-500/10 border-blue-500/20 text-blue-500 dark:text-blue-400'}`}>
                         <AtSign size={16} />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-sm font-bold text-white/80 truncate">{email}</p>
-                        <p className="text-[8px] font-black uppercase tracking-widest text-white/20">
+                        <p className="text-sm font-bold text-foreground/90 truncate">{email}</p>
+                        <p className="text-[8px] font-black uppercase tracking-widest text-muted">
                           {isMds ? "Domaine Staff" : "Domaine Étudiant"}
                         </p>
                       </div>
@@ -128,7 +128,7 @@ export default function AdminSettingsPage() {
                         setAuthorizedEmails(authorizedEmails.filter((e) => e !== email));
                         showToast("Email retiré.", "info");
                       }}
-                      className="p-2.5 rounded-xl opacity-0 group-hover:opacity-100 hover:bg-red-500/10 text-white/20 hover:text-red-500 transition-all"
+                      className="p-2.5 rounded-xl opacity-0 group-hover:opacity-100 hover:bg-red-500/10 text-muted hover:text-red-500 transition-all"
                     >
                       <Trash2 size={16} />
                     </button>
@@ -146,19 +146,19 @@ export default function AdminSettingsPage() {
               <div className="w-8 h-8 rounded-xl bg-amber-500/10 flex items-center justify-center border border-amber-500/20">
                 <ShieldAlert className="text-amber-400" size={16} />
               </div>
-              <h2 className="text-xs font-black uppercase tracking-[0.2em] text-white/60">
+              <h2 className="text-xs font-black uppercase tracking-[0.2em] text-muted">
                 Dictionnaire des Filtres
               </h2>
             </div>
-            <span className="text-[10px] font-black text-white/20 uppercase tracking-widest">{bannedWords.length} Mots</span>
+            <span className="text-[10px] font-black text-muted uppercase tracking-widest">{bannedWords.length} Mots</span>
           </div>
 
-          <div className="glass-card p-8 rounded-[2.5rem] border-white/10 space-y-8 bg-white/[0.02] shadow-2xl">
+          <div className="glass-card p-8 rounded-[2.5rem] border border-foreground/10 space-y-8 bg-foreground/[0.02] shadow-lg dark:shadow-2xl">
             <div className="relative group">
               <input
                 type="text"
                 placeholder="Ajouter un mot ou une expression..."
-                className="glass-input w-full rounded-full py-5 pl-8 pr-20 text-sm font-medium text-white outline-none shadow-xl border-white/5 bg-white/[0.02]"
+                className="glass-input w-full rounded-full py-5 pl-8 pr-20 text-sm font-medium text-foreground placeholder:text-muted outline-none shadow-lg dark:shadow-xl border border-foreground/10 bg-foreground/[0.02]"
                 value={newWord}
                 onChange={(e) => setNewWord(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && addWord()}
@@ -180,22 +180,22 @@ export default function AdminSettingsPage() {
                   className={`flex items-center gap-3 px-5 py-2.5 rounded-2xl border transition-all group ${
                     item.severity === 3 ? 'bg-red-500/10 border-red-500/20' : 
                     item.severity === 2 ? 'bg-amber-500/10 border-amber-500/20' : 
-                    'bg-white/5 border-white/10'
+                    'bg-foreground/5 border-foreground/10'
                   }`}
                 >
                   <span className={`text-xs font-black uppercase tracking-tight ${
-                    item.severity === 3 ? 'text-red-400' : 
-                    item.severity === 2 ? 'text-amber-400' : 'text-white/60'
+                    item.severity === 3 ? 'text-red-500 dark:text-red-400' : 
+                    item.severity === 2 ? 'text-amber-500 dark:text-amber-400' : 'text-muted'
                   }`}>
                     {item.word}
                   </span>
-                  <div className="w-px h-3 bg-white/10" />
+                  <div className="w-px h-3 bg-foreground/10" />
                   <button
                     onClick={() => {
                       setBannedWords(bannedWords.filter((bw) => bw.word !== item.word));
                       showToast("Filtre supprimé.", "info");
                     }}
-                    className="text-white/20 hover:text-white transition-colors"
+                    className="text-muted hover:text-foreground transition-colors"
                   >
                     <Trash2 size={12} />
                   </button>
@@ -203,12 +203,12 @@ export default function AdminSettingsPage() {
               ))}
             </div>
 
-            <div className="pt-6 border-t border-white/5">
-              <div className="flex items-start gap-4 p-5 rounded-[1.5rem] bg-white/[0.03] border border-white/5">
+            <div className="pt-6 border-t border-foreground/10">
+              <div className="flex items-start gap-4 p-5 rounded-[1.5rem] bg-foreground/[0.03] border border-foreground/10">
                 <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center shrink-0">
                   <AlertTriangle className="text-amber-500" size={20} />
                 </div>
-                <p className="text-[10px] font-bold leading-relaxed text-white/40 uppercase tracking-widest">
+                <p className="text-[10px] font-bold leading-relaxed text-muted uppercase tracking-widest">
                   Les termes avec un contour <span className="text-red-500 font-black">rouge</span> activent le rejet automatique immédiat. Les autres placent le scoop en <span className="text-amber-500 font-black">revue manuelle</span>.
                 </p>
               </div>

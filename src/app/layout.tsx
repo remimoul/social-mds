@@ -4,7 +4,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { usePathname } from "next/navigation";
 import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
 import { AuthProvider } from "@/context/AuthContext";
 import { ModalProvider } from "@/context/ModalContext";
 import { ToastProvider } from "@/context/ToastContext";
@@ -42,7 +41,7 @@ export default function RootLayout({
             <AuthProvider>
               <ToastProvider>
                 <ModalProvider>
-                  {showHeaderFooter && <Header />}
+                  {showHeaderFooter}
                   <main className="flex-grow">{children}</main>
                   {showHeaderFooter && <Footer />}
                 </ModalProvider>

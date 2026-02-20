@@ -4,10 +4,10 @@ import { motion } from "framer-motion";
 import { MapPin } from "lucide-react";
 
 export const CampusRanking = () => (
-  <div className="glass-card p-10 rounded-[3.5rem] border-white/10 shadow-2xl">
+  <div className="glass-card p-10 rounded-[3.5rem] border border-foreground/10 shadow-lg dark:shadow-2xl">
     <div className="flex items-center gap-3 mb-10">
-      <MapPin className="text-purple-400" size={20} />
-      <h3 className="text-sm font-black uppercase tracking-[0.3em] text-white">
+      <MapPin className="text-purple-500 dark:text-purple-400" size={20} />
+      <h3 className="text-sm font-black uppercase tracking-[0.3em] text-foreground">
         Engagement Campus
       </h3>
     </div>
@@ -20,10 +20,10 @@ export const CampusRanking = () => (
       ].map((campus) => (
         <div key={campus.name} className="space-y-3">
           <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest">
-            <span className="text-white/60">{campus.name}</span>
-            <span className="text-white">{campus.score}%</span>
+            <span className="text-muted">{campus.name}</span>
+            <span className="text-foreground">{campus.score}%</span>
           </div>
-          <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+          <div className="h-1.5 w-full bg-foreground/10 rounded-full overflow-hidden">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${campus.score}%` }}
