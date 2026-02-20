@@ -28,7 +28,7 @@ export const ActivityChart = () => (
     <div className="h-64 flex items-end gap-2 px-4">
       {[40, 70, 45, 90, 65, 80, 50, 100, 85, 60, 75, 95].map((h, i) => (
         <motion.div
-          key={i}
+          key={`bar-${i}`}
           initial={{ height: 0 }}
           animate={{ height: `${h}%` }}
           transition={{ duration: 1, delay: i * 0.05 }}

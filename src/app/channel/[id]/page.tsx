@@ -1,13 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ChevronLeft, Hash, RefreshCw, Users } from "lucide-react";
+import { ChevronLeft, RefreshCw, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { use, useEffect, useState } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
 import { ScoopCard } from "@/components/ScoopCard";
-import { PageHeader } from "@/components/ui/PageHeader";
 import { ScoopSkeleton } from "@/components/ui/Skeleton";
 import { INITIAL_SCOOPS, MOCK_CHANNELS } from "@/lib/mockData";
 

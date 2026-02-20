@@ -52,7 +52,11 @@ const LeftSidebar = ({
       href: "/notifications",
     },
     { icon: <Mail size={22} />, label: "Messages", href: "/messages" },
-    { icon: <User size={22} />, label: "Profil", href: currentUser ? `/profile/${currentUser.handle}` : "/profile" },
+    {
+      icon: <User size={22} />,
+      label: "Profil",
+      href: currentUser ? `/profile/${currentUser.handle}` : "/profile",
+    },
     { icon: <Settings size={22} />, label: "Réglages", href: "/settings" },
   ];
 

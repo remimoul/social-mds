@@ -1,10 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { use, useState } from "react";
+import { use } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
 import { ScoopCard } from "@/components/ScoopCard";
 import { PageHeader } from "@/components/ui/PageHeader";

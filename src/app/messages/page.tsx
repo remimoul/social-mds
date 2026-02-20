@@ -2,20 +2,17 @@
 
 import { useState } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
-import { ConversationList } from "@/components/messaging/ConversationList";
 import { ChatWindow } from "@/components/messaging/ChatWindow";
+import { ConversationList } from "@/components/messaging/ConversationList";
 import { useMessaging } from "@/hooks/useMessaging";
 
 export default function MessagesPage() {
-  const {
-    conversations,
-    messages,
-    isLoading,
-    fetchMessages,
-    sendMessage,
-  } = useMessaging();
+  const { conversations, messages, isLoading, fetchMessages, sendMessage } =
+    useMessaging();
 
-  const [selectedConversationId, setSelectedConversationId] = useState<string | null>(null);
+  const [selectedConversationId, setSelectedConversationId] = useState<
+    string | null
+  >(null);
 
   const handleSelectConversation = (id: string) => {
     setSelectedConversationId(id);
@@ -24,7 +21,9 @@ export default function MessagesPage() {
     }
   };
 
-  const selectedConversation = conversations.find(c => c.id === selectedConversationId);
+  const selectedConversation = conversations.find(
+    (c) => c.id === selectedConversationId,
+  );
 
   return (
     <MainLayout>
@@ -43,8 +42,15 @@ export default function MessagesPage() {
         <div className="flex-grow glass-card rounded-[40px] border-white/5 overflow-hidden">
           <ChatWindow
             conversationId={selectedConversationId}
-            messages={selectedConversationId ? (messages[selectedConversationId] || []) : []}
-            onSendMessage={(content) => selectedConversationId && sendMessage(selectedConversationId, content)}
+            messages={
+              selectedConversationId
+                ? messages[selectedConversationId] || []
+                : []
+            }
+            onSendMessage={(content) =>
+              selectedConversationId &&
+              sendMessage(selectedConversationId, content)
+            }
             conversation={selectedConversation}
           />
         </div>

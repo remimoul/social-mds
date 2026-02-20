@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import type { Conversation } from "@/hooks/useMessaging";
 import { useAuth } from "@/context/AuthContext";
+import type { Conversation } from "@/hooks/useMessaging";
 
 interface ConversationListProps {
   conversations: Conversation[];

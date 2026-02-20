@@ -54,6 +54,7 @@ export const TrendingSidebar = () => {
         ) : (
           topics.map((topic) => (
             <button
+              type="button"
               key={topic.topic}
               onClick={() =>
                 router.push(`/search?q=${encodeURIComponent(topic.topic)}`)

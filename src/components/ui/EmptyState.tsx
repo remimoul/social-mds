@@ -45,6 +45,7 @@ export const EmptyState = ({
       </div>
       {actionLabel && onAction && (
         <button
+          type="button"
           onClick={onAction}
           className="px-8 py-4 rounded-full bg-white text-black font-black text-[10px] uppercase tracking-widest hover:scale-105 transition-transform inline-block shadow-2xl"
         >

@@ -10,10 +10,8 @@ import {
   Smile,
   WifiOff,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import LeftSidebar from "@/components/LeftSidebar";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
-import { RightPanel } from "@/components/RightPanel";
 import { ScoopCard } from "@/components/ScoopCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ScoopSkeleton } from "@/components/ui/Skeleton";
@@ -35,6 +33,18 @@ export default function FeedPage() {
   const observerRef = useRef<IntersectionObserver | null>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
 
+  const loadMoreScoops = useCallback(() => {
+    setIsFetchingMore(true);
+    setTimeout(() => {
+      const moreScoops = INITIAL_SCOOPS.map((s) => ({
+        ...s,
+        id: `${s.id}-${Date.now()}-${Math.random()}`,
+      }));
+      setScoops((prev) => [...prev, ...moreScoops]);
+      setIsFetchingMore(false);
+    }, 1000);
+  }, []);
+
   useEffect(() => {
     // Simulate initial loading
     const timer = setTimeout(() => setIsLoading(false), 1500);
@@ -48,19 +58,7 @@ export default function FeedPage() {
     });
     if (loadMoreRef.current) observerRef.current.observe(loadMoreRef.current);
     return () => observerRef.current?.disconnect();
-  }, [isLoading, isFetchingMore, scoops]);
-
-  const loadMoreScoops = () => {
-    setIsFetchingMore(true);
-    setTimeout(() => {
-      const moreScoops = INITIAL_SCOOPS.map((s) => ({
-        ...s,
-        id: `${s.id}-${Date.now()}-${Math.random()}`,
-      }));
-      setScoops((prev) => [...prev, ...moreScoops]);
-      setIsFetchingMore(false);
-    }, 1000);
-  };
+  }, [isLoading, isFetchingMore, loadMoreScoops]);
 
   useEffect(() => {
     const handleScroll = () => {

@@ -1,9 +1,9 @@
 "use client";
 
-import { MoreHorizontal, Paperclip, Send, Smile, User } from "lucide-react";
+import { Send, Smile, User } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { Conversation, Message } from "@/hooks/useMessaging";
 import { useAuth } from "@/context/AuthContext";
+import type { Conversation, Message } from "@/hooks/useMessaging";
 import { MessageBubble } from "./MessageBubble";
 
 interface ChatWindowProps {
@@ -27,7 +27,7 @@ export const ChatWindow = ({
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [messages]);
+  }, []);
 
   if (!conversationId) {
     return (
@@ -42,7 +42,9 @@ export const ChatWindow = ({
     );
   }
 
-  const otherParticipant = conversation?.participants.find((p) => p.id !== user?.id);
+  const otherParticipant = conversation?.participants.find(
+    (p) => p.id !== user?.id,
+  );
 
   const handleSend = () => {
     if (inputText.trim()) {

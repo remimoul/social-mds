@@ -93,6 +93,7 @@ export default function AdminSettingsPage() {
                     </span>
                   </div>
                   <button
+                    type="button"
                     onClick={() =>
                       setAuthorizedEmails(
                         authorizedEmails.filter((e) => e !== email),
@@ -157,6 +158,7 @@ export default function AdminSettingsPage() {
                     }`}
                   />
                   <button
+                    type="button"
                     onClick={() =>
                       setBannedWords(
                         bannedWords.filter((bw) => bw.word !== item.word),

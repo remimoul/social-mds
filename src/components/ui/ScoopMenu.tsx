@@ -3,8 +3,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import {
   BellOff,
-  EyeOff,
-  Flag,
   MoreHorizontal,
   Share2,
   ShieldAlert,
@@ -12,7 +10,6 @@ import {
   User,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { useAuth } from "@/context/AuthContext";
 import { cn } from "@/lib/utils";
 
 interface ScoopMenuProps {
@@ -24,7 +21,6 @@ interface ScoopMenuProps {
 export const ScoopMenu = ({ onShare, authorName, isOwner }: ScoopMenuProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
-  const { user } = useAuth();
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -87,9 +83,9 @@ export const ScoopMenu = ({ onShare, authorName, isOwner }: ScoopMenuProps) => {
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             className="absolute right-0 mt-2 w-56 glass-card rounded-2xl border-white/10 shadow-2xl z-[100] py-2 overflow-hidden bg-[#0f172a]/95 backdrop-blur-2xl"
           >
-            {items.map((item, i) => (
+            {items.map((item) => (
               <button
-                key={i}
+                key={item.label}
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();

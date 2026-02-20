@@ -1,12 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import {
-  LayoutDashboard,
-  Loader2,
-  MessageSquare,
-  Sparkles,
-} from "lucide-react";
+import { AnimatePresence } from "framer-motion";
+import { Loader2, MessageSquare, Sparkles } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { PostCard } from "@/components/dashboard/PostCard";

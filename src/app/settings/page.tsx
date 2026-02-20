@@ -1,38 +1,32 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Bell,
+  Camera,
+  Check,
   Mail,
   MapPin,
+  Monitor,
+  Moon,
   Palette,
   Save,
   Shield,
+  Sun,
   User,
   Wifi,
   WifiOff,
-  Camera,
-  Check,
-  Moon,
-  Sun,
-  Monitor,
 } from "lucide-react";
-import { useState, useEffect } from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
+import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { RoleBadge } from "@/components/ui/RoleBadge";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
-import { Button } from "@/components/ui/Button";
 
-const CAMPUSES = [
-  "Paris",
-  "Lyon",
-  "Bordeaux",
-  "Nantes",
-  "Lille",
-  "Nice",
-];
+const CAMPUSES = ["Paris", "Lyon", "Bordeaux", "Nantes", "Lille", "Nice"];
 
 export default function SettingsPage() {
   const { user, setUser, isMdsWifi } = useAuth();
@@ -148,7 +142,12 @@ export default function SettingsPage() {
                           formData.avatar.length === 1 ? (
                             formData.avatar
                           ) : (
-                            <img src={formData.avatar} alt="Avatar" className="w-full h-full object-cover" />
+                            <Image
+                              src={formData.avatar}
+                              alt="Avatar"
+                              fill
+                              className="object-cover"
+                            />
                           )
                         ) : (
                           <Camera size={40} className="text-white/20" />
@@ -173,43 +172,66 @@ export default function SettingsPage() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-white/20 ml-4">
+                      <label
+                        htmlFor="displayName"
+                        className="text-[10px] font-black uppercase tracking-widest text-white/20 ml-4"
+                      >
                         Nom complet
                       </label>
                       <input
+                        id="displayName"
                         type="text"
                         value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        onChange={(e) =>
+                          setFormData({ ...formData, name: e.target.value })
+                        }
                         className="w-full glass-input rounded-2xl px-6 py-4 text-sm font-medium border-white/5"
                         placeholder="Ton nom"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-white/20 ml-4">
+                      <label
+                        htmlFor="campus"
+                        className="text-[10px] font-black uppercase tracking-widest text-white/20 ml-4"
+                      >
                         Campus
                       </label>
                       <div className="relative">
                         <select
+                          id="campus"
                           value={formData.campus}
-                          onChange={(e) => setFormData({ ...formData, campus: e.target.value })}
+                          onChange={(e) =>
+                            setFormData({ ...formData, campus: e.target.value })
+                          }
                           className="w-full glass-input rounded-2xl px-6 py-4 text-sm font-medium border-white/5 appearance-none"
                         >
                           {CAMPUSES.map((c) => (
-                            <option key={c} value={c}>{c}</option>
+                            <option key={c} value={c}>
+                              {c}
+                            </option>
                           ))}
                         </select>
-                        <MapPin size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/20 pointer-events-none" />
+                        <MapPin
+                          size={16}
+                          className="absolute right-4 top-1/2 -translate-y-1/2 text-white/20 pointer-events-none"
+                        />
                       </div>
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-white/20 ml-4">
+                    <label
+                      htmlFor="bio"
+                      className="text-[10px] font-black uppercase tracking-widest text-white/20 ml-4"
+                    >
                       Biographie
                     </label>
                     <textarea
+                      id="bio"
                       value={formData.bio}
-                      onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, bio: e.target.value })
+                      }
                       className="w-full glass-input rounded-[2rem] p-6 min-h-[120px] text-sm font-medium resize-none border-white/5"
                       placeholder="Parle-nous de toi..."
                     />
@@ -227,25 +249,42 @@ export default function SettingsPage() {
                 >
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-white/20 ml-4">
+                      <label
+                        htmlFor="email"
+                        className="text-[10px] font-black uppercase tracking-widest text-white/20 ml-4"
+                      >
                         Email académique
                       </label>
-                      <div className="glass-card bg-white/5 border-white/5 p-4 rounded-2xl flex items-center gap-3 opacity-60">
+                      <div
+                        id="email"
+                        className="glass-card bg-white/5 border-white/5 p-4 rounded-2xl flex items-center gap-3 opacity-60"
+                      >
                         <Mail size={18} className="text-white/20" />
                         <span className="text-sm font-bold">{user?.email}</span>
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-white/20 ml-4">
+                      <label
+                        htmlFor="password"
+                        className="text-[10px] font-black uppercase tracking-widest text-white/20 ml-4"
+                      >
                         Mot de passe
                       </label>
-                      <div className="glass-card bg-white/5 border-white/5 p-4 rounded-2xl flex items-center justify-between gap-3">
+                      <div
+                        id="password"
+                        className="glass-card bg-white/5 border-white/5 p-4 rounded-2xl flex items-center justify-between gap-3"
+                      >
                         <span className="text-sm font-bold">••••••••••••</span>
-                        <button type="button" className="text-[9px] font-black uppercase tracking-widest text-blue-400 hover:text-blue-300">Modifier</button>
+                        <button
+                          type="button"
+                          className="text-[9px] font-black uppercase tracking-widest text-blue-400 hover:text-blue-300"
+                        >
+                          Modifier
+                        </button>
                       </div>
                     </div>
                   </div>
-                  
+
                   <div
                     className={`p-6 rounded-3xl border flex items-center gap-3 ${isMdsWifi ? "bg-green-500/5 border-green-500/10 text-green-500" : "bg-red-500/5 border-red-500/10 text-red-500"}`}
                   >
@@ -273,28 +312,58 @@ export default function SettingsPage() {
                   className="space-y-6"
                 >
                   {[
-                    { id: "scoops", label: "Nouveaux Scoops", desc: "Recevoir une notification quand un nouveau scoop est publié sur ton campus." },
-                    { id: "messages", label: "Messages privés", desc: "Recevoir une notification quand tu reçois un message direct." },
-                    { id: "mentions", label: "Mentions & Tags", desc: "Recevoir une notification quand quelqu'un te mentionne dans un scoop." },
+                    {
+                      id: "scoops",
+                      label: "Nouveaux Scoops",
+                      desc: "Recevoir une notification quand un nouveau scoop est publié sur ton campus.",
+                    },
+                    {
+                      id: "messages",
+                      label: "Messages privés",
+                      desc: "Recevoir une notification quand tu reçois un message direct.",
+                    },
+                    {
+                      id: "mentions",
+                      label: "Mentions & Tags",
+                      desc: "Recevoir une notification quand quelqu'un te mentionne dans un scoop.",
+                    },
                   ].map((item) => (
-                    <div key={item.id} className="flex items-center justify-between p-6 rounded-3xl bg-white/5 border border-white/5">
+                    <div
+                      key={item.id}
+                      className="flex items-center justify-between p-6 rounded-3xl bg-white/5 border border-white/5"
+                    >
                       <div className="space-y-1">
-                        <p className="text-sm font-black uppercase tracking-tight text-white">{item.label}</p>
-                        <p className="text-[10px] font-medium text-white/30">{item.desc}</p>
+                        <p className="text-sm font-black uppercase tracking-tight text-white">
+                          {item.label}
+                        </p>
+                        <p className="text-[10px] font-medium text-white/30">
+                          {item.desc}
+                        </p>
                       </div>
                       <button
                         type="button"
-                        onClick={() => setFormData({
-                          ...formData,
-                          notifications: {
-                            ...formData.notifications,
-                            [item.id]: !formData.notifications[item.id as keyof typeof formData.notifications]
-                          }
-                        })}
+                        onClick={() =>
+                          setFormData({
+                            ...formData,
+                            notifications: {
+                              ...formData.notifications,
+                              [item.id]:
+                                !formData.notifications[
+                                  item.id as keyof typeof formData.notifications
+                                ],
+                            },
+                          })
+                        }
                         className={`w-12 h-6 rounded-full transition-all relative ${formData.notifications[item.id as keyof typeof formData.notifications] ? "bg-blue-600" : "bg-white/10"}`}
                       >
                         <motion.div
-                          animate={{ x: formData.notifications[item.id as keyof typeof formData.notifications] ? 24 : 4 }}
+                          animate={{
+                            x: formData.notifications[
+                              item.id as keyof typeof formData.notifications
+                            ]
+                              ? 24
+                              : 4,
+                          }}
                           className="absolute top-1 w-4 h-4 bg-white rounded-full shadow-lg"
                         />
                       </button>
@@ -315,22 +384,36 @@ export default function SettingsPage() {
                     {[
                       { id: "light", icon: <Sun size={20} />, label: "Clair" },
                       { id: "dark", icon: <Moon size={20} />, label: "Sombre" },
-                      { id: "system", icon: <Monitor size={20} />, label: "Système" },
+                      {
+                        id: "system",
+                        icon: <Monitor size={20} />,
+                        label: "Système",
+                      },
                     ].map((theme) => (
                       <button
                         key={theme.id}
                         type="button"
-                        onClick={() => setFormData({ ...formData, theme: theme.id })}
+                        onClick={() =>
+                          setFormData({ ...formData, theme: theme.id })
+                        }
                         className={`flex flex-col items-center gap-4 p-6 rounded-[2rem] border transition-all ${
                           formData.theme === theme.id
                             ? "bg-white/10 border-blue-500/50 text-white shadow-xl shadow-blue-500/10"
                             : "bg-white/5 border-white/5 text-white/40 hover:text-white hover:bg-white/10"
                         }`}
                       >
-                        <div className={formData.theme === theme.id ? "text-blue-400" : "text-current"}>
+                        <div
+                          className={
+                            formData.theme === theme.id
+                              ? "text-blue-400"
+                              : "text-current"
+                          }
+                        >
                           {theme.icon}
                         </div>
-                        <span className="text-[10px] font-black uppercase tracking-widest">{theme.label}</span>
+                        <span className="text-[10px] font-black uppercase tracking-widest">
+                          {theme.label}
+                        </span>
                         {formData.theme === theme.id && (
                           <div className="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center">
                             <Check size={12} className="text-white" />

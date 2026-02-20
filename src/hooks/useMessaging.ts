@@ -45,7 +45,7 @@ export function useMessaging() {
     if (!token) return;
     try {
       const response = await fetch("http://localhost:8080/api/conversations", {
-        headers: { "Authorization": `Bearer ${token}` }
+        headers: { Authorization: `Bearer ${token}` },
       });
       if (response.ok) {
         const data = await response.json();
@@ -59,24 +59,27 @@ export function useMessaging() {
   }, [token]);
 
   // Fetch messages for a conversation from real API
-  const fetchMessages = useCallback(async (conversationId: string) => {
-    if (!token) return;
-    try {
-      const response = await fetch(
-        `http://localhost:8080/api/conversations/${conversationId}/messages`,
-        { headers: { "Authorization": `Bearer ${token}` } }
-      );
-      if (response.ok) {
-        const data = await response.json();
-        setMessages((prev) => ({
-          ...prev,
-          [conversationId]: data,
-        }));
+  const fetchMessages = useCallback(
+    async (conversationId: string) => {
+      if (!token) return;
+      try {
+        const response = await fetch(
+          `http://localhost:8080/api/conversations/${conversationId}/messages`,
+          { headers: { Authorization: `Bearer ${token}` } },
+        );
+        if (response.ok) {
+          const data = await response.json();
+          setMessages((prev) => ({
+            ...prev,
+            [conversationId]: data,
+          }));
+        }
+      } catch (error) {
+        console.error("Failed to fetch messages", error);
       }
-    } catch (error) {
-      console.error("Failed to fetch messages", error);
-    }
-  }, [token]);
+    },
+    [token],
+  );
 
   // Mark conversation as read
   const markAsRead = useCallback((conversationId: string) => {
@@ -96,30 +99,36 @@ export function useMessaging() {
   }, []);
 
   // Send message
-  const sendMessage = useCallback((conversationId: string, content: string) => {
-    if (!user) return;
-    
-    // Add message locally for immediate feedback (optimistic UI)
-    const newMessage: Message = {
-      id: Math.random().toString(36).substr(2, 9),
-      senderId: user.id, 
-      content: content,
-      sentAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      isRead: false,
-    };
+  const sendMessage = useCallback(
+    (conversationId: string, content: string) => {
+      if (!user) return;
 
-    setMessages((prev) => ({
-      ...prev,
-      [conversationId]: [...(prev[conversationId] || []), newMessage],
-    }));
+      // Add message locally for immediate feedback (optimistic UI)
+      const newMessage: Message = {
+        id: Math.random().toString(36).substr(2, 9),
+        senderId: user.id,
+        content: content,
+        sentAt: new Date().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
+        isRead: false,
+      };
 
-    if (stompClient.current?.connected) {
-      stompClient.current.publish({
-        destination: `/app/chat/${conversationId}`,
-        body: content,
-      });
-    }
-  }, [user]);
+      setMessages((prev) => ({
+        ...prev,
+        [conversationId]: [...(prev[conversationId] || []), newMessage],
+      }));
+
+      if (stompClient.current?.connected) {
+        stompClient.current.publish({
+          destination: `/app/chat/${conversationId}`,
+          body: content,
+        });
+      }
+    },
+    [user],
+  );
 
   // WebSocket setup
   useEffect(() => {
@@ -130,7 +139,7 @@ export function useMessaging() {
       brokerURL: "ws://localhost:8080/ws",
       webSocketFactory: () => new SockJS("http://localhost:8080/ws"),
       connectHeaders: {
-        Authorization: `Bearer ${token}`
+        Authorization: `Bearer ${token}`,
       },
       onConnect: () => {
         console.log("Connected to WebSocket");
@@ -160,7 +169,7 @@ export function useMessaging() {
         `/topic/conversation/${conv.id}`,
         (payload) => {
           const newMessage = JSON.parse(payload.body);
-          
+
           // Don't add if it's our own message (already added via optimistic UI)
           if (newMessage.sender.id === user.id) return;
 
@@ -168,7 +177,10 @@ export function useMessaging() {
             id: newMessage.id,
             senderId: newMessage.sender.id,
             content: newMessage.content,
-            sentAt: new Date(newMessage.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            sentAt: new Date(newMessage.createdAt).toLocaleTimeString([], {
+              hour: "2-digit",
+              minute: "2-digit",
+            }),
           };
 
           setMessages((prev) => ({

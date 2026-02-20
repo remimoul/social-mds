@@ -1,6 +1,7 @@
 "use client";
 
 import { Calendar, ChevronRight, LayoutGrid, Search } from "lucide-react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { TrendingSidebar } from "@/components/stats/TrendingSidebar";
@@ -51,20 +52,23 @@ export const RightPanel = () => {
               Voir tous
             </button>
           </div>
-          <div
+          <button
+            type="button"
             onClick={() => router.push("/events")}
-            className="relative aspect-video rounded-2xl overflow-hidden group cursor-pointer border border-white/10 shadow-xl"
+            onKeyDown={(e) => e.key === "Enter" && router.push("/events")}
+            className="w-full relative aspect-video rounded-2xl overflow-hidden group cursor-pointer border border-white/10 shadow-xl"
           >
-            <img
+            <Image
               src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=1000"
-              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+              className="object-cover group-hover:scale-110 transition-transform duration-700"
               alt="Gala"
+              fill
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-60" />
             <p className="absolute bottom-4 left-4 text-xs font-black text-white uppercase tracking-tighter">
               Gala Annuel 2026
             </p>
-          </div>
+          </button>
         </div>
 
         <div className="glass-card p-8 rounded-[3rem] border-white/10 space-y-6 bg-white/5 shrink-0 mb-10">

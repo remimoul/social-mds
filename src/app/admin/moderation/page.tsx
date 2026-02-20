@@ -4,13 +4,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertTriangle,
   CheckCircle2,
-  ChevronLeft,
   Eye,
   ShieldAlert,
   Trash2,
   UserX,
 } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 import { PageHeader } from "@/components/ui/PageHeader";
 
@@ -138,7 +136,10 @@ export default function ModerationPage() {
                   <div className="flex items-center gap-4 text-[9px] font-black text-white/20 uppercase tracking-widest">
                     <span>Signalé il y a {item.time}</span>
                     <span>•</span>
-                    <button className="flex items-center gap-1 hover:text-blue-400 transition-colors">
+                    <button
+                      type="button"
+                      className="flex items-center gap-1 hover:text-blue-400 transition-colors"
+                    >
                       <Eye size={12} /> Voir le fil complet
                     </button>
                   </div>
@@ -146,18 +147,21 @@ export default function ModerationPage() {
 
                 <div className="flex lg:flex-col gap-3 w-full lg:w-48 shrink-0">
                   <button
+                    type="button"
                     onClick={() => handleAction(item.id, "approve")}
                     className="flex-grow flex items-center justify-center gap-2 py-4 rounded-2xl bg-green-500 text-black font-black text-[10px] uppercase tracking-widest hover:bg-green-400 transition-all shadow-lg shadow-green-500/20"
                   >
                     <CheckCircle2 size={16} /> Approuver
                   </button>
                   <button
+                    type="button"
                     onClick={() => handleAction(item.id, "reject")}
                     className="flex-grow flex items-center justify-center gap-2 py-4 rounded-2xl bg-white/5 border border-white/10 text-white font-black text-[10px] uppercase tracking-widest hover:bg-red-500/20 hover:text-red-500 hover:border-red-500/30 transition-all"
                   >
                     <Trash2 size={16} /> Supprimer
                   </button>
                   <button
+                    type="button"
                     onClick={() => handleAction(item.id, "ban")}
                     className="flex-grow flex items-center justify-center gap-2 py-4 rounded-2xl bg-white/5 border border-white/10 text-white/40 font-black text-[10px] uppercase tracking-widest hover:bg-black hover:text-white transition-all"
                   >

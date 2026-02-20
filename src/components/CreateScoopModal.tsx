@@ -14,6 +14,7 @@ import {
   WifiOff,
   X,
 } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Tooltip } from "@/components/ui/Tooltip";
@@ -188,7 +189,6 @@ export const CreateScoopModal = ({
                   )}
                   <div className="flex-grow space-y-4">
                     <textarea
-                      autoFocus
                       value={content}
                       onChange={(e) => setContent(e.target.value)}
                       placeholder="Quoi de neuf aujourd'hui ?"
@@ -199,18 +199,22 @@ export const CreateScoopModal = ({
                     {images.length > 0 && (
                       <div className="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
                         {images.map((img, i) => (
-                          <div key={i} className="relative group shrink-0">
-                            <img
+                          <div
+                            key={img}
+                            className="relative group shrink-0 w-32 h-32"
+                          >
+                            <Image
                               src={img}
                               alt="Preview"
-                              className="w-32 h-32 object-cover rounded-2xl border border-white/10"
+                              fill
+                              className="object-cover rounded-2xl border border-white/10"
                             />
                             <button
                               type="button"
                               onClick={() =>
                                 setImages(images.filter((_, idx) => idx !== i))
                               }
-                              className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"
+                              className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-opacity z-10"
                             >
                               <X size={12} />
                             </button>

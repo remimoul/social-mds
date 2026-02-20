@@ -14,8 +14,8 @@ import {
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/Button";
+import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
 
 const StimulatingBackground = () => {
@@ -58,7 +58,7 @@ const StimulatingBackground = () => {
 };
 
 const HomeContent = () => {
-  const router = useRouter();
+  const _router = useRouter();
   const { showToast } = useToast();
   const { login, token } = useAuth();
   const searchParams = useSearchParams();
@@ -86,7 +86,7 @@ const HomeContent = () => {
 
     setAuthState("VERIFYING");
     const result = await login(email);
-    
+
     if (result.success) {
       setAuthState("SENT");
       showToast(result.message || "MagicLink envoyé !", "info");
@@ -228,7 +228,9 @@ const HomeContent = () => {
 
                       <Button
                         type="submit"
-                        isLoading={(authState as string) === "VERIFYING" && !token}
+                        isLoading={
+                          (authState as string) === "VERIFYING" && !token
+                        }
                         className="w-full"
                         icon={<ArrowRight size={16} />}
                       >

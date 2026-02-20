@@ -1,8 +1,14 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import type { User, UserRole } from "@/types";
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
+import type { User } from "@/types";
 
 interface AuthContextType {
   user: User | null;
@@ -12,7 +18,9 @@ interface AuthContextType {
   canPublish: boolean;
   setUser: (user: User | null) => void;
   setWifiStatus: (status: boolean) => void;
-  login: (email: string) => Promise<{ success: boolean; message?: string; error?: string }>;
+  login: (
+    email: string,
+  ) => Promise<{ success: boolean; message?: string; error?: string }>;
   verifyToken: (token: string) => Promise<boolean>;
   logout: () => void;
 }
@@ -46,7 +54,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     if (storedToken && storedUser) {
       setToken(storedToken);
       setUser(JSON.parse(storedUser));
-    } else if (process.env.NODE_ENV === 'development') {
+    } else if (process.env.NODE_ENV === "development") {
       // Keep mock user in dev if not logged in
       setUser(MOCK_STUDENT);
     }
@@ -55,11 +63,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const login = async (email: string) => {
     try {
-      const response = await fetch("http://localhost:8080/api/auth/magic-link", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
+      const response = await fetch(
+        "http://localhost:8080/api/auth/magic-link",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        },
+      );
 
       const data = await response.json();
       if (response.ok) {
@@ -67,14 +78,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       } else {
         return { success: false, error: data.error };
       }
-    } catch (err) {
+    } catch (_err) {
       return { success: false, error: "Erreur de connexion au serveur." };
     }
   };
 
   const verifyToken = async (token: string) => {
     try {
-      const response = await fetch(`http://localhost:8080/api/auth/verify?token=${token}`);
+      const response = await fetch(
+        `http://localhost:8080/api/auth/verify?token=${token}`,
+      );
       const data = await response.json();
 
       if (response.ok) {
@@ -85,7 +98,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         return true;
       }
       return false;
-    } catch (err) {
+    } catch (_err) {
       return false;
     }
   };
@@ -102,18 +115,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     user?.type === "VIP" || user?.type === "ADMIN" || isMdsWifi;
 
   return (
-    <AuthContext.Provider 
-      value={{ 
-        user, 
-        token, 
-        isLoading, 
-        isMdsWifi, 
-        canPublish, 
-        setUser, 
-        setWifiStatus, 
-        login, 
-        verifyToken, 
-        logout 
+    <AuthContext.Provider
+      value={{
+        user,
+        token,
+        isLoading,
+        isMdsWifi,
+        canPublish,
+        setUser,
+        setWifiStatus,
+        login,
+        verifyToken,
+        logout,
       }}
     >
       {children}

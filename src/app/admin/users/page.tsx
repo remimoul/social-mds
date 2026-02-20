@@ -2,16 +2,13 @@
 
 import {
   Ban,
-  ChevronLeft,
   Download,
   Filter,
   Mail,
   MoreHorizontal,
   Search,
   UserCheck,
-  Users,
 } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -111,7 +108,10 @@ export default function UsersManagementPage() {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        <button className="flex items-center gap-2 px-6 py-4 rounded-2xl glass-card border-white/10 text-xs font-bold text-white/60">
+        <button
+          type="button"
+          className="flex items-center gap-2 px-6 py-4 rounded-2xl glass-card border-white/10 text-xs font-bold text-white/60"
+        >
           <Filter size={16} /> Filtres
         </button>
       </div>
@@ -186,18 +186,23 @@ export default function UsersManagementPage() {
                   <td className="px-8 py-6 text-right">
                     <div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                       <button
+                        type="button"
                         className="p-2 rounded-lg hover:bg-white/5 text-white/40 hover:text-white transition-colors"
                         title="Envoyer mail"
                       >
                         <Mail size={16} />
                       </button>
                       <button
+                        type="button"
                         className="p-2 rounded-lg hover:bg-red-500/10 text-white/40 hover:text-red-500 transition-colors"
                         title="Bannir"
                       >
                         <Ban size={16} />
                       </button>
-                      <button className="p-2 rounded-lg hover:bg-white/5 text-white/40 hover:text-white transition-colors">
+                      <button
+                        type="button"
+                        className="p-2 rounded-lg hover:bg-white/5 text-white/40 hover:text-white transition-colors"
+                      >
                         <MoreHorizontal size={16} />
                       </button>
                     </div>

@@ -2,7 +2,6 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  BarChart3,
   Clock,
   Hash,
   MapPin,
@@ -16,16 +15,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { useToast } from "@/context/ToastContext";
 import { MOCK_CHANNELS } from "@/lib/mockData";
 import { formatRelativeDate } from "@/lib/utils";
 import type { Comment, Scoop } from "@/types";
+import { ViewCounter } from "./profile/ViewCounter";
 import { FollowButton } from "./ui/FollowButton";
 import { LikeButton } from "./ui/LikeButton";
 import { RoleBadge } from "./ui/RoleBadge";
 import { ScoopMenu } from "./ui/ScoopMenu";
 import { ShareModal } from "./ui/ShareModal";
-import { ViewCounter } from "./profile/ViewCounter";
 
 interface ScoopCardProps {
   scoop: Scoop;
@@ -38,7 +36,6 @@ export const ScoopCard = ({
 }: ScoopCardProps) => {
   const router = useRouter();
   const { user: currentUser } = useAuth();
-  const { showToast } = useToast();
   const [scoop, setScoop] = useState(initialScoop);
   const [showComments, setShowComments] = useState(isDetailView);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
@@ -79,7 +76,7 @@ export const ScoopCard = ({
   const renderContent = (text: string) => {
     return text.split(" ").map((word, i) =>
       word.startsWith("#") ? (
-        <span key={i} className="text-blue-400 font-bold">
+        <span key={`${word}-${i}`} className="text-blue-400 font-bold">
           {" "}
           {word}{" "}
         </span>
@@ -103,12 +100,11 @@ export const ScoopCard = ({
 
   return (
     <>
-      <motion.div
+      <motion.article
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         onClick={handleCardClick}
-        role="article"
         aria-label={`Scoop de ${scoop.user.name}`}
         className={`glass-card p-8 rounded-[2.5rem] border-white/10 shadow-2xl relative overflow-hidden group mb-8 ${
           !isDetailView
@@ -117,7 +113,7 @@ export const ScoopCard = ({
         }`}
       >
         <div className="flex justify-between items-start mb-6 relative z-10">
-          <Link 
+          <Link
             href={`/profile/${scoop.user.handle}`}
             onClick={(e) => e.stopPropagation()}
             className="flex items-center gap-4 group/user"
@@ -217,9 +213,10 @@ export const ScoopCard = ({
               }}
             />
 
-            {(isOwner || currentUser?.type === "ADMIN") && scoop.stats.views !== undefined && (
-              <ViewCounter count={scoop.stats.views} />
-            )}
+            {(isOwner || currentUser?.type === "ADMIN") &&
+              scoop.stats.views !== undefined && (
+                <ViewCounter count={scoop.stats.views} />
+              )}
           </div>
 
           <button
@@ -291,7 +288,7 @@ export const ScoopCard = ({
             </motion.div>
           )}
         </AnimatePresence>
-      </motion.div>
+      </motion.article>
 
       <ShareModal
         isOpen={isShareModalOpen}

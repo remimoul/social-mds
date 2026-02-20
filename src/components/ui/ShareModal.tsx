@@ -1,16 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  Check,
-  Copy,
-  Facebook,
-  Linkedin,
-  MessageCircle,
-  Send,
-  Twitter,
-  X,
-} from "lucide-react";
+import { Check, Copy, Linkedin, MessageCircle, Twitter, X } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/context/ToastContext";
 
@@ -94,9 +85,10 @@ export const ShareModal = ({ isOpen, onClose, scoopUrl }: ShareModalProps) => {
               <div className="p-8 space-y-8">
                 {/* Icons Grid */}
                 <div className="grid grid-cols-3 gap-4">
-                  {shareOptions.map((option, i) => (
+                  {shareOptions.map((option) => (
                     <button
-                      key={i}
+                      key={option.label}
+                      type="button"
                       onClick={option.action}
                       className="flex flex-col items-center gap-3 group"
                     >
@@ -124,6 +116,7 @@ export const ShareModal = ({ isOpen, onClose, scoopUrl }: ShareModalProps) => {
                       </p>
                     </div>
                     <button
+                      type="button"
                       onClick={handleCopy}
                       className={`shrink-0 w-10 h-10 rounded-xl flex items-center justify-center transition-all ${copied ? "bg-green-500 text-black" : "bg-white text-black hover:scale-105"}`}
                     >

@@ -5,7 +5,7 @@ import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
 export function ThemeToggle() {
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
@@ -16,6 +16,7 @@ export function ThemeToggle() {
 
   return (
     <button
+      type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className="relative w-20 h-10 flex items-center rounded-full bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10 px-1.5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 group overflow-hidden"
       aria-label="Changer de thème"

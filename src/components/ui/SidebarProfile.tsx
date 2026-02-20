@@ -19,7 +19,6 @@ export const SidebarProfile = ({
   name,
   email,
   avatar,
-  role,
   type,
   isExpanded,
   variant = "default",

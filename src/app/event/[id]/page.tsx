@@ -1,10 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
 import {
   Calendar,
   CheckCircle2,
-  ChevronLeft,
   Clock,
   Info,
   MapPin,
@@ -14,9 +12,10 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { use, useEffect, useState } from "react";
+import { use, useState } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { MOCK_EVENTS } from "@/lib/mockData";
@@ -26,7 +25,7 @@ export default function EventDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const router = useRouter();
+  const _router = useRouter();
   const { id } = use(params);
   const [isRegistered, setIsRegistered] = useState(false);
 
@@ -70,7 +69,10 @@ export default function EventDetailPage({
         title="Détails de l'événement"
         subtitle={event.category}
         action={
-          <button className="w-10 h-10 rounded-full glass-card border-white/10 flex items-center justify-center text-white/20 hover:text-white transition-all">
+          <button
+            type="button"
+            className="w-10 h-10 rounded-full glass-card border-white/10 flex items-center justify-center text-white/20 hover:text-white transition-all"
+          >
             <Share2 size={18} />
           </button>
         }
@@ -79,10 +81,12 @@ export default function EventDetailPage({
       <div className="px-6 py-10 space-y-12">
         {/* Hero Section */}
         <div className="relative rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl aspect-[21/9]">
-          <img
+          <Image
             src={event.image}
             alt={event.title}
-            className="w-full h-full object-cover"
+            fill
+            className="object-cover"
+            priority
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/20 to-transparent" />
           <div className="absolute bottom-8 left-8 right-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -191,6 +195,7 @@ export default function EventDetailPage({
               </div>
 
               <button
+                type="button"
                 onClick={() => setIsRegistered(!isRegistered)}
                 className={`w-full py-5 rounded-full font-black text-xs uppercase tracking-[0.3em] transition-all shadow-2xl flex items-center justify-center gap-3 ${
                   isRegistered

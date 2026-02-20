@@ -1,12 +1,12 @@
 "use client";
 
-import type { User } from "@/types";
+import { Calendar, Link as LinkIcon, MapPin } from "lucide-react";
+import Image from "next/image";
 import { RoleBadge } from "@/components/ui/RoleBadge";
-import { BadgeList } from "./BadgeList";
-import { MapPin, Calendar, Link as LinkIcon } from "lucide-react";
-
 import { useAuth } from "@/context/AuthContext";
 import { useModal } from "@/context/ModalContext";
+import type { User } from "@/types";
+import { BadgeList } from "./BadgeList";
 
 interface ProfileHeaderProps {
   user: User;
@@ -15,8 +15,9 @@ interface ProfileHeaderProps {
 export const ProfileHeader = ({ user }: ProfileHeaderProps) => {
   const { user: currentUser } = useAuth();
   const { openEditProfile } = useModal();
-  
-  const isOwner = currentUser?.id === user.id || currentUser?.handle === user.handle;
+
+  const isOwner =
+    currentUser?.id === user.id || currentUser?.handle === user.handle;
 
   return (
     <div className="relative">
@@ -31,10 +32,11 @@ export const ProfileHeader = ({ user }: ProfileHeaderProps) => {
               user.avatar.length === 1 ? (
                 user.avatar
               ) : (
-                <img
+                <Image
                   src={user.avatar}
                   alt={user.name}
-                  className="h-full w-full object-cover"
+                  fill
+                  className="object-cover"
                 />
               )
             ) : (
@@ -42,7 +44,8 @@ export const ProfileHeader = ({ user }: ProfileHeaderProps) => {
             )}
           </div>
           {isOwner && (
-            <button 
+            <button
+              type="button"
               onClick={openEditProfile}
               className="px-4 py-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-full text-sm font-semibold hover:opacity-90 transition-opacity"
             >
@@ -80,7 +83,12 @@ export const ProfileHeader = ({ user }: ProfileHeaderProps) => {
           </div>
           <div className="flex items-center gap-1.5">
             <LinkIcon size={16} />
-            <a href="#" className="text-indigo-500 hover:underline">
+            <a
+              href={`https://mydigitalscoop.fr/${user.handle}`}
+              className="text-indigo-500 hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               mydigitalscoop.fr/{user.handle}
             </a>
           </div>

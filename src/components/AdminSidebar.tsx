@@ -74,7 +74,6 @@ export const AdminSidebar = () => {
             name="Alain Admin"
             email="alain.a@mds.fr"
             avatar="A"
-            role="MODÉRATEUR"
             type="ADMIN"
             isExpanded={isExpanded}
             variant="admin"

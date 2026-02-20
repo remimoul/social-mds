@@ -57,12 +57,12 @@ export default function SupportPage() {
             <p className="text-sm text-white/50 font-medium">
               Consultez les questions les plus fréquentes de la communauté.
             </p>
-            <a
-              href="#"
+            <button
+              type="button"
               className="text-sm font-black text-white underline underline-offset-4 hover:text-purple-400 transition-colors"
             >
               Voir la FAQ
-            </a>
+            </button>
           </motion.div>
         </div>
       </div>

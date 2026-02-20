@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, Suspense } from "react";
+import { motion } from "framer-motion";
+import { Compass, Loader2 } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
-import { Loader2, Compass } from "lucide-react";
-import { motion } from "framer-motion";
 
 const CallbackContent = () => {
   const router = useRouter();
@@ -38,7 +38,10 @@ const CallbackContent = () => {
         className="space-y-8 text-center"
       >
         <div className="relative w-20 h-20 mx-auto">
-          <Loader2 size={80} className="text-blue-500 animate-spin opacity-20 absolute inset-0" />
+          <Loader2
+            size={80}
+            className="text-blue-500 animate-spin opacity-20 absolute inset-0"
+          />
           <div className="absolute inset-0 flex items-center justify-center">
             <Compass size={32} className="text-blue-400 animate-pulse" />
           </div>

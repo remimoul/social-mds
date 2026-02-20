@@ -26,10 +26,14 @@ export const Footer = () => {
           </Link>
           <div className="h-4 w-[1px] bg-black/5 dark:bg-white/10 hidden md:block" />
           <div className="flex gap-4">
-            {[Instagram, Twitter, Github].map((Icon, i) => (
+            {[
+              { Icon: Instagram, href: "https://instagram.com" },
+              { Icon: Twitter, href: "https://twitter.com" },
+              { Icon: Github, href: "https://github.com" },
+            ].map(({ Icon, href }) => (
               <a
-                key={i}
-                href="#"
+                key={href}
+                href={href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"

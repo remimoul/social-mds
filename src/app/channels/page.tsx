@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ChevronRight, Search, Users } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";

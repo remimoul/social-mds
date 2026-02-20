@@ -31,6 +31,10 @@ export const Tooltip = ({
       className="relative flex items-center"
       onMouseEnter={() => setIsVisible(true)}
       onMouseLeave={() => setIsVisible(false)}
+      onFocus={() => setIsVisible(true)}
+      onBlur={() => setIsVisible(false)}
+      role="button"
+      tabIndex={0}
     >
       {children}
       <AnimatePresence>
@@ -43,6 +47,7 @@ export const Tooltip = ({
             }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95 }}
+            role="tooltip"
             className={cn(
               "absolute z-[400] px-3 py-2 rounded-xl bg-white text-black text-[9px] font-black uppercase tracking-widest whitespace-nowrap shadow-2xl pointer-events-none",
               positionStyles[position],
