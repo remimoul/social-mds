@@ -11,6 +11,7 @@ import {
   UserX,
   MessageSquare,
 } from "lucide-react";
+import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useToast } from "@/context/ToastContext";
 import { Badge } from "@/components/ui/Badge";
