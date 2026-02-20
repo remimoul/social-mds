@@ -2,19 +2,16 @@
 
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { useRouter } from "next/navigation";
-
-interface User {
-  id: string;
-  email: string;
-  displayName: string;
-  role: "ROLE_SIMPLE" | "ROLE_VIP" | "ROLE_ADMIN";
-  avatarUrl?: string;
-}
+import type { User, UserRole } from "@/types";
 
 interface AuthContextType {
   user: User | null;
-  token: String | null;
+  token: string | null;
   isLoading: boolean;
+  isMdsWifi: boolean;
+  canPublish: boolean;
+  setUser: (user: User | null) => void;
+  setWifiStatus: (status: boolean) => void;
   login: (email: string) => Promise<{ success: boolean; message?: string; error?: string }>;
   verifyToken: (token: string) => Promise<boolean>;
   logout: () => void;
@@ -22,9 +19,23 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+// Default mock user for development if no token
+const MOCK_STUDENT: User = {
+  id: "u1",
+  name: "Rémi Moul",
+  handle: "remi_moul",
+  avatar: "R",
+  role: "B3 Digital",
+  type: "STUDENT",
+  email: "remi.m@mds.fr",
+  campus: "Paris",
+  bio: "Étudiant à MyDigitalSchool Paris. J'adore le café et le code !",
+};
+
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
+  const [isMdsWifi, setWifiStatus] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
 
@@ -35,6 +46,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     if (storedToken && storedUser) {
       setToken(storedToken);
       setUser(JSON.parse(storedUser));
+    } else if (process.env.NODE_ENV === 'development') {
+      // Keep mock user in dev if not logged in
+      setUser(MOCK_STUDENT);
     }
     setIsLoading(false);
   }, []);
@@ -84,8 +98,24 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     router.push("/");
   };
 
+  const canPublish =
+    user?.type === "VIP" || user?.type === "ADMIN" || isMdsWifi;
+
   return (
-    <AuthContext.Provider value={{ user, token, isLoading, login, verifyToken, logout }}>
+    <AuthContext.Provider 
+      value={{ 
+        user, 
+        token, 
+        isLoading, 
+        isMdsWifi, 
+        canPublish, 
+        setUser, 
+        setWifiStatus, 
+        login, 
+        verifyToken, 
+        logout 
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

@@ -197,7 +197,7 @@ export function useMessaging() {
 
     return () => {
       for (const sub of subscriptions) {
-        if (sub) sub.unsubscribe();
+        sub?.unsubscribe();
       }
     };
   }, [conversations, user]);

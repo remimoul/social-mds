@@ -60,7 +60,7 @@ const StimulatingBackground = () => {
 const HomeContent = () => {
   const router = useRouter();
   const { showToast } = useToast();
-  const { login } = useAuth();
+  const { login, token } = useAuth();
   const searchParams = useSearchParams();
   const errorParam = searchParams.get("error");
 
@@ -228,7 +228,7 @@ const HomeContent = () => {
 
                       <Button
                         type="submit"
-                        isLoading={authState === "VERIFYING" && !token}
+                        isLoading={(authState as string) === "VERIFYING" && !token}
                         className="w-full"
                         icon={<ArrowRight size={16} />}
                       >

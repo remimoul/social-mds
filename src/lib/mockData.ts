@@ -1,4 +1,4 @@
-import type { CalendarEvent, Channel, Scoop } from "@/types";
+import type { CalendarEvent, Channel, Scoop, User, UserRole } from "@/types";
 
 export const MOCK_CHANNELS: Channel[] = [
   {
@@ -81,34 +81,64 @@ export const MOCK_EVENTS: CalendarEvent[] = [
   },
 ];
 
-export const MOCK_USERS = [
+export const MOCK_USERS: (User & { type: UserRole })[] = [
   {
-    name: "Julie Design",
-    handle: "julie_dsgn",
-    avatar: "J",
-    role: "B3 Design",
+    id: "1",
+    name: "Maxime",
+    handle: "max_digital",
+    avatar: "M",
+    role: "B3 Digital",
+    type: "STUDENT",
+    email: "maxime@mydigitalschool.com",
     campus: "Paris",
+    bio: "Passionné par le web et les nouvelles technologies. En recherche d'alternance pour mon M1 !",
+    badges: [
+      { id: "b1", name: "Pionnier", icon: "Zap", description: "Membre de la première heure", color: "bg-amber-500/10 text-amber-500 border-amber-500/20" },
+      { id: "b2", name: "Scooper", icon: "Award", description: "A posté son premier scoop", color: "bg-blue-500/10 text-blue-400 border-blue-500/20" }
+    ]
   },
   {
-    name: "Thomas Dev",
-    handle: "tom_code",
-    avatar: "T",
-    role: "M2 Tech",
+    id: "2",
+    name: "Sophie",
+    handle: "sophie_dev",
+    avatar: "S",
+    role: "M1 Tech",
+    type: "VIP",
+    email: "sophie@mydigitalschool.com",
     campus: "Lyon",
+    bio: "Intervenante Tech & Dev. J'aime partager mes découvertes sur Kubernetes et Docker.",
+    badges: [
+      { id: "b3", name: "VIP", icon: "Star", description: "Membre VIP / Intervenant", color: "bg-purple-500/10 text-purple-400 border-purple-500/20" },
+      { id: "b4", name: "Expert", icon: "Shield", description: "Reconnue pour son expertise tech", color: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" }
+    ]
   },
   {
-    name: "Emma Marketing",
-    handle: "emma_mkt",
-    avatar: "E",
-    role: "B2 Communication",
-    campus: "Bordeaux",
-  },
-  {
-    name: "Lucas Admin",
-    handle: "lucas_adm",
-    avatar: "L",
-    role: "Staff MDS",
+    id: "4",
+    name: "Alain",
+    handle: "alain_mod",
+    avatar: "A",
+    role: "Admin",
+    type: "ADMIN",
+    email: "alain@mydigitalschool.com",
     campus: "Paris",
+    bio: "Modérateur principal de MyDigitalScoop. Ici pour veiller au grain !",
+    badges: [
+      { id: "b5", name: "MDS Staff", icon: "Shield", description: "Administrateur MyDigitalSchool", color: "bg-red-500/10 text-red-500 border-red-500/20" }
+    ]
+  },
+  {
+    id: "u1",
+    name: "Rémi Moul",
+    handle: "remi_moul",
+    avatar: "R",
+    role: "B3 Digital",
+    type: "STUDENT",
+    email: "remi.m@mds.fr",
+    campus: "Paris",
+    bio: "Étudiant à MyDigitalSchool Paris. J'adore le café et le code !",
+    badges: [
+      { id: "b1", name: "Pionnier", icon: "Zap", description: "Membre de la première heure", color: "bg-amber-500/10 text-amber-500 border-amber-500/20" }
+    ]
   },
 ];
 
@@ -116,28 +146,28 @@ export const INITIAL_SCOOPS: Scoop[] = [
   {
     id: "1",
     user: {
-      name: "Maxime",
-      handle: "max_digital",
-      avatar: "M",
-      role: "B3 Digital",
-      type: "STUDENT",
+      name: MOCK_USERS[0].name,
+      handle: MOCK_USERS[0].handle,
+      avatar: MOCK_USERS[0].avatar,
+      role: MOCK_USERS[0].role,
+      type: MOCK_USERS[0].type,
     },
     content:
       "La machine à café du 3ème est ENFIN réparée ! On va pouvoir survivre à ce lundi. Qui est chaud pour un café ? ☕️⚡️ #MDSLife",
     time: "2m",
     createdAt: new Date(Date.now() - 120000).toISOString(),
-    stats: { comments: 1, likes: 48 },
+    stats: { comments: 1, likes: 48, views: 1240 },
     campus: "Paris",
     channelId: "general",
   },
   {
     id: "2",
     user: {
-      name: "Sophie",
-      handle: "sophie_dev",
-      avatar: "S",
-      role: "M1 Tech",
-      type: "VIP",
+      name: MOCK_USERS[1].name,
+      handle: MOCK_USERS[1].handle,
+      avatar: MOCK_USERS[1].avatar,
+      role: MOCK_USERS[1].role,
+      type: MOCK_USERS[1].type,
     },
     content:
       "Le TP sur les micro-services m'a achevée... Quelqu'un a compris comment marche l'orchestration Kubernetes ? 🤡 #MDS #TechLife",
@@ -145,7 +175,7 @@ export const INITIAL_SCOOPS: Scoop[] = [
       "https://images.unsplash.com/photo-1661956602116-aa6865609028?auto=format&fit=crop&q=80&w=1000",
     time: "15m",
     createdAt: new Date(Date.now() - 900000).toISOString(),
-    stats: { comments: 0, likes: 89 },
+    stats: { comments: 0, likes: 89, views: 3500 },
     campus: "Lyon",
     channelId: "tech",
   },
@@ -162,7 +192,7 @@ export const INITIAL_SCOOPS: Scoop[] = [
       "N'oubliez pas de prendre vos places pour le Gala ! 🎟️🔥 Ça va être légendaire.",
     time: "1h",
     createdAt: new Date(Date.now() - 3600000).toISOString(),
-    stats: { comments: 12, likes: 156 },
+    stats: { comments: 12, likes: 156, views: 5800 },
     campus: "Toutes les villes",
     channelId: "bde-mds",
   },

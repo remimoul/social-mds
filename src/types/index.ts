@@ -1,5 +1,13 @@
 export type UserRole = "STUDENT" | "VIP" | "ADMIN";
 
+export type Badge = {
+  id: string;
+  name: string;
+  icon: string; // Lucide icon name or emoji
+  description: string;
+  color: string;
+};
+
 export type User = {
   id: string;
   name: string;
@@ -9,6 +17,8 @@ export type User = {
   type: UserRole; // Internal role for logic
   email: string;
   campus: string;
+  bio?: string;
+  badges?: Badge[];
 };
 
 export type Comment = {
@@ -55,6 +65,7 @@ export type Scoop = {
   stats: {
     comments: number;
     likes: number;
+    views?: number;
   };
   campus: string;
   image?: string;
