@@ -47,12 +47,12 @@ export const Breadcrumbs = () => {
   };
 
   return (
-    <nav className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-white/20 mb-4 px-1">
+    <nav className="flex items-center gap-3 text-[11px] font-black uppercase tracking-[0.2em] text-white/30 mb-8 px-2">
       <Link
         href="/feed"
-        className="hover:text-blue-400 transition-colors flex items-center gap-1.5"
+        className="hover:text-blue-400 transition-colors flex items-center gap-2"
       >
-        <Home size={10} />
+        <Home size={14} />
       </Link>
 
       {segments.map((segment, i) => {
@@ -66,8 +66,8 @@ export const Breadcrumbs = () => {
           segments[i + 1]
         ) {
           return (
-            <div key={href} className="flex items-center gap-2">
-              <ChevronRight size={8} />
+            <div key={href} className="flex items-center gap-3">
+              <ChevronRight size={12} className="text-white/10" />
               <Link
                 href={
                   segment === "channel"
@@ -89,10 +89,10 @@ export const Breadcrumbs = () => {
         }
 
         return (
-          <div key={href} className="flex items-center gap-2">
-            <ChevronRight size={8} />
+          <div key={href} className="flex items-center gap-3">
+            <ChevronRight size={12} className="text-white/10" />
             {isLast ? (
-              <span className="text-white/60 truncate max-w-[150px]">
+              <span className="text-white/80 truncate max-w-[200px]">
                 {label}
               </span>
             ) : (

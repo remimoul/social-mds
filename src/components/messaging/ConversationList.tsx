@@ -97,7 +97,7 @@ export const ConversationList = ({
                         <div className="flex-grow overflow-hidden pr-6">
                           <div className="flex justify-between items-center mb-1">
                             <span className={`text-xs font-black uppercase tracking-tight truncate mr-2 ${isActive ? "text-blue-400" : "text-white"}`}>
-                              {otherParticipant?.name}
+                              {otherParticipant?.name.split(' ')[0]}
                             </span>
                             <span className="text-[9px] font-bold text-white/20 shrink-0">
                               {conv.lastMessage.sentAt}

@@ -82,28 +82,33 @@ export default function ProfilePage({ params }: ProfilePageProps) {
   }
 
   return (
-    <MainLayout>
+    <MainLayout maxWidth="max-w-5xl">
       <PageHeader title={user.name} showBackButton />
       
-      <div className="pb-20">
+      <div className="pb-32 px-4 lg:px-0">
         <ProfileHeader user={user} />
         
-        <div className="mt-12 px-6">
-          <h2 className="text-xl font-bold text-white mb-6">
-            Scoops récents
-          </h2>
+        <div className="mt-24 px-8">
+          <div className="flex items-center gap-4 mb-12">
+            <h2 className="text-sm font-black uppercase tracking-[0.3em] text-white/40">
+              Scoops récents
+            </h2>
+            <div className="flex-grow h-px bg-gradient-to-r from-white/10 to-transparent" />
+          </div>
           
-          <div className="space-y-6">
+          <div className="space-y-8">
             {userScoops.length > 0 ? (
               userScoops.map((scoop) => (
                 <ScoopCard key={scoop.id} scoop={scoop} />
               ))
             ) : (
-              <EmptyState 
-                icon={MessageSquareOff}
-                title="Aucun scoop pour le moment"
-                description="Cet utilisateur n'a pas encore partagé de scoop avec la communauté."
-              />
+              <div className="py-20">
+                <EmptyState 
+                  icon={MessageSquareOff}
+                  title="Aucun scoop partagé"
+                  description="Cet utilisateur n'a pas encore fait de bruit sur le réseau MDS."
+                />
+              </div>
             )}
           </div>
         </div>
