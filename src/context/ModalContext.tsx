@@ -7,6 +7,9 @@ import { EditProfileModal } from "@/components/profile/EditProfileModal";
 interface ModalContextType {
   openCreateScoop: () => void;
   closeCreateScoop: () => void;
+  isMobileMenuOpen: boolean;
+  setIsMobileMenuOpen: (open: boolean) => void;
+  toggleMobileMenu: () => void;
   openEditProfile: () => void;
   closeEditProfile: () => void;
 }
@@ -15,6 +18,7 @@ const ModalContext = createContext<ModalContextType | undefined>(undefined);
 
 export const ModalProvider = ({ children }: { children: ReactNode }) => {
   const [isCreateScoopOpen, setIsCreateScoopOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
 
   const openCreateScoop = () => setIsCreateScoopOpen(true);
@@ -23,11 +27,16 @@ export const ModalProvider = ({ children }: { children: ReactNode }) => {
   const openEditProfile = () => setIsEditProfileOpen(true);
   const closeEditProfile = () => setIsEditProfileOpen(false);
 
+  const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
+
   return (
     <ModalContext.Provider
       value={{
         openCreateScoop,
         closeCreateScoop,
+        isMobileMenuOpen,
+        setIsMobileMenuOpen,
+        toggleMobileMenu,
         openEditProfile,
         closeEditProfile,
       }}

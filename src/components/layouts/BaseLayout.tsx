@@ -53,7 +53,7 @@ export const BaseLayout = ({
 
       <main
         className={cn(
-          "mx-auto min-h-screen transition-all duration-500 relative z-10",
+          "mx-auto min-h-screen transition-all duration-500 relative z-10 pb-24 lg:pb-0",
           maxWidth,
           contentClassName,
         )}
