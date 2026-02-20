@@ -13,6 +13,7 @@ interface SidebarItemProps {
   className?: string;
   variant?: "default" | "danger";
   onClick?: () => void;
+  badgeCount?: number;
 }
 
 export const SidebarItem = ({
@@ -24,6 +25,7 @@ export const SidebarItem = ({
   className,
   variant = "default",
   onClick,
+  badgeCount,
 }: SidebarItemProps) => {
   const baseStyles =
     "flex items-center gap-4 p-2 rounded-full cursor-pointer transition-all min-h-[44px]";
@@ -43,8 +45,11 @@ export const SidebarItem = ({
         className,
       )}
     >
-      <div className="w-10 h-10 flex items-center justify-center shrink-0">
+      <div className="w-10 h-10 flex items-center justify-center shrink-0 relative">
         {icon}
+        {badgeCount !== undefined && badgeCount > 0 && (
+          <div className="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-blue-500 shadow-[0_0_15px_rgba(59,130,246,1)] border-2 border-[#020617] z-10 animate-pulse" />
+        )}
       </div>
       {isExpanded && (
         <motion.span

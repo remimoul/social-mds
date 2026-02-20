@@ -25,6 +25,7 @@ import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { useModal } from "@/context/ModalContext";
 import { useToast } from "@/context/ToastContext";
+import { useMessaging } from "@/hooks/useMessaging";
 import { SidebarItem } from "./ui/SidebarItem";
 import { SidebarProfile } from "./ui/SidebarProfile";
 import { ConfirmModal } from "./ui/ConfirmModal";
@@ -37,10 +38,15 @@ const LeftSidebar = ({
   setIsExpanded: (v: boolean) => void;
 }) => {
   const pathname = usePathname();
-  const { openCreateScoop, isMobileMenuOpen, setIsMobileMenuOpen } = useModal();
+  const { conversations, isMobileMenuOpen, setIsMobileMenuOpen, openCreateScoop } = useModal();
   const { user: currentUser, isMdsWifi, setWifiStatus, logout } = useAuth();
+  const { conversations: chatConversations } = useMessaging();
   const { showToast } = useToast();
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
+
+  // Calculate Badge Counts
+  const unreadMessagesCount = chatConversations.filter(c => !c.lastMessage.isRead && c.lastMessage.senderId !== "1").length;
+  const unreadNotificationsCount = 3; // Simulated count
 
   const handleLogout = () => {
     setIsLogoutModalOpen(true);
@@ -114,6 +120,11 @@ const LeftSidebar = ({
             }
             isExpanded={mobile ? true : isExpanded}
             onClick={() => mobile && setIsMobileMenuOpen(false)}
+            badgeCount={
+              item.label === "Notifications" ? unreadNotificationsCount : 
+              item.label === "Messages" ? unreadMessagesCount : 
+              undefined
+            }
           />
         ))}
         
