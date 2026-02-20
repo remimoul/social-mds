@@ -30,10 +30,14 @@ export const MainLayout = ({
       rightPanel={showRightPanel ? <RightPanel /> : undefined}
       maxWidth={maxWidth}
       contentClassName={cn(
-        isExpanded ? "lg:ml-[280px]" : "lg:ml-[100px]",
         "transition-all duration-500",
-        showRightPanel ? "xl:pr-[380px]" : "pr-0",
-        "px-4 lg:px-8"
+        // Desktop: Shift content to the right to clear the fixed sidebar
+        isExpanded ? "lg:ml-[300px]" : "lg:ml-[120px]",
+        // Desktop XL: Add margin right only if panel is present to avoid overlap
+        showRightPanel ? "xl:mr-[420px]" : "mr-auto",
+        // On very large screens, reset to auto-center the whole block
+        "2xl:mx-auto",
+        "px-4 lg:px-0"
       )}
     >
       {/* Floating Mobile Burger Button */}
