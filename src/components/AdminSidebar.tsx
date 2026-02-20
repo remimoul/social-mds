@@ -20,6 +20,7 @@ import { useToast } from "@/context/ToastContext";
 import { useAuth } from "@/context/AuthContext";
 import { SidebarItem } from "./ui/SidebarItem";
 import { SidebarProfile } from "./ui/SidebarProfile";
+import { ThemeToggle } from "./ThemeToggle";
 import { ConfirmModal } from "./ui/ConfirmModal";
 
 export const AdminSidebar = () => {
@@ -65,21 +66,21 @@ export const AdminSidebar = () => {
   };
 
   const SidebarContent = ({ mobile = false }: { mobile?: boolean }) => (
-    <div className="h-full flex flex-col glass-card lg:rounded-r-[40px] border-l-0 border-white/10 shadow-2xl pointer-events-auto relative overflow-hidden bg-[#020617]/40 backdrop-blur-3xl">
+    <div className="h-full flex flex-col glass-card lg:rounded-r-[40px] border-l-0 border-foreground/10 shadow-2xl pointer-events-auto relative overflow-hidden bg-background/95 backdrop-blur-3xl">
       <div className="shrink-0 pt-8 pb-6 flex justify-between items-center px-6 lg:justify-center">
         <Link
           href="/"
           onClick={() => mobile && setIsMobileMenuOpen(false)}
           className="hover:scale-110 transition-transform shrink-0"
         >
-          <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-xl">
-            <Zap className="text-[#020617] fill-current" size={24} />
+          <div className="w-12 h-12 bg-foreground rounded-2xl flex items-center justify-center shadow-xl">
+            <Zap className="text-background fill-current" size={24} />
           </div>
         </Link>
         {mobile && (
           <button 
             onClick={() => setIsMobileMenuOpen(false)}
-            className="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-white/20 hover:text-white"
+            className="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-muted hover:text-foreground"
           >
             <X size={24} />
           </button>
@@ -109,7 +110,10 @@ export const AdminSidebar = () => {
         />
       </nav>
 
-      <div className="shrink-0 flex flex-col items-center gap-4 w-full px-3 pt-4 pb-6 border-t border-white/5">
+      <div className="shrink-0 flex flex-col items-center gap-4 w-full px-3 pt-4 pb-6 border-t border-foreground/10">
+        <div className="flex justify-center w-full">
+          <ThemeToggle compact />
+        </div>
         <SidebarProfile
           name="Alain Admin"
           email="alain.a@mds.fr"
@@ -131,6 +135,8 @@ export const AdminSidebar = () => {
         onConfirm={confirmLogout}
         title="Fermer la session Admin ?"
         description="Vous allez être redirigé vers la page d'accueil."
+        confirmText="Déconnexion"
+        variant="danger"
       />
 
       {/* --- DESKTOP ADMIN SIDEBAR --- */}
@@ -145,7 +151,7 @@ export const AdminSidebar = () => {
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
-            className="absolute -right-5 top-[15%] w-10 h-10 rounded-full bg-white text-slate-950 flex items-center justify-center shadow-xl z-[60] hover:scale-110 active:scale-90 transition-all border-[5px] border-[#020617] cursor-pointer"
+            className="absolute -right-5 top-[15%] w-10 h-10 rounded-full bg-foreground text-background flex items-center justify-center shadow-xl z-[60] hover:scale-110 active:scale-90 transition-all border-4 border-background cursor-pointer"
             aria-label={isExpanded ? "Réduire" : "Agrandir"}
           >
             {isExpanded ? (

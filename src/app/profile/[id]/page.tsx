@@ -56,7 +56,7 @@ export default function ProfilePage({ params }: ProfilePageProps) {
       <MainLayout>
         <PageHeader title="Profil" showBackButton />
         <div className="px-6 py-8 space-y-8">
-          <div className="h-64 bg-zinc-100 dark:bg-zinc-800 rounded-xl animate-pulse" />
+          <div className="h-64 bg-foreground/5 rounded-2xl animate-pulse border border-foreground/10" />
           <div className="space-y-4">
             <ScoopSkeleton />
             <ScoopSkeleton />
@@ -90,10 +90,10 @@ export default function ProfilePage({ params }: ProfilePageProps) {
         
         <div className="mt-24 px-8">
           <div className="flex items-center gap-4 mb-12">
-            <h2 className="text-sm font-black uppercase tracking-[0.3em] text-white/40">
+            <h2 className="text-sm font-black uppercase tracking-[0.3em] text-muted">
               Scoops récents
             </h2>
-            <div className="flex-grow h-px bg-gradient-to-r from-white/10 to-transparent" />
+            <div className="flex-grow h-px bg-gradient-to-r from-foreground/10 to-transparent" />
           </div>
           
           <div className="space-y-8">

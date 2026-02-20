@@ -110,11 +110,11 @@ export default function UsersManagementPage() {
         className="[&_h1]:text-3xl lg:[&_h1]:text-4xl [&_p]:text-xs [&_p]:tracking-[0.3em]"
         showBackButton={false}
         action={
-          <div className="flex items-center gap-3 p-1.5 rounded-2xl glass-card border-white/5 bg-white/5">
-            <button className="p-2.5 rounded-xl hover:bg-white/10 text-white/40 hover:text-white transition-all" title="Exporter les données">
+          <div className="flex items-center gap-3 p-1.5 rounded-2xl glass-card border border-foreground/10 bg-foreground/5">
+            <button className="p-2.5 rounded-xl hover:bg-foreground/10 text-muted hover:text-foreground transition-all" title="Exporter les données">
               <Download size={18} />
             </button>
-            <div className="w-px h-6 bg-white/5" />
+            <div className="w-px h-6 bg-foreground/10" />
             <button 
               onClick={() => showToast("Invitation envoyée.", "success")}
               className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest hover:bg-blue-500 transition-all shadow-lg shadow-blue-900/20"
@@ -131,6 +131,8 @@ export default function UsersManagementPage() {
         onConfirm={handleBan}
         title="Bannir l'utilisateur ?"
         description={`Êtes-vous sûr de vouloir bannir ${confirmBan.user?.name} ? Il ne pourra plus accéder à la plateforme.`}
+        confirmText="Bannir"
+        variant="danger"
       />
 
       {/* Stats Dashboard */}
@@ -141,9 +143,9 @@ export default function UsersManagementPage() {
           { label: "Alertes", value: "12", color: "amber" },
           { label: "Bannis", value: "3", color: "red" },
         ].map((stat, i) => (
-          <div key={i} className="glass-card p-6 rounded-[2rem] border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-all group">
-            <p className="text-[10px] font-black uppercase tracking-widest text-white/20 mb-1 group-hover:text-white/40 transition-colors">{stat.label}</p>
-            <p className="text-3xl font-black text-white">{stat.value}</p>
+          <div key={i} className="glass-card p-6 rounded-[2rem] border border-foreground/10 bg-foreground/[0.02] hover:bg-foreground/[0.04] transition-all group">
+            <p className="text-[10px] font-black uppercase tracking-widest text-muted mb-1 group-hover:text-foreground/80 transition-colors">{stat.label}</p>
+            <p className="text-3xl font-black text-foreground">{stat.value}</p>
           </div>
         ))}
       </div>
@@ -153,13 +155,13 @@ export default function UsersManagementPage() {
         <div className="flex flex-col md:flex-row gap-4 items-center">
           <div className="relative flex-grow max-w-xl group w-full">
             <Search
-              className="absolute left-6 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-blue-500 transition-colors"
+              className="absolute left-6 top-1/2 -translate-y-1/2 text-muted group-focus-within:text-blue-500 transition-colors"
               size={20}
             />
             <input
               type="text"
               placeholder="Rechercher un membre, un email, un campus..."
-              className="glass-input w-full rounded-full py-5 pl-16 pr-8 text-sm font-medium text-white outline-none shadow-2xl border-white/5 bg-white/[0.02]"
+              className="glass-input w-full rounded-full py-5 pl-16 pr-8 text-sm font-medium text-foreground placeholder:text-muted outline-none shadow-lg dark:shadow-xl border border-foreground/10 bg-foreground/[0.02]"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -168,8 +170,8 @@ export default function UsersManagementPage() {
             onClick={() => setShowFilters(!showFilters)}
             className={`flex items-center gap-3 px-8 py-5 rounded-full border transition-all text-[10px] font-black uppercase tracking-widest w-full md:w-auto justify-center ${
               showFilters 
-                ? "bg-white text-black border-white shadow-xl scale-105" 
-                : "glass-card border-white/10 text-white/60 hover:text-white"
+                ? "bg-foreground text-background border-foreground shadow-lg dark:shadow-xl scale-105" 
+                : "glass-card border-foreground/10 text-muted hover:text-foreground hover:bg-foreground/5"
             }`}
           >
             <Filter size={16} /> {showFilters ? "Masquer Filtres" : "Filtres Avancés"}
@@ -184,9 +186,9 @@ export default function UsersManagementPage() {
               exit={{ height: 0, opacity: 0 }}
               className="overflow-hidden"
             >
-              <div className="p-8 rounded-[2.5rem] glass-card border-white/10 bg-white/[0.02] flex flex-wrap gap-10">
+              <div className="p-8 rounded-[2.5rem] glass-card border border-foreground/10 bg-foreground/[0.02] flex flex-wrap gap-10">
                 <div className="space-y-4">
-                  <p className="text-[9px] font-black uppercase tracking-[0.2em] text-white/20">Filtrer par Rôle</p>
+                  <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted">Filtrer par Rôle</p>
                   <div className="flex flex-wrap gap-2">
                     {["Tous", "ADMIN", "VIP", "SIMPLE"].map((role) => (
                       <button
@@ -195,7 +197,7 @@ export default function UsersManagementPage() {
                         className={`px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${
                           activeRole === role 
                             ? "bg-blue-600 text-white shadow-lg shadow-blue-900/20" 
-                            : "bg-white/5 border border-white/5 text-white/40 hover:text-white"
+                            : "bg-foreground/5 border border-foreground/10 text-muted hover:text-foreground"
                         }`}
                       >
                         {role}
@@ -205,10 +207,10 @@ export default function UsersManagementPage() {
                 </div>
                 
                 <div className="space-y-4">
-                  <p className="text-[9px] font-black uppercase tracking-[0.2em] text-white/20">Trier par</p>
+                  <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted">Trier par</p>
                   <div className="flex gap-2">
                     {["Plus récent", "Plus ancien", "Ordre Alpha"].map((sort) => (
-                      <button key={sort} className="px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest bg-white/5 border border-white/5 text-white/40 hover:text-white transition-all">
+                      <button key={sort} className="px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest bg-foreground/5 border border-foreground/10 text-muted hover:text-foreground transition-all">
                         {sort}
                       </button>
                     ))}
@@ -221,15 +223,15 @@ export default function UsersManagementPage() {
       </div>
 
       {/* User Table */}
-      <div className="glass-card rounded-[3rem] border-white/10 overflow-hidden shadow-2xl bg-white/[0.01]">
+      <div className="glass-card rounded-[3rem] border border-foreground/10 overflow-hidden shadow-lg dark:shadow-2xl bg-foreground/[0.01]">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-white/5 bg-white/[0.02]">
-                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-white/40">Utilisateur</th>
-                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-white/40">Campus & Rôle</th>
-                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-white/40">Statut</th>
-                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-white/40 text-right">Actions</th>
+              <tr className="border-b border-foreground/10 bg-foreground/[0.02]">
+                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-muted">Utilisateur</th>
+                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-muted">Campus & Rôle</th>
+                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-muted">Statut</th>
+                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-muted text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -241,23 +243,23 @@ export default function UsersManagementPage() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="border-b border-white/5 hover:bg-white/[0.03] transition-colors group"
+                    className="border-b border-foreground/10 hover:bg-foreground/[0.03] transition-colors group"
                   >
                     <td className="px-8 py-6">
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-2xl bg-slate-800 border border-white/10 flex items-center justify-center font-black text-sm text-white shadow-xl shrink-0 group-hover:scale-110 group-hover:border-blue-500/50 transition-all duration-500">
+                        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-600 to-slate-700 dark:from-slate-700 dark:to-slate-800 border border-foreground/10 flex items-center justify-center font-black text-sm text-white shadow-lg shrink-0 group-hover:scale-110 group-hover:border-blue-500/50 transition-all duration-500">
                           {user.name[0]}
                         </div>
                         <div className="min-w-0">
-                          <p className="text-sm font-black text-white uppercase tracking-tight truncate group-hover:text-blue-400 transition-colors">{user.name}</p>
-                          <p className="text-[10px] text-white/20 font-medium truncate">{user.email}</p>
+                          <p className="text-sm font-black text-foreground uppercase tracking-tight truncate group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors">{user.name}</p>
+                          <p className="text-[10px] text-muted font-medium truncate">{user.email}</p>
                         </div>
                       </div>
                     </td>
                     <td className="px-8 py-6">
                       <div className="flex flex-col gap-1">
-                        <span className="text-[10px] font-black text-blue-400/60 uppercase tracking-widest group-hover:text-blue-400 transition-colors">{user.campus}</span>
-                        <span className="text-[9px] font-bold text-white/20 uppercase">{user.role}</span>
+                        <span className="text-[10px] font-black text-blue-500/80 dark:text-blue-400/80 uppercase tracking-widest group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors">{user.campus}</span>
+                        <span className="text-[9px] font-bold text-muted uppercase">{user.role}</span>
                       </div>
                     </td>
                     <td className="px-8 py-6">
@@ -267,12 +269,12 @@ export default function UsersManagementPage() {
                     </td>
                     <td className="px-8 py-6 text-right">
                       <div className="flex justify-end gap-3 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-x-4 group-hover:translate-x-0">
-                        <button className="w-10 h-10 rounded-xl bg-white/5 border border-white/5 text-white/40 hover:text-blue-400 hover:bg-blue-400/10 transition-all flex items-center justify-center shadow-lg" title="Message">
+                        <button className="w-10 h-10 rounded-xl bg-foreground/5 border border-foreground/10 text-muted hover:text-blue-500 dark:hover:text-blue-400 hover:bg-blue-500/10 dark:hover:bg-blue-400/10 transition-all flex items-center justify-center shadow-lg" title="Message">
                           <Mail size={16} />
                         </button>
                         <button 
                           onClick={() => setConfirmBan({ isOpen: true, user })}
-                          className="p-3 rounded-xl bg-white/5 border border-white/5 text-white/40 hover:text-red-500 hover:bg-red-500/10 transition-all flex items-center justify-center shadow-lg" 
+                          className="p-3 rounded-xl bg-foreground/5 border border-foreground/10 text-muted hover:text-red-500 hover:bg-red-500/10 transition-all flex items-center justify-center shadow-lg" 
                           title="Bannir"
                         >
                           <Ban size={16} />

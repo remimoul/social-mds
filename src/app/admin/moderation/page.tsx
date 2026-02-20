@@ -120,20 +120,20 @@ export default function ModerationPage() {
           { label: "En attente de revue", value: items.length.toString(), icon: AlertTriangle, color: "text-amber-500", bg: "bg-amber-500/10" },
           { label: "Actions aujourd'hui", value: "128", icon: CheckCircle2, color: "text-emerald-500", bg: "bg-emerald-500/10" },
         ].map((stat, i) => (
-          <div key={i} className="glass-card p-6 rounded-[2rem] border-white/5 bg-white/[0.02] flex items-center gap-6">
+          <div key={i} className="glass-card p-6 rounded-[2rem] border border-foreground/10 bg-foreground/[0.02] flex items-center gap-6">
             <div className={`w-14 h-14 rounded-2xl ${stat.bg} flex items-center justify-center shrink-0`}>
               <stat.icon size={28} className={stat.color} />
             </div>
             <div>
-              <p className="text-2xl font-black text-white">{stat.value}</p>
-              <p className="text-[10px] font-black uppercase tracking-widest text-white/20">{stat.label}</p>
+              <p className="text-2xl font-black text-foreground">{stat.value}</p>
+              <p className="text-[10px] font-black uppercase tracking-widest text-muted">{stat.label}</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* Filter Bar */}
-      <div className="flex items-center justify-between border-b border-white/5 pb-6">
+      <div className="flex items-center justify-between border-b border-foreground/10 pb-6">
         <div className="flex gap-3">
           {[
             { id: "all", label: "Tous" },
@@ -144,14 +144,14 @@ export default function ModerationPage() {
               key={f.id}
               onClick={() => setFilter(f.id as any)}
               className={`px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${
-                filter === f.id ? "bg-white text-black shadow-xl" : "text-white/30 hover:text-white"
+                filter === f.id ? "bg-foreground text-background shadow-lg dark:shadow-xl" : "text-muted hover:text-foreground hover:bg-foreground/5"
               }`}
             >
               {f.label}
             </button>
           ))}
         </div>
-        <p className="text-[10px] font-black uppercase tracking-widest text-white/10 italic">
+        <p className="text-[10px] font-black uppercase tracking-widest text-muted/80 italic">
           Auto-refresh toutes les 30s
         </p>
       </div>
@@ -163,11 +163,11 @@ export default function ModerationPage() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="py-32 text-center glass-card rounded-[3rem] border-white/5 border-dashed bg-white/[0.01]"
+              className="py-32 text-center glass-card rounded-[3rem] border border-foreground/10 border-dashed bg-foreground/[0.01]"
             >
               <CheckCircle2 className="mx-auto text-emerald-500 mb-6" size={64} />
-              <h3 className="text-xl font-black uppercase tracking-widest text-white">File vide</h3>
-              <p className="text-white/20 text-xs mt-3 uppercase tracking-widest font-bold">
+              <h3 className="text-xl font-black uppercase tracking-widest text-foreground">File vide</h3>
+              <p className="text-muted text-xs mt-3 uppercase tracking-widest font-bold">
                 Tous les contenus sont conformes aux règles MDS.
               </p>
             </motion.div>
@@ -179,9 +179,8 @@ export default function ModerationPage() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, x: 100 }}
-                className="glass-card p-6 lg:p-8 rounded-[2.5rem] border-white/10 flex flex-col lg:flex-row gap-8 items-start group relative overflow-hidden bg-white/[0.02] hover:bg-white/[0.04] transition-all"
+                className="glass-card p-6 lg:p-8 rounded-[2.5rem] border border-foreground/10 flex flex-col lg:flex-row gap-8 items-start group relative overflow-hidden bg-foreground/[0.02] hover:bg-foreground/[0.04] transition-all"
               >
-                {/* Severity Indicator */}
                 <div className={`absolute top-0 left-0 bottom-0 w-1.5 ${
                   item.severity === "high" ? "bg-red-600" : "bg-amber-500"
                 }`} />
@@ -189,9 +188,9 @@ export default function ModerationPage() {
                 <div className="flex-grow space-y-6 w-full min-w-0">
                   <div className="flex justify-between items-start gap-4">
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-2xl bg-slate-800 border border-white/10 flex items-center justify-center font-black text-lg text-white shadow-xl relative shrink-0">
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-600 to-slate-700 dark:from-slate-700 dark:to-slate-800 border border-foreground/10 flex items-center justify-center font-black text-lg text-white shadow-lg relative shrink-0">
                         {item.author[0]}
-                        <div className={`absolute -bottom-1 -right-1 w-5 h-5 rounded-full border-2 border-[#020617] flex items-center justify-center ${
+                        <div className={`absolute -bottom-1 -right-1 w-5 h-5 rounded-full border-2 border-background flex items-center justify-center ${
                           item.type === 'post' ? 'bg-blue-600' : 'bg-purple-600'
                         }`}>
                           {item.type === 'post' ? <MessageSquare size={10} /> : <Eye size={10} />}
@@ -199,7 +198,7 @@ export default function ModerationPage() {
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <h3 className="text-base font-black text-white uppercase tracking-tight truncate">
+                          <h3 className="text-base font-black text-foreground uppercase tracking-tight truncate">
                             {item.author}
                           </h3>
                           <Badge variant={item.type === 'post' ? 'blue' : 'purple'} size="xs" className="scale-90">
@@ -207,34 +206,34 @@ export default function ModerationPage() {
                           </Badge>
                         </div>
                         <div className="flex items-center gap-2 mt-0.5">
-                          <span className="text-[9px] font-bold text-white/30 uppercase tracking-widest">{item.role}</span>
-                          <span className="text-white/10">•</span>
-                          <span className="text-[9px] font-bold text-blue-400/60 uppercase tracking-widest">{item.campus}</span>
+                          <span className="text-[9px] font-bold text-muted uppercase tracking-widest">{item.role}</span>
+                          <span className="text-foreground/20">•</span>
+                          <span className="text-[9px] font-bold text-blue-500/80 dark:text-blue-400/80 uppercase tracking-widest">{item.campus}</span>
                         </div>
                       </div>
                     </div>
                     <div className="text-right space-y-1 shrink-0">
-                      <div className="flex items-center gap-2 text-red-400 justify-end">
+                      <div className="flex items-center gap-2 text-red-500 dark:text-red-400 justify-end">
                         <ShieldAlert size={14} />
                         <span className="text-[10px] font-black uppercase tracking-widest">
                           {item.reason}
                         </span>
                       </div>
-                      <p className="text-[9px] font-black text-white/20 uppercase">
+                      <p className="text-[9px] font-black text-muted uppercase">
                         Score IA: {(item.confidence * 100).toFixed(0)}%
                       </p>
                     </div>
                   </div>
 
                   {item.parentContext && (
-                    <div className="p-3 rounded-xl bg-white/5 border border-white/5">
-                      <p className="text-[7px] font-black uppercase tracking-widest text-white/20 mb-1">En réponse à :</p>
-                      <p className="text-[11px] text-white/40 italic truncate">&ldquo;{item.parentContext}&rdquo;</p>
+                    <div className="p-3 rounded-xl bg-foreground/5 border border-foreground/10">
+                      <p className="text-[7px] font-black uppercase tracking-widest text-muted mb-1">En réponse à :</p>
+                      <p className="text-[11px] text-foreground/80 italic truncate">&ldquo;{item.parentContext}&rdquo;</p>
                     </div>
                   )}
 
                   <div className="relative">
-                    <p className="text-lg font-medium italic text-white/90 leading-relaxed pl-4 border-l-2 border-white/5">
+                    <p className="text-lg font-medium italic text-foreground/90 leading-relaxed pl-4 border-l-2 border-foreground/10">
                       &ldquo;{item.content}&rdquo;
                     </p>
                   </div>
@@ -244,14 +243,14 @@ export default function ModerationPage() {
                       placeholder="Note de décision..."
                       value={justifications[item.id] || ""}
                       onChange={(e) => updateJustification(item.id, e.target.value)}
-                      className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-[11px] text-white outline-none focus:border-blue-500/50 transition-all min-h-[60px] resize-none"
+                      className="w-full bg-foreground/5 border border-foreground/10 rounded-xl p-3 text-[11px] text-foreground placeholder:text-muted outline-none focus:border-blue-500/50 transition-all min-h-[60px] resize-none"
                     />
                   </div>
 
-                  <div className="flex items-center gap-4 text-[9px] font-black text-white/20 uppercase tracking-widest">
+                  <div className="flex items-center gap-4 text-[9px] font-black text-muted uppercase tracking-widest">
                     <span className="flex items-center gap-1.5"><Eye size={12} /> {item.time}</span>
-                    <button className="text-blue-400/60 hover:text-blue-400 transition-colors">Détails</button>
-                    <button className="hover:text-white transition-colors">Historique</button>
+                    <button className="text-blue-500/80 dark:text-blue-400/80 hover:text-blue-500 dark:hover:text-blue-400 transition-colors">Détails</button>
+                    <button className="hover:text-foreground transition-colors">Historique</button>
                   </div>
                 </div>
 
@@ -264,19 +263,19 @@ export default function ModerationPage() {
                   </button>
                   <button
                     onClick={() => handleAction(item.id, "warn")}
-                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-white/5 border border-amber-500/20 text-amber-500 font-black text-[9px] uppercase tracking-widest hover:bg-amber-500/10 transition-all"
+                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-foreground/5 border border-amber-500/20 text-amber-500 font-black text-[9px] uppercase tracking-widest hover:bg-amber-500/10 transition-all"
                   >
                     <AlertTriangle size={14} /> Avertir
                   </button>
                   <button
                     onClick={() => handleAction(item.id, "reject")}
-                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-white/5 border border-red-500/20 text-red-500 font-black text-[9px] uppercase tracking-widest hover:bg-red-500/10 transition-all"
+                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-foreground/5 border border-red-500/20 text-red-500 font-black text-[9px] uppercase tracking-widest hover:bg-red-500/10 transition-all"
                   >
                     <Trash2 size={14} /> Supprimer
                   </button>
                   <button
                     onClick={() => handleAction(item.id, "ban")}
-                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-[#020617] border border-white/5 text-white/20 font-black text-[9px] uppercase tracking-widest hover:text-red-500 transition-all"
+                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-foreground/10 border border-foreground/10 text-muted font-black text-[9px] uppercase tracking-widest hover:text-red-500 transition-all"
                   >
                     <UserX size={14} /> Bannir
                   </button>
