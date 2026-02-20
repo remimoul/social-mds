@@ -22,7 +22,7 @@ services:
 
   # Backend Service (Java Spring Boot)
   backend:
-    image: ${DOCKERHUB_USERNAME:-remimoul}/social-mds-backend:latest
+    image: remimoul/social-mds-backend:latest
     container_name: social-mds-backend
     restart: always
     depends_on:
@@ -66,7 +66,7 @@ services:
 
   # Frontend Service (Next.js)
   frontend:
-    image: ${DOCKERHUB_USERNAME:-remimoul}/social-mds-frontend:latest
+    image: remimoul/social-mds-frontend:latest
     container_name: social-mds-frontend
     restart: always
     depends_on:
