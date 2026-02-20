@@ -60,7 +60,7 @@ const StimulatingBackground = () => {
 const HomeContent = () => {
   const router = useRouter();
   const { showToast } = useToast();
-  const { login } = useAuth();
+  const { login, token } = useAuth();
   const searchParams = useSearchParams();
   const errorParam = searchParams.get("error");
 
