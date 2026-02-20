@@ -36,9 +36,8 @@ public class ChatController {
     @MessageMapping("/chat/{conversationId}")
     public void processMessage(@DestinationVariable UUID conversationId,
                               @Payload String content,
-                              @AuthenticationPrincipal Jwt jwt) {
+                              @AuthenticationPrincipal String email) {
         
-        String email = jwt.getClaimAsString("email");
         User sender = userRepository.findByEmail(email)
                 .orElseThrow(() -> new IllegalStateException("User not found"));
 

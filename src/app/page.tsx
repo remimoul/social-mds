@@ -14,6 +14,7 @@ import {
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
+import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/context/ToastContext";
 
@@ -59,8 +60,9 @@ const StimulatingBackground = () => {
 const HomeContent = () => {
   const router = useRouter();
   const { showToast } = useToast();
+  const { login, token } = useAuth();
   const searchParams = useSearchParams();
-  const token = searchParams.get("token");
+  const errorParam = searchParams.get("error");
 
   const [placeholder, setPlaceholder] = useState("");
   const [email, setEmail] = useState("");
@@ -69,38 +71,29 @@ const HomeContent = () => {
   >("IDLE");
   const fullText = "prenom.nom@mydigitalschool.com";
 
-  const handleVerifyToken = (t: string) => {
-    setAuthState("VERIFYING");
-    // Simulate API verification
-    setTimeout(() => {
-      if (t === "valid-token") {
-        showToast("Connexion réussie ! Bienvenue.", "success");
-        router.push("/feed");
-      } else {
-        setAuthState("ERROR");
-        showToast("Lien invalide ou expiré.", "error");
-      }
-    }, 2000);
-  };
-
   useEffect(() => {
-    if (token) {
-      handleVerifyToken(token);
+    if (errorParam === "invalid_token") {
+      setAuthState("ERROR");
     }
-  }, [token]);
+  }, [errorParam]);
 
-  const handleSendMagicLink = (e: React.FormEvent) => {
+  const handleSendMagicLink = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.includes("@mydigitalschool.com") && !email.includes("@mds.fr")) {
       showToast("Email académique requis.", "error");
       return;
     }
 
-    setAuthState("VERIFYING"); // Show loader first
-    setTimeout(() => {
+    setAuthState("VERIFYING");
+    const result = await login(email);
+    
+    if (result.success) {
       setAuthState("SENT");
-      showToast("MagicLink envoyé ! Vérifie tes mails.", "info");
-    }, 1500);
+      showToast(result.message || "MagicLink envoyé !", "info");
+    } else {
+      setAuthState("IDLE");
+      showToast(result.error || "Une erreur est survenue.", "error");
+    }
   };
 
   useEffect(() => {
@@ -235,7 +228,7 @@ const HomeContent = () => {
 
                       <Button
                         type="submit"
-                        isLoading={authState === "VERIFYING"}
+                        isLoading={(authState as string) === "VERIFYING" && !token}
                         className="w-full"
                         icon={<ArrowRight size={16} />}
                       >

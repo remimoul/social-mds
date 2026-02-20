@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Trash2 } from "lucide-react";
 import { useState } from "react";
 import type { Conversation } from "@/hooks/useMessaging";
+import { useAuth } from "@/context/AuthContext";
 
 interface ConversationListProps {
   conversations: Conversation[];
@@ -21,6 +22,7 @@ export const ConversationList = ({
   selectedId,
 }: ConversationListProps) => {
   const [isListExpanded, setIsListExpanded] = useState(true);
+  const { user } = useAuth();
 
   if (isLoading) {
     return (
@@ -70,7 +72,7 @@ export const ConversationList = ({
               ) : (
                 conversations.map((conv) => {
                   const otherParticipant = conv.participants.find(
-                    (p) => p.id !== "1",
+                    (p) => p.id !== user?.id,
                   );
                   const isActive = selectedId === conv.id;
 
@@ -119,7 +121,7 @@ export const ConversationList = ({
                                                 </button>
                                               </div>
                         {!conv.lastMessage.isRead &&
-                          conv.lastMessage.senderId !== "1" && (
+                          conv.lastMessage.senderId !== user?.id && (
                             <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)] animate-pulse shrink-0 ml-1 group-hover:hidden" />
                           )}
                       </div>

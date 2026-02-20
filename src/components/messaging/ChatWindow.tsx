@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Conversation, Message } from "@/hooks/useMessaging";
+import { useAuth } from "@/context/AuthContext";
 import { MessageBubble } from "./MessageBubble";
 
 interface ChatWindowProps {
@@ -30,6 +31,7 @@ export const ChatWindow = ({
   onDeleteMessage,
   conversation,
 }: ChatWindowProps) => {
+  const { user } = useAuth();
   const [inputText, setInputText] = useState("");
   const [showOptions, setShowOptions] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -56,7 +58,7 @@ export const ChatWindow = ({
     );
   }
 
-  const otherParticipant = conversation?.participants.find((p) => p.id !== "1");
+  const otherParticipant = conversation?.participants.find((p) => p.id !== user?.id);
 
   const handleSend = () => {
     if (inputText.trim()) {
@@ -135,11 +137,11 @@ export const ChatWindow = ({
               <MessageBubble
                 content={msg.content}
                 sentAt={msg.sentAt}
-                isMe={msg.senderId === "1"}
+                isMe={msg.senderId === user?.id}
               />
               <button
-                onClick={() => onDeleteMessage(conversationId, msg.id)}
-                className={`absolute ${msg.senderId === "1" ? "-left-10" : "-right-10"} top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 p-3 text-white/10 hover:text-red-500 transition-all active:scale-90`}
+                onClick={() => onDeleteMessage(conversationId!, msg.id)}
+                className={`absolute ${msg.senderId === user?.id ? "-left-10" : "-right-10"} top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 p-3 text-white/10 hover:text-red-500 transition-all active:scale-90`}
                 title="Supprimer"
               >
                 <Trash2 size={16} />

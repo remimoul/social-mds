@@ -53,7 +53,7 @@ const LeftSidebar = ({
       href: "/notifications",
     },
     { icon: <Mail size={22} />, label: "Messages", href: "/messages" },
-    { icon: <User size={22} />, label: "Profil", href: "/profile" },
+    { icon: <User size={22} />, label: "Profil", href: currentUser ? `/profile/${currentUser.handle}` : "/profile" },
     { icon: <Settings size={22} />, label: "Réglages", href: "/settings" },
   ];
 
@@ -92,7 +92,9 @@ const LeftSidebar = ({
 
       <div className="shrink-0 flex flex-col items-center gap-4 w-full px-3 pt-4 pb-6 border-t border-white/5">
         {currentUser && (
-          <SidebarProfile {...currentUser} isExpanded={mobile ? true : isExpanded} />
+          <Link href={`/profile/${currentUser.handle}`} className="w-full">
+            <SidebarProfile {...currentUser} isExpanded={mobile ? true : isExpanded} />
+          </Link>
         )}
 
         <button

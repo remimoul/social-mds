@@ -3,6 +3,7 @@
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/config/SecurityConfig.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/config/WebSocketConfig.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/controller/AdminController.java
+/Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/controller/AuthController.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/controller/ChatController.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/controller/ChatRestController.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/controller/HealthController.java
@@ -14,6 +15,7 @@
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/dto/PostRequestDTO.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/dto/PostResponse.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/dto/TopicStat.java
+/Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/model/AuthToken.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/model/AuthorizedEmail.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/model/Badge.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/model/BannedWord.java
@@ -23,6 +25,7 @@
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/model/PostStatus.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/model/Role.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/model/User.java
+/Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/repository/AuthTokenRepository.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/repository/AuthorizedEmailRepository.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/repository/BadgeRepository.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/repository/BannedWordRepository.java
@@ -30,7 +33,11 @@
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/repository/MessageRepository.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/repository/PostRepository.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/repository/UserRepository.java
+/Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/security/JwtAuthenticationFilter.java
+/Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/security/JwtService.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/service/AdminService.java
+/Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/service/AuthService.java
+/Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/service/IpVerificationService.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/service/MailingListService.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/service/MessageService.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/service/ModerationService.java

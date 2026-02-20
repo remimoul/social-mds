@@ -1,19 +1,25 @@
 "use client";
 
-import { createContext, type ReactNode, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import type { User, UserRole } from "@/types";
 
 interface AuthContextType {
   user: User | null;
+  token: string | null;
+  isLoading: boolean;
   isMdsWifi: boolean;
+  canPublish: boolean;
   setUser: (user: User | null) => void;
   setWifiStatus: (status: boolean) => void;
-  canPublish: boolean;
+  login: (email: string) => Promise<{ success: boolean; message?: string; error?: string }>;
+  verifyToken: (token: string) => Promise<boolean>;
+  logout: () => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-// Default mock user (Student, not on WiFi by default to show restriction)
+// Default mock user for development if no token
 const MOCK_STUDENT: User = {
   id: "u1",
   name: "Rémi Moul",
@@ -23,21 +29,92 @@ const MOCK_STUDENT: User = {
   type: "STUDENT",
   email: "remi.m@mds.fr",
   campus: "Paris",
+  bio: "Étudiant à MyDigitalSchool Paris. J'adore le café et le code !",
 };
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<User | null>(MOCK_STUDENT);
+  const [user, setUser] = useState<User | null>(null);
+  const [token, setToken] = useState<string | null>(null);
   const [isMdsWifi, setWifiStatus] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const router = useRouter();
 
-  // Business logic:
-  // VIP and ADMIN can publish anywhere.
-  // STUDENTS can only publish on MDS WiFi.
+  useEffect(() => {
+    const storedToken = localStorage.getItem("auth_token");
+    const storedUser = localStorage.getItem("auth_user");
+
+    if (storedToken && storedUser) {
+      setToken(storedToken);
+      setUser(JSON.parse(storedUser));
+    } else if (process.env.NODE_ENV === 'development') {
+      // Keep mock user in dev if not logged in
+      setUser(MOCK_STUDENT);
+    }
+    setIsLoading(false);
+  }, []);
+
+  const login = async (email: string) => {
+    try {
+      const response = await fetch("http://localhost:8080/api/auth/magic-link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+
+      const data = await response.json();
+      if (response.ok) {
+        return { success: true, message: data.message };
+      } else {
+        return { success: false, error: data.error };
+      }
+    } catch (err) {
+      return { success: false, error: "Erreur de connexion au serveur." };
+    }
+  };
+
+  const verifyToken = async (token: string) => {
+    try {
+      const response = await fetch(`http://localhost:8080/api/auth/verify?token=${token}`);
+      const data = await response.json();
+
+      if (response.ok) {
+        localStorage.setItem("auth_token", data.token);
+        localStorage.setItem("auth_user", JSON.stringify(data.user));
+        setToken(data.token);
+        setUser(data.user);
+        return true;
+      }
+      return false;
+    } catch (err) {
+      return false;
+    }
+  };
+
+  const logout = () => {
+    localStorage.removeItem("auth_token");
+    localStorage.removeItem("auth_user");
+    setToken(null);
+    setUser(null);
+    router.push("/");
+  };
+
   const canPublish =
     user?.type === "VIP" || user?.type === "ADMIN" || isMdsWifi;
 
   return (
-    <AuthContext.Provider
-      value={{ user, isMdsWifi, setUser, setWifiStatus, canPublish }}
+    <AuthContext.Provider 
+      value={{ 
+        user, 
+        token, 
+        isLoading, 
+        isMdsWifi, 
+        canPublish, 
+        setUser, 
+        setWifiStatus, 
+        login, 
+        verifyToken, 
+        logout 
+      }}
     >
       {children}
     </AuthContext.Provider>
