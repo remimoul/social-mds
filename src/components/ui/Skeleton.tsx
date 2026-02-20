@@ -7,7 +7,7 @@ interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
 export const Skeleton = ({ className, ...props }: SkeletonProps) => {
   return (
     <div
-      className={cn("animate-pulse rounded-md bg-white/5", className)}
+      className={cn("animate-pulse rounded-md bg-foreground/5", className)}
       {...props}
     />
   );
@@ -15,7 +15,7 @@ export const Skeleton = ({ className, ...props }: SkeletonProps) => {
 
 export const ScoopSkeleton = () => {
   return (
-    <div className="glass-card p-8 rounded-[2.5rem] border-white/10 shadow-2xl relative overflow-hidden mb-8">
+    <div className="glass-card p-8 rounded-[2.5rem] border-foreground/10 shadow-2xl relative overflow-hidden mb-8">
       <div className="flex justify-between items-start mb-6">
         <div className="flex items-center gap-4">
           <Skeleton className="w-12 h-12 rounded-full" />
@@ -31,7 +31,7 @@ export const ScoopSkeleton = () => {
         <Skeleton className="h-5 w-[90%]" />
         <Skeleton className="h-5 w-[40%]" />
       </div>
-      <div className="flex items-center justify-between pt-6 border-t border-white/5">
+      <div className="flex items-center justify-between pt-6 border-t border-foreground/5">
         <div className="flex gap-8">
           <Skeleton className="h-6 w-12 rounded-full" />
           <Skeleton className="h-6 w-12 rounded-full" />

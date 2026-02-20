@@ -78,8 +78,8 @@ export const ScoopMenu = ({ onShare, authorName, isOwner }: ScoopMenuProps) => {
         className={cn(
           "w-8 h-8 rounded-full flex items-center justify-center transition-all",
           isOpen
-            ? "bg-white text-black"
-            : "text-white/20 hover:text-white hover:bg-white/5",
+            ? "bg-foreground text-background"
+            : "text-muted hover:text-foreground hover:bg-foreground/5",
         )}
       >
         <MoreHorizontal size={18} />
@@ -91,7 +91,7 @@ export const ScoopMenu = ({ onShare, authorName, isOwner }: ScoopMenuProps) => {
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            className="absolute right-0 mt-2 w-56 glass-card rounded-2xl border-white/10 shadow-2xl z-[100] py-2 overflow-hidden bg-[#0f172a]/95 backdrop-blur-2xl"
+            className="absolute right-0 mt-2 w-56 glass-card rounded-2xl border-foreground/10 shadow-2xl z-[100] py-2 overflow-hidden bg-background/95 dark:bg-[#0f172a]/95 backdrop-blur-2xl"
           >
             {items.map((item, i) => (
               <button
@@ -105,13 +105,13 @@ export const ScoopMenu = ({ onShare, authorName, isOwner }: ScoopMenuProps) => {
                 className={cn(
                   "w-full px-4 py-3 flex items-center gap-3 text-[10px] font-black uppercase tracking-widest transition-colors text-left",
                   item.variant === "danger"
-                    ? "text-red-400 hover:bg-red-500/10"
-                    : "text-white/60 hover:bg-white/5 hover:text-white",
+                    ? "text-red-500 hover:bg-red-500/10"
+                    : "text-muted hover:bg-foreground/5 hover:text-foreground",
                 )}
               >
                 <span
                   className={
-                    item.variant === "danger" ? "text-red-500" : "text-blue-400"
+                    item.variant === "danger" ? "text-red-500" : "text-blue-500"
                   }
                 >
                   {item.icon}

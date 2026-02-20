@@ -26,19 +26,19 @@ export const EmptyState = ({
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       className={cn(
-        "py-24 text-center glass-card rounded-[3rem] border-white/5 border-dashed bg-white/5 space-y-6 px-8",
+        "py-24 text-center glass-card rounded-[3rem] border-foreground/5 border-dashed bg-foreground/5 space-y-6 px-8",
         className,
       )}
     >
-      <div className="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mx-auto border border-white/5 shadow-inner">
-        <Icon size={32} className="text-white/10" />
+      <div className="w-20 h-20 bg-foreground/5 rounded-full flex items-center justify-center mx-auto border border-foreground/5 shadow-inner">
+        <Icon size={32} className="text-muted" />
       </div>
       <div className="space-y-2">
-        <h2 className="text-xl font-black uppercase tracking-tight text-white/80">
+        <h2 className="text-xl font-black uppercase tracking-tight text-foreground">
           {title}
         </h2>
         {description && (
-          <p className="text-white/40 italic text-sm max-w-xs mx-auto leading-relaxed">
+          <p className="text-muted italic text-sm max-w-xs mx-auto leading-relaxed">
             {description}
           </p>
         )}

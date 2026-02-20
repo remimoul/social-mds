@@ -29,6 +29,7 @@ import { useMessaging } from "@/hooks/useMessaging";
 import { SidebarItem } from "./ui/SidebarItem";
 import { SidebarProfile } from "./ui/SidebarProfile";
 import { ConfirmModal } from "./ui/ConfirmModal";
+import { ThemeToggle } from "./ThemeToggle";
 
 const LeftSidebar = ({
   isExpanded,
@@ -38,7 +39,7 @@ const LeftSidebar = ({
   setIsExpanded: (v: boolean) => void;
 }) => {
   const pathname = usePathname();
-  const { conversations, isMobileMenuOpen, setIsMobileMenuOpen, openCreateScoop } = useModal();
+  const { isMobileMenuOpen, setIsMobileMenuOpen, openCreateScoop } = useModal();
   const { user: currentUser, isMdsWifi, setWifiStatus, logout } = useAuth();
   const { conversations: chatConversations } = useMessaging();
   const { showToast } = useToast();
@@ -92,13 +93,26 @@ const LeftSidebar = ({
   ];
 
   const SidebarContent = ({ mobile = false }: { mobile?: boolean }) => (
-    <div className="h-full flex flex-col glass-card lg:rounded-r-[40px] border-l-0 border-white/10 shadow-2xl pointer-events-auto relative">
-      <div className="shrink-0 pt-8 pb-6 flex justify-between items-center px-6 lg:justify-center">
-        <Link href="/" onClick={() => mobile && setIsMobileMenuOpen(false)} className="block hover:scale-110 transition-transform">
-          <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-xl">
-            <Zap className="text-[#020617] fill-current" size={24} />
-          </div>
-        </Link>
+    <div className="h-full flex flex-col glass-card lg:rounded-r-[40px] border-l-0 border-foreground/10 shadow-2xl pointer-events-auto relative">
+      <div className="shrink-0 pt-8 pb-6 flex justify-between items-center px-6 lg:px-8">
+        <div className="flex items-center gap-3">
+          <Link href="/" onClick={() => mobile && setIsMobileMenuOpen(false)} className="block hover:scale-110 transition-transform">
+            <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-xl">
+              <Zap className="text-[#020617] fill-current" size={24} />
+            </div>
+          </Link>
+          <button
+            onClick={() => {
+              openCreateScoop();
+              if (mobile) setIsMobileMenuOpen(false);
+            }}
+            aria-label="Créer un nouveau scoop"
+            className="w-5 h-5 rounded-full bg-blue-600 text-white shadow-lg hover:scale-110 active:scale-95 transition-all flex items-center justify-center shrink-0"
+            type="button"
+          >
+            <Plus size={12} />
+          </button>
+        </div>
         {mobile && (
           <button 
             onClick={() => setIsMobileMenuOpen(false)}
@@ -128,6 +142,12 @@ const LeftSidebar = ({
           />
         ))}
         
+        {(mobile || isExpanded) && (
+          <div className="mt-8 px-4 flex justify-start pl-2">
+            <ThemeToggle compact />
+          </div>
+        )}
+
         <SidebarItem 
           icon={<LogOut size={22} />}
           label="Déconnexion"
@@ -140,31 +160,18 @@ const LeftSidebar = ({
         />
       </nav>
 
-      <div className="shrink-0 flex flex-col items-center gap-4 w-full px-3 pt-4 pb-6 border-t border-white/5">
+      <div className="shrink-0 flex flex-col items-center gap-4 w-full px-3 pt-4 pb-6 border-t border-foreground/5">
         {currentUser && (
           <Link href={`/profile/${currentUser.handle}`} className="w-full">
             <SidebarProfile {...currentUser} isExpanded={mobile ? true : isExpanded} />
           </Link>
         )}
 
-        <button
-          onClick={() => {
-            openCreateScoop();
-            if (mobile) setIsMobileMenuOpen(false);
-          }}
-          aria-label="Créer un nouveau scoop"
-          className={`h-12 rounded-full bg-blue-600 text-white shadow-lg hover:scale-105 active:scale-95 transition-all shrink-0 flex items-center justify-center ${mobile || isExpanded ? 'w-full gap-3 px-6' : 'w-12'}`}
-          type="button"
-        >
-          <Plus size={24} />
-          {(mobile || isExpanded) && <span className="font-black uppercase tracking-widest text-xs">Créer un Scoop</span>}
-        </button>
-
         <div className="flex items-center justify-center w-full px-2 mt-2">
           <button
             onClick={handleWifiToggle}
             aria-label={isMdsWifi ? "WiFi MDS Connecté" : "WiFi MDS Déconnecté"}
-            className={`w-10 h-10 flex items-center justify-center rounded-xl transition-all ${isMdsWifi ? "text-green-500 bg-green-500/10 border border-green-500/20" : "text-white/20 hover:bg-white/5 border border-white/5"}`}
+            className={`w-10 h-10 flex items-center justify-center rounded-xl transition-all ${isMdsWifi ? "text-green-500 bg-green-500/10 border border-green-500/20" : "text-muted hover:bg-foreground/5 border border-foreground/5"}`}
             type="button"
           >
             {isMdsWifi ? <Wifi size={20} /> : <WifiOff size={20} />}
@@ -192,11 +199,11 @@ const LeftSidebar = ({
         >
           <SidebarContent />
           
-          {/* Floating Toggle Button - OUTSIDE glass-card to avoid overflow:hidden */}
+          {/* Floating Toggle Button */}
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
-            className="absolute -right-5 top-[15%] w-10 h-10 rounded-full bg-white text-slate-950 flex items-center justify-center shadow-[0_0_20px_rgba(0,0,0,0.4)] z-[60] hover:scale-110 active:scale-90 transition-all border-[5px] border-[#020617] cursor-pointer"
+            className="absolute -right-5 top-[15%] w-10 h-10 rounded-full bg-white dark:bg-white text-slate-950 flex items-center justify-center shadow-[0_0_20px_rgba(0,0,0,0.15)] dark:shadow-[0_0_20px_rgba(0,0,0,0.4)] z-[60] hover:scale-110 active:scale-90 transition-all border-[5px] border-background cursor-pointer"
             aria-label={isExpanded ? "Réduire" : "Agrandir"}
           >
             {isExpanded ? (
