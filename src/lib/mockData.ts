@@ -45,6 +45,17 @@ export const MOCK_CHANNELS: Channel[] = [
 
 export const MOCK_EVENTS: CalendarEvent[] = [
   {
+    id: "e0",
+    title: "Afterwork Rentrée 2025",
+    description: "Soirée de rentrée pour faire connaissance avec les promos.",
+    date: "2025-09-12T19:00:00Z",
+    location: "Le Perchoir, Paris",
+    image:
+      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&q=80&w=1000",
+    category: "BDE",
+    attendees: 320,
+  },
+  {
     id: "e1",
     title: "Gala Annuel 2026",
     description:
