@@ -112,8 +112,19 @@ export default function MessagesPage() {
         <div 
           className={`${
             !selectedConversationId ? "hidden lg:flex" : "flex"
-          } flex-grow glass-card rounded-[3rem] border border-foreground/10 overflow-hidden flex flex-col relative shadow-lg dark:shadow-2xl h-full bg-background/50`}
+          } flex-grow min-w-0 relative`}
         >
+          {/* Toggle liste (desktop) : sur le bord entre liste et chat */}
+          <button
+            onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+            className="hidden lg:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 z-50 w-8 h-14 rounded-full glass-card border border-foreground/10 bg-background/95 items-center justify-center text-muted hover:text-foreground transition-all shadow-lg dark:shadow-xl hover:scale-105 active:scale-95"
+            title={isSidebarCollapsed ? "Ouvrir la liste" : "Réduire la liste"}
+          >
+            <div className={`transition-transform duration-300 ${isSidebarCollapsed ? "rotate-180" : ""}`}>
+              <ChevronLeft size={18} />
+            </div>
+          </button>
+          <div className="flex-grow h-full glass-card rounded-[3rem] border border-foreground/10 overflow-hidden flex flex-col shadow-lg dark:shadow-2xl bg-background/50">
           {selectedConversationId && (
             <div className="lg:hidden absolute top-4 left-4 z-[110]">
               <button
@@ -139,6 +150,7 @@ export default function MessagesPage() {
             onDeleteMessage={openDeleteMessageConfirm}
             conversation={selectedConversation}
           />
+          </div>
         </div>
       </div>
     </MainLayout>

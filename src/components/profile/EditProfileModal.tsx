@@ -86,10 +86,10 @@ export const EditProfileModal = ({ isOpen, onClose }: EditProfileModalProps) => 
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
               role="dialog"
               aria-modal="true"
-              className="w-full max-w-2xl glass-card rounded-[3rem] border-foreground/10 shadow-[0_0_100px_rgba(37,99,235,0.08)] dark:shadow-[0_0_100px_rgba(37,99,235,0.1)] overflow-hidden pointer-events-auto bg-background/95 dark:bg-[#020617]/90"
+              className="w-full max-w-2xl glass-card rounded-[3rem] border border-foreground/10 shadow-xl overflow-hidden pointer-events-auto bg-background/95"
             >
               {/* Header */}
-              <div className="px-8 py-6 border-b border-foreground/5 flex items-center justify-between">
+              <div className="px-8 py-6 border-b border-foreground/10 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-2xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
                     <User size={20} className="text-white" />
@@ -175,7 +175,7 @@ export const EditProfileModal = ({ isOpen, onClose }: EditProfileModalProps) => 
                 </div>
 
                 {/* Footer */}
-                <div className="px-8 py-6 bg-foreground/5 border-t border-foreground/5 flex items-center justify-end gap-4">
+                <div className="px-8 py-6 bg-foreground/5 border-t border-foreground/10 flex items-center justify-end gap-4">
                   <button
                     type="button"
                     onClick={onClose}
