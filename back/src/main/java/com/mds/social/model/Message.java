@@ -1,5 +1,6 @@
 package com.mds.social.model;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -8,32 +9,40 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "messages")
+@Schema(description = "Représente un message envoyé dans une conversation")
 public class Message {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
+    @Schema(description = "ID unique du message")
     private UUID id;
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "conversation_id", nullable = false)
+    @Schema(description = "Conversation à laquelle appartient le message")
     private Conversation conversation;
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "sender_id", nullable = false)
+    @Schema(description = "Auteur du message")
     private User sender;
 
     @Column(columnDefinition = "TEXT", nullable = false)
+    @Schema(description = "Contenu textuel du message", example = "Salut, tu viens en cours demain ?")
     private String content;
 
     @Column(name = "ip_address")
+    @Schema(description = "Adresse IP depuis laquelle le message a été envoyé")
     private String ipAddress;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
+    @Schema(description = "Statut du message (VISIBLE, PENDING_MODERATION, etc.)")
     private PostStatus status = PostStatus.VISIBLE;
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
+    @Schema(description = "Date d'envoi du message")
     private LocalDateTime createdAt;
 
     public Message() {}

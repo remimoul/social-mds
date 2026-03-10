@@ -1,8 +1,16 @@
 package com.mds.social.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
+@Schema(description = "Statistiques sur une thématique (hashtag ou mot-clé) tendance")
 public class TopicStat {
+    @Schema(description = "Nom du sujet ou mot-clé", example = "#BDE")
     private String topic;
+    
+    @Schema(description = "Nombre d'occurrences ou de mentions", example = "42")
     private long count;
+    
+    @Schema(description = "Tendance actuelle (en hausse, en baisse, stable)", example = "UP")
     private Trend trend;
 
     public enum Trend {

@@ -1,0 +1,32 @@
+services:
+  hugo-dev:
+    image: hugomods/hugo:exts-0.143.0
+    container_name: social-mds-docs-dev
+    command: >
+      sh -c "
+      apk add --no-cache git && 
+      if [ ! -d 'themes/hugo-theme-relearn' ]; then
+        echo 'Téléchargement du thème Relearn...';
+        mkdir -p themes;
+        git clone --depth 1 https://github.com/McShelby/hugo-theme-relearn.git themes/hugo-theme-relearn;
+      fi &&
+      hugo server --bind 0.0.0.0 --baseURL http://localhost:1313
+      "
+    ports:
+      - "1313:1313"
+    volumes:
+      - .:/app
+    working_dir: /app
+    environment:
+      - HUGO_ENV=development
+
+  # Pour la production (optionnel)
+  nginx:
+    image: nginxinc/nginx-unprivileged:1.27-alpine3.20
+    container_name: inter-meg-docs-nginx
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./public:/usr/share/nginx/html:ro
+    profiles:
+      - production

@@ -33,6 +33,10 @@ public class MessageService {
      */
     @Transactional
     public Conversation findOrCreateConversation(User u1, User u2) {
+        if (u1.getId().equals(u2.getId())) {
+            throw new IllegalArgumentException("You cannot start a conversation with yourself.");
+        }
+        
         return conversationRepository.findDirectConversationBetween(u1, u2)
                 .orElseGet(() -> {
                     Conversation conversation = new Conversation();

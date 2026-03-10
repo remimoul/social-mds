@@ -1,5 +1,6 @@
 package com.mds.social.model;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -11,10 +12,12 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "conversations")
+@Schema(description = "Représente une discussion entre plusieurs utilisateurs")
 public class Conversation {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
+    @Schema(description = "ID unique de la conversation")
     private UUID id;
 
     @ManyToMany
@@ -23,14 +26,17 @@ public class Conversation {
         joinColumns = @JoinColumn(name = "conversation_id"),
         inverseJoinColumns = @JoinColumn(name = "user_id")
     )
+    @Schema(description = "Liste des participants à la discussion")
     private Set<User> participants = new HashSet<>();
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
+    @Schema(description = "Date de début de la conversation")
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @Column(name = "updated_at")
+    @Schema(description = "Date du dernier message envoyé")
     private LocalDateTime updatedAt;
 
     public Conversation() {}
@@ -50,6 +56,19 @@ public class Conversation {
     public void addParticipant(User user) {
         if (this.participants == null) this.participants = new HashSet<>();
         this.participants.add(user);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Conversation that = (Conversation) o;
+        return id != null && id.equals(that.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return getClass().hashCode();
     }
 
     public static ConversationBuilder builder() {

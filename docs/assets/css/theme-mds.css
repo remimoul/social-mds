@@ -1,0 +1,27 @@
+:root {
+    --MAIN-LINK-color: #3b82f6;
+    --MAIN-LINK-HOVER-color: #2563eb;
+    --MENU-HEADER-BG-color: #1e293b;
+    --MENU-HEADER-BORDER-color: #334155;
+    --MENU-HOME-LINK-color: #f8fafc;
+    --MENU-HOME-LINK-HOVER-color: #3b82f6;
+    --MENU-SECTION-ACTIVE-CATEGORY-color: #3b82f6;
+    --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #f1f5f9;
+    --MENU-VISITED-color: #3b82f6;
+    --MENU-SECTION-HR-color: #e2e8f0;
+    --MENU-SEARCH-color: #64748b;
+    --MENU-SEARCH-BG-color: #f8fafc;
+    --MENU-SEARCH-BORDER-color: #e2e8f0;
+    --PRIMARY-color: #3b82f6; /* La couleur principale qui remplace le vert */
+}
+
+/* Variante sombre associée */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --MAIN-LINK-color: #60a5fa;
+        --MAIN-LINK-HOVER-color: #93c5fd;
+        --MENU-HEADER-BG-color: #0f172a;
+        --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #1e293b;
+        --PRIMARY-color: #60a5fa;
+    }
+}

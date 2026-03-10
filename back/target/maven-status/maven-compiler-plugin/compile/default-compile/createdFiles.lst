@@ -1,10 +1,13 @@
 com/mds/social/service/AdminService.class
 com/mds/social/model/AuthToken.class
+com/mds/social/dto/MagicLinkRequest.class
 com/mds/social/service/MessageService.class
+com/mds/social/dto/UpdateUserRequest.class
 com/mds/social/config/SecurityConfig.class
 com/mds/social/dto/TopicStat$TopicStatBuilder.class
 com/mds/social/model/AuthorizedEmail$AuthorizedEmailBuilder.class
 com/mds/social/controller/StatsController.class
+com/mds/social/dto/MessageRequestDTO.class
 com/mds/social/controller/HealthController.class
 com/mds/social/model/Post$PostBuilder.class
 com/mds/social/service/AuthService.class
@@ -17,12 +20,12 @@ com/mds/social/model/Conversation$ConversationBuilder.class
 com/mds/social/dto/TopicStat$Trend.class
 com/mds/social/model/BannedWord$BannedWordBuilder.class
 com/mds/social/dto/PostResponse$PostResponseBuilder.class
+com/mds/social/dto/AuthResponse.class
 com/mds/social/controller/AuthController.class
 com/mds/social/model/User.class
 com/mds/social/SocialMdsApplication.class
 com/mds/social/controller/UserController.class
 com/mds/social/service/MailingListService.class
-com/mds/social/controller/UserController$UpdateUserRequest.class
 com/mds/social/model/Badge$BadgeBuilder.class
 com/mds/social/repository/AuthTokenRepository.class
 com/mds/social/controller/ChatRestController.class
