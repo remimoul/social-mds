@@ -39,9 +39,10 @@ sequenceDiagram
 
 ---
 
-## 📝 Publication d'un Scoop (Étudiant)
+---
+## 📝 Publication d'un Scoop (Asynchrone via Kafka)
 
-Ce diagramme montre la vérification stricte de l'adresse IP et le passage en modération.
+Ce diagramme illustre le nouveau flux asynchrone permettant une réponse ultra-rapide au client.
 
 ```mermaid
 sequenceDiagram
@@ -49,28 +50,24 @@ sequenceDiagram
     actor Student as Étudiant
     participant Frontend
     participant Backend
-    participant Mod as Service Modération (IA)
+    participant Kafka as Topic 'posts'
+    participant Mod as Moderation Consumer
     participant DB as Base de Données
 
     Student->>Frontend: Rédige un scoop et clique sur "Publier"
-    Frontend->>Backend: POST /api/posts (JWT + Payload)
-    Backend->>Backend: Extrait l'IP (X-Forwarded-For)
+    Frontend->>Backend: POST /api/posts
+    Backend->>Backend: Vérifie IP WiFi MDS
+    Backend->>DB: Sauvegarde Scoop (Status: PENDING)
+    Backend->>Kafka: Émet 'PostCreatedEvent'
+    Backend-->>Frontend: 201 Created (Réponse immédiate)
+    Frontend->>Student: "Votre scoop est en cours de validation"
+
+    Note over Kafka,Mod: Traitement asynchrone (Background)
     
-    alt IP hors WiFi MDS (10.0.x.x)
-        Backend-->>Frontend: 403 Forbidden (Hors Campus)
-    else IP WiFi MDS OK
-        Backend->>Mod: Scan du contenu (Mots bannis / IA)
-        
-        alt Contenu suspect
-            Mod-->>Backend: Flagged
-            Backend->>DB: Sauvegarde (Status: PENDING)
-            Backend-->>Frontend: 201 Created (En attente de revue)
-        else Contenu sain
-            Mod-->>Backend: Clear
-            Backend->>DB: Sauvegarde (Status: VISIBLE)
-            Backend-->>Frontend: 201 Created (Publié)
-        end
-    end
+    Kafka->>Mod: Consomme 'PostCreatedEvent'
+    Mod->>Mod: Analyse IA / Mots bannis
+    Mod->>DB: Met à jour le status (VISIBLE/REJECTED)
+    Mod->>Mod: Déclenche notif si nécessaire
 ```
 
 ---
