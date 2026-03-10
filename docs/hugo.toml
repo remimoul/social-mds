@@ -1,0 +1,42 @@
+baseURL = '/'
+title = 'My Digital Scoop'
+theme = 'hugo-theme-relearn'
+defaultContentLanguage = 'fr'
+relativeURLs = true
+
+[params]
+  author.name = 'MDS Team'
+  showBreadcrumbs = true
+  logo = { src = "/images/logo.png" }
+  
+  # Améliorations visuelles
+  collapsibleMenu = true
+  showTableOfContents = true
+  ordersectionsby = "weight"
+
+  [[params.themeVariant]]
+    identifier = "mds"
+  [[params.themeVariant]]
+    identifier = "relearn-light"
+  [[params.themeVariant]]
+    identifier = "relearn-dark"
+
+[languages]
+  [languages.fr]
+    languageCode = 'fr-FR'
+    languageName = 'Français'
+    weight = 1
+    direction = 'ltr'
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS", "PRINT"]
+  page = ["HTML", "PRINT"]
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    noClasses = false
+    style = 'monokai'
