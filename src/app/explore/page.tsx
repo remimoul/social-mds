@@ -115,10 +115,10 @@ export default function ExplorePage() {
                 key={cat}
                 type="button"
                 onClick={() => setActiveFilter(cat)}
-                className={`px-6 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all duration-200 ${
+                className={`px-6 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all duration-300 button-glass ${
                   activeTab === cat
-                    ? "bg-foreground text-background shadow-lg dark:shadow-xl scale-[1.02]"
-                    : "glass-card border-foreground/10 text-muted hover:text-foreground hover:bg-foreground/5"
+                    ? "bg-gradient-to-b from-blue-600 to-blue-800 text-white border-blue-500/30 shadow-lg shadow-blue-500/20 scale-105"
+                    : "glass-card border-white/10 text-muted hover:text-foreground hover:bg-white/5"
                 }`}
               >
                 {cat}
@@ -329,7 +329,7 @@ export default function ExplorePage() {
                 <span
                   key={tag}
                   onClick={() => handleTagClick(tag)}
-                  className="px-4 py-2 rounded-full glass-card border border-foreground/10 text-[9px] font-black uppercase tracking-widest text-muted hover:text-foreground hover:border-foreground/20 hover:bg-foreground/5 cursor-pointer transition-all duration-200"
+                  className="px-4 py-2 rounded-full glass-card border border-white/10 text-[9px] font-black uppercase tracking-widest text-muted hover:text-blue-400 hover:border-blue-500/30 hover:bg-blue-500/5 cursor-pointer transition-all duration-300 button-glass"
                 >
                   #{tag}
                 </span>

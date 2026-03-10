@@ -29,7 +29,7 @@ export const BadgeList = ({ badges }: BadgeListProps) => {
               initial={{ scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: index * 0.1, type: "spring", stiffness: 260, damping: 20 }}
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${badge.color}`}
+              className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border ${badge.color}`}
             >
               <Icon size={14} />
               <span>{badge.name}</span>

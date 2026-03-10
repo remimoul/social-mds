@@ -19,7 +19,7 @@ export const Breadcrumbs = () => {
     if (prevSegment === "channel") {
       return MOCK_CHANNELS.find((c) => c.id === segment)?.name || "Canal";
     }
-    if (prevSegment === "event") {
+    if (prevSegment === "events") {
       return MOCK_EVENTS.find((e) => e.id === segment)?.title || "Événement";
     }
     if (prevSegment === "scoop") {
@@ -60,9 +60,9 @@ export const Breadcrumbs = () => {
         const isLast = i === segments.length - 1;
         const label = getLabel(segment, i);
 
-        // Skip "channel", "event", "scoop" parents if they are followed by an ID
+        // Skip "channel", "events", "scoop" parents if they are followed by an ID
         if (
-          ["channel", "event", "scoop"].includes(segment) &&
+          ["channel", "events", "scoop"].includes(segment) &&
           segments[i + 1]
         ) {
           return (
@@ -72,7 +72,7 @@ export const Breadcrumbs = () => {
                 href={
                   segment === "channel"
                     ? "/channels"
-                    : segment === "event"
+                    : segment === "events"
                       ? "/events"
                       : "/feed"
                 }
@@ -80,7 +80,7 @@ export const Breadcrumbs = () => {
               >
                 {segment === "channel"
                   ? "Canaux"
-                  : segment === "event"
+                  : segment === "events"
                     ? "Événements"
                     : "Hub"}
               </Link>

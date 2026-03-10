@@ -22,6 +22,7 @@ import type { Comment, Scoop } from "@/types";
 import { FollowButton } from "./ui/FollowButton";
 import { LikeButton } from "./ui/LikeButton";
 import { RoleBadge } from "./ui/RoleBadge";
+import { CampusBadge } from "./ui/CampusBadge";
 import { ScoopMenu } from "./ui/ScoopMenu";
 import { ShareModal } from "./ui/ShareModal";
 
@@ -31,7 +32,7 @@ interface ScoopCardProps {
 }
 
 const ViewCounter = ({ count }: { count: number }) => (
-  <div className="flex items-center gap-2 text-muted px-3 py-2 rounded-xl transition-colors hover:bg-foreground/5 hover:text-foreground">
+  <div className="flex items-center gap-2 text-muted px-3 py-2 rounded-full transition-colors hover:bg-foreground/5 hover:text-foreground border border-transparent hover:border-foreground/10">
     <BarChart3 size={16} />
     <span className="text-[11px] font-black tracking-widest">
       {count >= 1000 ? `${(count / 1000).toFixed(1)}k` : count}
@@ -125,7 +126,7 @@ export const ScoopCard = ({
         aria-label={`Scoop de ${scoop.user.name}`}
         className={`glass-card p-8 rounded-[2.5rem] shadow-2xl relative overflow-visible group mb-8 border border-foreground/10 ${
           !isDetailView
-            ? "cursor-pointer hover:bg-foreground/[0.02] dark:hover:bg-foreground/[0.01] hover:border-foreground/15 transition-all duration-200"
+            ? "cursor-pointer hover:bg-foreground/[0.02] dark:hover:bg-foreground/[0.01] hover:border-foreground/15 transition-[background-color,border-color,transform,box-shadow] duration-200"
             : ""
         }`}
       >
@@ -152,7 +153,7 @@ export const ScoopCard = ({
                 {channel && (
                   <>
                     <span className="text-muted/60">•</span>
-                    <div className="flex items-center gap-1 text-[9px] font-black text-blue-600 dark:text-blue-500/80 uppercase tracking-widest truncate">
+                    <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-500/5 border border-blue-500/20 text-[9px] font-black text-blue-600 dark:text-blue-500/80 uppercase tracking-widest truncate">
                       <Hash size={10} /> {channel.name}
                     </div>
                   </>
@@ -168,10 +169,7 @@ export const ScoopCard = ({
                 initialIsFollowing={false}
               />
             )}
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-foreground/[0.04] dark:bg-foreground/[0.03] border border-foreground/10 dark:border-foreground/5 text-[9px] font-black text-muted uppercase">
-              <MapPin size={10} className="text-blue-600 dark:text-blue-500" />
-              {scoop.campus}
-            </div>
+            <CampusBadge campus={scoop.campus} size="sm" />
             <div className="relative shrink-0 overflow-visible">
               <ScoopMenu
                 isOwner={isOwner}
