@@ -65,7 +65,7 @@ export default function DashboardPage() {
         title="Gestion des scoops"
         subtitle="Mon Espace Personnel"
         action={
-          <div className="glass-card px-6 py-3 rounded-2xl border border-foreground/10 bg-foreground/5 flex items-center gap-4 shadow-lg dark:shadow-xl">
+          <div className="glass-card px-6 py-3 rounded-2xl border border-white/10 flex items-center gap-4 hover:scale-105">
             <Sparkles size={14} className="text-amber-500" />
             <div>
               <p className="text-xl font-black leading-none text-foreground">{posts.length}</p>

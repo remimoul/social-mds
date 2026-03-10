@@ -17,6 +17,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Tooltip } from "@/components/ui/Tooltip";
+import { CampusBadge } from "@/components/ui/CampusBadge";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
 
@@ -232,15 +233,7 @@ export const CreateScoopModal = ({
                       className="w-full glass-card bg-foreground/5 border-foreground/5 p-3 sm:p-4 rounded-xl sm:rounded-2xl flex items-center justify-between group hover:border-foreground/20 transition-all"
                     >
                       <div className="flex items-center gap-3">
-                        <MapPin size={16} className="text-blue-500" />
-                        <div className="text-left">
-                          <p className="text-[8px] sm:text-[9px] font-black text-muted uppercase tracking-widest">
-                            Campus
-                          </p>
-                          <p className="text-xs font-bold text-foreground">
-                            {campus}
-                          </p>
-                        </div>
+                        <CampusBadge campus={campus} size="sm" className="pointer-events-none" />
                       </div>
                       <ChevronDown
                         size={14}

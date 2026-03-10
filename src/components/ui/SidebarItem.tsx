@@ -14,6 +14,7 @@ interface SidebarItemProps {
   variant?: "default" | "danger";
   onClick?: () => void;
   badgeCount?: number;
+  isVip?: boolean;
 }
 
 export const SidebarItem = ({
@@ -26,13 +27,19 @@ export const SidebarItem = ({
   variant = "default",
   onClick,
   badgeCount,
+  isVip,
 }: SidebarItemProps) => {
   const baseStyles =
-    "flex items-center gap-4 p-2 rounded-full cursor-pointer transition-all min-h-[44px]";
+    "flex items-center gap-4 p-2 rounded-xl cursor-pointer transition-all min-h-[48px] relative overflow-hidden sidebar-item-premium";
+  
   const activeStyles = active
-    ? "bg-foreground/10 text-foreground font-black"
-    : "text-muted hover:bg-foreground/5 hover:text-foreground";
-  const dangerStyles = "text-red-600 hover:bg-red-500/10 font-bold";
+    ? cn(
+        "font-black",
+        isVip ? "vip-item-active-premium text-amber-400" : "sidebar-item-active-premium text-blue-400"
+      )
+    : "text-muted hover:text-foreground";
+
+  const dangerStyles = "text-red-500 hover:bg-red-500/10 font-bold";
 
   return (
     <Link
@@ -45,20 +52,37 @@ export const SidebarItem = ({
         className,
       )}
     >
-      <div className="w-10 h-10 flex items-center justify-center shrink-0 relative">
-        {icon}
+      <div className={cn(
+        "w-10 h-10 flex items-center justify-center shrink-0 relative transition-transform duration-300",
+        active && "scale-110"
+      )}>
+        <span className={cn(
+          "transition-colors duration-300",
+          active ? (isVip ? "text-amber-400" : "text-blue-400") : "text-current"
+        )}>
+          {icon}
+        </span>
         {badgeCount !== undefined && badgeCount > 0 && (
-          <div className="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-blue-600 shadow-lg border-2 border-background z-10 animate-pulse" />
+          <div className="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-blue-600 shadow-[0_0_10px_rgba(59,130,246,0.5)] border-2 border-background z-10 animate-pulse" />
         )}
       </div>
       {isExpanded && (
         <motion.span
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="text-[10px] font-black uppercase tracking-widest overflow-hidden whitespace-nowrap"
+          initial={{ opacity: 0, x: -5 }}
+          animate={{ opacity: 1, x: 0 }}
+          className="text-[11px] font-black uppercase tracking-[0.2em] overflow-hidden whitespace-nowrap"
         >
           {label}
         </motion.span>
+      )}
+      {active && (
+        <motion.div 
+          layoutId="active-pill"
+          className={cn(
+            "absolute right-0 top-2 bottom-2 w-1 rounded-l-full",
+            isVip ? "bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.5)]" : "bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]"
+          )}
+        />
       )}
     </Link>
   );

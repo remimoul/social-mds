@@ -18,6 +18,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { useToast } from "@/context/ToastContext";
 import { ConfirmModal } from "@/components/ui/ConfirmModal";
 import { UserMenu } from "@/components/ui/UserMenu";
+import { CampusBadge } from "@/components/ui/CampusBadge";
 
 import { Badge } from "@/components/ui/Badge";
 
@@ -247,7 +248,7 @@ export default function UsersManagementPage() {
                   >
                     <td className="px-8 py-6">
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-600 to-slate-700 dark:from-slate-700 dark:to-slate-800 border border-foreground/10 flex items-center justify-center font-black text-sm text-white shadow-lg shrink-0 group-hover:scale-110 group-hover:border-blue-500/50 transition-all duration-500">
+                        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-slate-600 to-slate-700 dark:from-slate-700 dark:to-slate-800 border border-foreground/10 flex items-center justify-center font-black text-sm text-white shadow-lg shrink-0 group-hover:scale-110 group-hover:border-blue-500/50 transition-all duration-500">
                           {user.name[0]}
                         </div>
                         <div className="min-w-0">
@@ -257,9 +258,9 @@ export default function UsersManagementPage() {
                       </div>
                     </td>
                     <td className="px-8 py-6">
-                      <div className="flex flex-col gap-1">
-                        <span className="text-[10px] font-black text-blue-500/80 dark:text-blue-400/80 uppercase tracking-widest group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors">{user.campus}</span>
-                        <span className="text-[9px] font-bold text-muted uppercase">{user.role}</span>
+                      <div className="flex flex-col items-start gap-1">
+                        <CampusBadge campus={user.campus} size="sm" />
+                        <span className="text-[9px] font-bold text-muted uppercase ml-1">{user.role}</span>
                       </div>
                     </td>
                     <td className="px-8 py-6">

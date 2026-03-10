@@ -84,15 +84,15 @@ export const ScoopMenu = ({ onShare, authorName, isOwner }: ScoopMenuProps) => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 4 }}
+            initial={{ opacity: 0, scale: 0.96, y: -4 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 4 }}
+            exit={{ opacity: 0, scale: 0.96, y: -4 }}
             transition={{ duration: 0.15 }}
-            className="absolute right-0 bottom-full mb-2 w-56 glass-card rounded-2xl border-foreground/10 shadow-2xl z-[9999] py-2 overflow-hidden bg-background/95 dark:bg-[#0f172a]/95 backdrop-blur-2xl"
+            className="absolute right-0 top-full mt-2 w-56 glass-card rounded-2xl border-foreground/10 shadow-2xl z-9999 py-2 overflow-hidden bg-background/95 dark:bg-[#0f172a]/95 backdrop-blur-2xl"
           >
-            {items.map((item, i) => (
+            {items.map((item) => (
               <button
-                key={i}
+                key={item.label}
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();

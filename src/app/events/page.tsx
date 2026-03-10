@@ -205,7 +205,7 @@ function EventsPageContent() {
             {filteredEvents.map((event) => (
               <Link
                 key={event.id}
-                href={`/event/${event.id}`}
+                href={`/events/${event.id}`}
                 className="glass-card group rounded-[2.5rem] border border-foreground/10 overflow-hidden hover:scale-[1.02] hover:border-foreground/15 transition-all duration-200 cursor-pointer shadow-2xl block"
               >
                 <div className="relative h-56 overflow-hidden">

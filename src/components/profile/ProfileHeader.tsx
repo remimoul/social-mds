@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import type { User } from "@/types";
 import { RoleBadge } from "@/components/ui/RoleBadge";
+import { CampusBadge } from "@/components/ui/CampusBadge";
 import { BadgeList } from "./BadgeList";
 import { MapPin, Calendar, Link as LinkIcon, Share2, Edit3, Settings } from "lucide-react";
 import Link from "next/link";
@@ -105,15 +106,12 @@ export const ProfileHeader = ({ user }: ProfileHeaderProps) => {
             </div>
 
             <div className="flex flex-wrap justify-center lg:justify-start items-center gap-3 text-[9px] font-black uppercase tracking-widest text-muted">
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-foreground/5 border border-foreground/10 backdrop-blur-2xl">
-                <MapPin size={12} className="text-blue-500" />
-                <span>MDS {user.campus}</span>
-              </div>
-              <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-foreground/5 border border-foreground/10 backdrop-blur-2xl">
+              <CampusBadge campus={user.campus} />
+              <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-foreground/5 border border-foreground/10 backdrop-blur-2xl">
                 <Calendar size={12} className="text-purple-500" />
                 <span>Promo 2026</span>
               </div>
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-600/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 backdrop-blur-2xl">
+              <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-blue-600/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 backdrop-blur-2xl">
                 <LinkIcon size={12} />
                 <a href="#" className="hover:underline">Portfolio</a>
               </div>

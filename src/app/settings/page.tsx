@@ -5,7 +5,6 @@ import {
   Bell,
   Mail,
   MapPin,
-  Palette,
   Save,
   Shield,
   User,
@@ -13,9 +12,6 @@ import {
   WifiOff,
   Camera,
   Check,
-  Moon,
-  Sun,
-  Monitor,
   LogOut,
 } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -63,9 +59,11 @@ export default function SettingsPage() {
       messages: true,
       mentions: true,
     },
-    theme: "system",
-  });
-
+    privacy: {
+      privateProfile: false,
+      onlineStatus: true,
+    },
+    });
   useEffect(() => {
     if (user) {
       setFormData((prev) => ({
@@ -106,7 +104,6 @@ export default function SettingsPage() {
       icon: <Shield size={18} />,
       label: "Confidentialité",
     },
-    { id: "Apparence", icon: <Palette size={18} />, label: "Apparence" },
   ];
 
   return (
@@ -202,7 +199,7 @@ export default function SettingsPage() {
                         type="text"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full glass-input rounded-2xl px-6 py-4 text-sm font-medium text-foreground border border-foreground/10 focus:border-foreground/20"
+                        className="w-full glass-input rounded-full px-8 py-4 text-sm font-medium text-foreground border border-foreground/10 focus:border-foreground/20"
                         placeholder="Ton nom"
                       />
                     </div>
@@ -214,13 +211,13 @@ export default function SettingsPage() {
                         <select
                           value={formData.campus}
                           onChange={(e) => setFormData({ ...formData, campus: e.target.value })}
-                          className="w-full glass-input rounded-2xl px-6 py-4 text-sm font-medium text-foreground border border-foreground/10 focus:border-foreground/20 appearance-none"
+                          className="w-full glass-input rounded-full px-8 py-4 text-sm font-medium text-foreground border border-foreground/10 focus:border-foreground/20 appearance-none"
                         >
                           {CAMPUSES.map((c) => (
                             <option key={c} value={c}>{c}</option>
                           ))}
                         </select>
-                        <MapPin size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
+                        <MapPin size={16} className="absolute right-6 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
                       </div>
                     </div>
                   </div>
@@ -232,7 +229,7 @@ export default function SettingsPage() {
                     <textarea
                       value={formData.bio}
                       onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-                      className="w-full glass-input rounded-[2rem] p-6 min-h-[120px] text-sm font-medium text-foreground resize-none border border-foreground/10 focus:border-foreground/20 placeholder:text-muted"
+                      className="w-full glass-input rounded-[3rem] p-8 min-h-[120px] text-sm font-medium text-foreground resize-none border border-foreground/10 focus:border-foreground/20 placeholder:text-muted"
                       placeholder="Parle-nous de toi..."
                     />
                   </div>
@@ -252,7 +249,7 @@ export default function SettingsPage() {
                       <label className="text-[10px] font-black uppercase tracking-widest text-muted ml-4">
                         Email académique
                       </label>
-                      <div className="glass-card bg-foreground/5 border border-foreground/10 p-4 rounded-2xl flex items-center gap-3 opacity-80">
+                      <div className="glass-card bg-foreground/5 border border-foreground/10 p-4 px-8 rounded-full flex items-center gap-3 opacity-80">
                         <Mail size={18} className="text-muted" />
                         <span className="text-sm font-bold text-foreground">{user?.email}</span>
                       </div>
@@ -261,7 +258,7 @@ export default function SettingsPage() {
                       <label className="text-[10px] font-black uppercase tracking-widest text-muted ml-4">
                         Mot de passe
                       </label>
-                      <div className="glass-card bg-foreground/5 border border-foreground/10 p-4 rounded-2xl flex items-center justify-between gap-3">
+                      <div className="glass-card bg-foreground/5 border border-foreground/10 p-4 px-8 rounded-full flex items-center justify-between gap-3">
                         <span className="text-sm font-bold text-foreground">••••••••••••</span>
                         <button type="button" className="text-[9px] font-black uppercase tracking-widest text-blue-500 dark:text-blue-400 hover:text-blue-600 dark:hover:text-blue-300">Modifier</button>
                       </div>
@@ -269,7 +266,7 @@ export default function SettingsPage() {
                   </div>
                   
                   <div
-                    className={`p-6 rounded-3xl border flex items-center gap-3 ${isMdsWifi ? "bg-green-500/5 border-green-500/10 text-green-500" : "bg-red-500/5 border-red-500/10 text-red-500"}`}
+                    className={`p-4 px-8 rounded-full border flex items-center gap-4 ${isMdsWifi ? "bg-green-500/5 border-green-500/10 text-green-500" : "bg-red-500/5 border-red-500/10 text-red-500"}`}
                   >
                     {isMdsWifi ? <Wifi size={20} /> : <WifiOff size={20} />}
                     <div>
@@ -299,7 +296,7 @@ export default function SettingsPage() {
                     { id: "messages", label: "Messages privés", desc: "Recevoir une notification quand tu reçois un message direct." },
                     { id: "mentions", label: "Mentions & Tags", desc: "Recevoir une notification quand quelqu'un te mentionne dans un scoop." },
                   ].map((item) => (
-                    <div key={item.id} className="flex items-center justify-between p-6 rounded-3xl bg-foreground/5 border border-foreground/10">
+                    <div key={item.id} className="flex items-center justify-between p-6 px-10 rounded-full bg-foreground/5 border border-foreground/10">
                       <div className="space-y-1">
                         <p className="text-sm font-black uppercase tracking-tight text-foreground">{item.label}</p>
                         <p className="text-[10px] font-medium text-muted">{item.desc}</p>
@@ -325,41 +322,51 @@ export default function SettingsPage() {
                 </motion.div>
               )}
 
-              {activeSection === "Apparence" && (
+              {activeSection === "Confidentialité" && (
                 <motion.div
-                  key="apparence"
+                  key="privacy"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="space-y-8"
+                  className="space-y-6"
                 >
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    {[
-                      { id: "light", icon: <Sun size={20} />, label: "Clair" },
-                      { id: "dark", icon: <Moon size={20} />, label: "Sombre" },
-                      { id: "system", icon: <Monitor size={20} />, label: "Système" },
-                    ].map((theme) => (
-                      <button
-                        key={theme.id}
-                        type="button"
-                        onClick={() => setFormData({ ...formData, theme: theme.id })}
-                        className={`flex flex-col items-center gap-4 p-6 rounded-[2rem] border transition-all ${
-                          formData.theme === theme.id
-                            ? "bg-foreground/10 border-blue-500/50 text-foreground shadow-lg dark:shadow-xl shadow-blue-500/10 dark:shadow-blue-500/20"
-                            : "bg-foreground/5 border-foreground/10 text-muted hover:text-foreground hover:bg-foreground/10"
-                        }`}
-                      >
-                        <div className={formData.theme === theme.id ? "text-blue-500 dark:text-blue-400" : "text-current"}>
-                          {theme.icon}
-                        </div>
-                        <span className="text-[10px] font-black uppercase tracking-widest">{theme.label}</span>
-                        {formData.theme === theme.id && (
-                          <div className="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center">
-                            <Check size={12} className="text-white" />
-                          </div>
-                        )}
-                      </button>
-                    ))}
+                  <div className="flex items-center justify-between p-6 px-10 rounded-full bg-foreground/5 border border-foreground/10">
+                    <div className="space-y-1">
+                      <p className="text-sm font-black uppercase tracking-tight text-foreground">Profil Privé</p>
+                      <p className="text-[10px] font-medium text-muted">Seulement tes abonnés pourront voir tes scoops.</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setFormData({
+                        ...formData,
+                        privacy: { ...formData.privacy, privateProfile: !formData.privacy.privateProfile }
+                      })}
+                      className={`w-12 h-6 rounded-full transition-all relative ${formData.privacy.privateProfile ? "bg-blue-600" : "bg-foreground/10"}`}
+                    >
+                      <motion.div
+                        animate={{ x: formData.privacy.privateProfile ? 24 : 4 }}
+                        className="absolute top-1 w-4 h-4 bg-white rounded-full shadow-lg"
+                      />
+                    </button>
+                  </div>
+                  <div className="flex items-center justify-between p-6 px-10 rounded-full bg-foreground/5 border border-foreground/10">
+                    <div className="space-y-1">
+                      <p className="text-sm font-black uppercase tracking-tight text-foreground">Statut en ligne</p>
+                      <p className="text-[10px] font-medium text-muted">Affiche quand tu es actif sur le réseau.</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setFormData({
+                        ...formData,
+                        privacy: { ...formData.privacy, onlineStatus: !formData.privacy.onlineStatus }
+                      })}
+                      className={`w-12 h-6 rounded-full transition-all relative ${formData.privacy.onlineStatus ? "bg-blue-600" : "bg-foreground/10"}`}
+                    >
+                      <motion.div
+                        animate={{ x: formData.privacy.onlineStatus ? 24 : 4 }}
+                        className="absolute top-1 w-4 h-4 bg-white rounded-full shadow-lg"
+                      />
+                    </button>
                   </div>
                 </motion.div>
               )}
@@ -369,9 +376,10 @@ export default function SettingsPage() {
               <button 
                 onClick={handleLogout}
                 type="button"
-                className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-red-500/80 hover:text-red-500 transition-colors"
+                className="group flex items-center gap-3 px-6 py-2.5 rounded-full border border-red-500/20 bg-red-500/5 text-[10px] font-black uppercase tracking-[0.2em] text-red-500/70 hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/40 transition-all duration-300 button-glass shadow-none hover:shadow-[0_0_20px_rgba(239,68,68,0.15)]"
               >
-                <LogOut size={14} /> Se déconnecter
+                <LogOut size={14} className="group-hover:-translate-x-1 transition-transform" /> 
+                Se déconnecter
               </button>
               <Button
                 onClick={handleSave}

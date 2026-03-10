@@ -61,7 +61,7 @@ export const TrendingSidebar = () => {
               onClick={() =>
                 router.push(`/search?q=${encodeURIComponent(topic.topic)}`)
               }
-              className="flex items-center justify-between w-full p-3.5 rounded-2xl border border-transparent hover:border-foreground/10 hover:bg-foreground/[0.04] dark:hover:bg-foreground/[0.03] transition-all duration-300 group text-left"
+              className="flex items-center justify-between w-full p-3.5 rounded-2xl border border-transparent hover:border-white/10 hover:bg-white/[0.03] transition-all duration-300 group text-left button-glass shadow-none hover:shadow-xl hover:shadow-blue-500/5"
             >
               <div className="flex items-center gap-4 min-w-0">
                 <span className="text-[10px] font-black text-muted group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors w-4">

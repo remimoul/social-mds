@@ -20,7 +20,6 @@ import { useToast } from "@/context/ToastContext";
 import { useAuth } from "@/context/AuthContext";
 import { SidebarItem } from "./ui/SidebarItem";
 import { SidebarProfile } from "./ui/SidebarProfile";
-import { ThemeToggle } from "./ThemeToggle";
 import { ConfirmModal } from "./ui/ConfirmModal";
 
 export const AdminSidebar = () => {
@@ -111,9 +110,6 @@ export const AdminSidebar = () => {
       </nav>
 
       <div className="shrink-0 flex flex-col items-center gap-4 w-full px-3 pt-4 pb-6 border-t border-foreground/10">
-        <div className="flex justify-center w-full">
-          <ThemeToggle compact />
-        </div>
         <SidebarProfile
           name="Alain Admin"
           email="alain.a@mds.fr"

@@ -40,11 +40,10 @@ export const PostCard = ({
         variant="danger"
       />
       <motion.div
-        layout
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="glass-card p-6 rounded-[2rem] border border-foreground/10 shadow-lg dark:shadow-xl relative overflow-hidden group"
+        className="glass-card p-6 rounded-[2rem] border border-foreground/10 relative overflow-visible group hover:-translate-y-2"
       >
         <div className="flex justify-between items-start mb-4 relative z-10">
           <StatusBadge status={post.status} />

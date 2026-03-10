@@ -15,6 +15,7 @@ import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useToast } from "@/context/ToastContext";
 import { Badge } from "@/components/ui/Badge";
+import { CampusBadge } from "@/components/ui/CampusBadge";
 
 // --- Types ---
 type FlaggedItem = {
@@ -205,10 +206,10 @@ export default function ModerationPage() {
                             {item.type}
                           </Badge>
                         </div>
-                        <div className="flex items-center gap-2 mt-0.5">
+                        <div className="flex items-center gap-3 mt-1.5">
                           <span className="text-[9px] font-bold text-muted uppercase tracking-widest">{item.role}</span>
                           <span className="text-foreground/20">•</span>
-                          <span className="text-[9px] font-bold text-blue-500/80 dark:text-blue-400/80 uppercase tracking-widest">{item.campus}</span>
+                          <CampusBadge campus={item.campus} size="sm" />
                         </div>
                       </div>
                     </div>
