@@ -7,6 +7,7 @@ com/mds/social/config/SecurityConfig.class
 com/mds/social/dto/TopicStat$TopicStatBuilder.class
 com/mds/social/model/AuthorizedEmail$AuthorizedEmailBuilder.class
 com/mds/social/controller/StatsController.class
+com/mds/social/dto/MessageRequestDTO.class
 com/mds/social/controller/HealthController.class
 com/mds/social/model/Post$PostBuilder.class
 com/mds/social/service/AuthService.class

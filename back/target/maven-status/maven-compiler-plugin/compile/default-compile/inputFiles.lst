@@ -14,6 +14,7 @@
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/dto/AdminStatsResponse.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/dto/AuthResponse.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/dto/MagicLinkRequest.java
+/Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/dto/MessageRequestDTO.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/dto/PostRequestDTO.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/dto/PostResponse.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/dto/TopicStat.java
