@@ -75,10 +75,13 @@ public class ProfileService {
      * @param displayName New display name.
      * @param bio New bio.
      * @param avatarUrl New avatar URL.
+     * @param handle New handle.
+     * @param campus New campus.
+     * @param roleDisplay New display role.
      * @return Updated user.
      */
     @Transactional
-    public User updateProfile(User user, String displayName, String bio, String avatarUrl) {
+    public User updateProfile(User user, String displayName, String bio, String avatarUrl, String handle, String campus, String roleDisplay) {
         if (displayName != null && !displayName.isBlank()) {
             user.setDisplayName(displayName);
         }
@@ -87,6 +90,15 @@ public class ProfileService {
         }
         if (avatarUrl != null) {
             user.setAvatarUrl(avatarUrl);
+        }
+        if (handle != null && !handle.isBlank()) {
+            user.setHandle(handle.startsWith("@") ? handle : "@" + handle);
+        }
+        if (campus != null) {
+            user.setCampus(campus);
+        }
+        if (roleDisplay != null) {
+            user.setRoleDisplay(roleDisplay);
         }
         return userRepository.save(user);
     }

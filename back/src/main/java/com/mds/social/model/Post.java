@@ -22,6 +22,12 @@ public class Post {
     @Column(columnDefinition = "TEXT", nullable = false)
     private String content;
 
+    @Column(name = "image_url")
+    private String imageUrl;
+
+    @Column(name = "channel_id")
+    private String channelId;
+
     @Column(name = "ip_address")
     private String ipAddress;
 
@@ -41,10 +47,12 @@ public class Post {
 
     public Post() {}
 
-    public Post(UUID id, User author, String content, String ipAddress, PostStatus status, Long viewCount) {
+    public Post(UUID id, User author, String content, String imageUrl, String channelId, String ipAddress, PostStatus status, Long viewCount) {
         this.id = id;
         this.author = author;
         this.content = content;
+        this.imageUrl = imageUrl;
+        this.channelId = channelId;
         this.ipAddress = ipAddress;
         this.status = status != null ? status : PostStatus.VISIBLE;
         this.viewCount = viewCount != null ? viewCount : 0L;
@@ -56,6 +64,10 @@ public class Post {
     public void setAuthor(User author) { this.author = author; }
     public String getContent() { return content; }
     public void setContent(String content) { this.content = content; }
+    public String getImageUrl() { return imageUrl; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
+    public String getChannelId() { return channelId; }
+    public void setChannelId(String channelId) { this.channelId = channelId; }
     public String getIpAddress() { return ipAddress; }
     public void setIpAddress(String ipAddress) { this.ipAddress = ipAddress; }
     public PostStatus getStatus() { return status; }
@@ -73,6 +85,8 @@ public class Post {
         private UUID id;
         private User author;
         private String content;
+        private String imageUrl;
+        private String channelId;
         private String ipAddress;
         private PostStatus status = PostStatus.VISIBLE;
         private Long viewCount = 0L;
@@ -80,12 +94,14 @@ public class Post {
         public PostBuilder id(UUID id) { this.id = id; return this; }
         public PostBuilder author(User author) { this.author = author; return this; }
         public PostBuilder content(String content) { this.content = content; return this; }
+        public PostBuilder imageUrl(String imageUrl) { this.imageUrl = imageUrl; return this; }
+        public PostBuilder channelId(String channelId) { this.channelId = channelId; return this; }
         public PostBuilder ipAddress(String ipAddress) { this.ipAddress = ipAddress; return this; }
         public PostBuilder status(PostStatus status) { this.status = status; return this; }
         public PostBuilder viewCount(Long viewCount) { this.viewCount = viewCount; return this; }
 
         public Post build() {
-            return new Post(id, author, content, ipAddress, status, viewCount);
+            return new Post(id, author, content, imageUrl, channelId, ipAddress, status, viewCount);
         }
     }
 }

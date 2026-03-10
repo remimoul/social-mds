@@ -1,5 +1,6 @@
 package com.mds.social.service;
 
+import com.mds.social.dto.PostRequestDTO;
 import com.mds.social.model.Post;
 import com.mds.social.model.PostStatus;
 import com.mds.social.model.Role;
@@ -29,12 +30,12 @@ public class PostService {
     /**
      * Creates a new post with role-based and location-based restrictions.
      * @param user The user creating the post.
-     * @param content The content of the post.
+     * @param requestDto The post data (content, image, channel).
      * @param ipAddress The source IP address.
      * @return The created post or exception if unauthorized.
      */
     @Transactional
-    public Post createPost(User user, String content, String ipAddress) {
+    public Post createPost(User user, PostRequestDTO requestDto, String ipAddress) {
         // Issue #4: Students (SIMPLE) can only post from school WiFi
         if (user.getRole() == Role.SIMPLE) {
             if (ipAddress == null || !ipAddress.startsWith(mdsWifiIpPrefix)) {
@@ -44,13 +45,15 @@ public class PostService {
 
         // Issue #5: Modération IA (Content filtering)
         PostStatus status = PostStatus.VISIBLE;
-        if (!moderationService.isSafeContent(content)) {
+        if (!moderationService.isSafeContent(requestDto.getContent())) {
             status = PostStatus.PENDING_MODERATION;
         }
-        
+
         Post post = Post.builder()
                 .author(user)
-                .content(content)
+                .content(requestDto.getContent())
+                .imageUrl(requestDto.getImageUrl())
+                .channelId(requestDto.getChannelId())
                 .ipAddress(ipAddress)
                 .status(status)
                 .build();

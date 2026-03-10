@@ -1,12 +1,23 @@
 package com.mds.social.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.Map;
 
+@Schema(description = "Réponse contenant les statistiques globales de la plateforme pour les administrateurs")
 public class AdminStatsResponse {
+    @Schema(description = "Nombre total de scoops publiés", example = "1250")
     private long totalPosts;
+    
+    @Schema(description = "Nombre d'utilisateurs actifs", example = "450")
     private long activeUsers;
+    
+    @Schema(description = "Ratio de contenu signalé (0.0 à 1.0)", example = "0.05")
     private double flaggedRatio;
+    
+    @Schema(description = "Taux d'engagement moyen", example = "0.12")
     private double engagementRate;
+    
+    @Schema(description = "Répartition de l'activité par campus")
     private Map<String, Integer> activityByCampus;
 
     public AdminStatsResponse() {}
