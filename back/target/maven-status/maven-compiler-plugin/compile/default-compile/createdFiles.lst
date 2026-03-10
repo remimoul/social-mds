@@ -6,6 +6,7 @@ com/mds/social/dto/UpdateUserRequest.class
 com/mds/social/config/SecurityConfig.class
 com/mds/social/dto/TopicStat$TopicStatBuilder.class
 com/mds/social/model/AuthorizedEmail$AuthorizedEmailBuilder.class
+com/mds/social/dto/events/PostCreatedEvent.class
 com/mds/social/controller/StatsController.class
 com/mds/social/dto/MessageRequestDTO.class
 com/mds/social/controller/HealthController.class
@@ -14,8 +15,10 @@ com/mds/social/service/AuthService.class
 com/mds/social/config/OpenApiConfig.class
 com/mds/social/config/WebSocketConfig.class
 com/mds/social/model/Role.class
+com/mds/social/service/kafka/PostEventProducer.class
 com/mds/social/repository/UserRepository.class
 com/mds/social/service/StatsService.class
+com/mds/social/service/kafka/ModerationConsumer.class
 com/mds/social/model/Conversation$ConversationBuilder.class
 com/mds/social/dto/TopicStat$Trend.class
 com/mds/social/model/BannedWord$BannedWordBuilder.class
@@ -23,6 +26,7 @@ com/mds/social/dto/PostResponse$PostResponseBuilder.class
 com/mds/social/dto/AuthResponse.class
 com/mds/social/controller/AuthController.class
 com/mds/social/model/User.class
+com/mds/social/service/kafka/StatsConsumer.class
 com/mds/social/SocialMdsApplication.class
 com/mds/social/controller/UserController.class
 com/mds/social/service/MailingListService.class

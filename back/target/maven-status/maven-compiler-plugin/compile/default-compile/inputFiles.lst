@@ -19,6 +19,7 @@
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/dto/PostResponse.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/dto/TopicStat.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/dto/UpdateUserRequest.java
+/Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/dto/events/PostCreatedEvent.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/model/AuthToken.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/model/AuthorizedEmail.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/model/Badge.java
@@ -49,3 +50,6 @@
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/service/ProfileService.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/service/StatsService.java
 /Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/service/UserService.java
+/Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/service/kafka/ModerationConsumer.java
+/Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/service/kafka/PostEventProducer.java
+/Users/remimoul/Developer/social-mds/back/src/main/java/com/mds/social/service/kafka/StatsConsumer.java

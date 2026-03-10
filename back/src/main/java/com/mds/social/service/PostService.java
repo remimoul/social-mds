@@ -1,11 +1,13 @@
 package com.mds.social.service;
 
 import com.mds.social.dto.PostRequestDTO;
+import com.mds.social.dto.events.PostCreatedEvent;
 import com.mds.social.model.Post;
 import com.mds.social.model.PostStatus;
 import com.mds.social.model.Role;
 import com.mds.social.model.User;
 import com.mds.social.repository.PostRepository;
+import com.mds.social.service.kafka.PostEventProducer;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,22 +19,23 @@ import java.util.UUID;
 public class PostService {
 
     private final PostRepository postRepository;
-    private final ModerationService moderationService;
+    private final PostEventProducer postEventProducer;
 
     @Value("${mds.wifi.ip.prefix:10.0.}")
     private String mdsWifiIpPrefix;
 
-    public PostService(PostRepository postRepository, ModerationService moderationService) {
+    public PostService(PostRepository postRepository, PostEventProducer postEventProducer) {
         this.postRepository = postRepository;
-        this.moderationService = moderationService;
+        this.postEventProducer = postEventProducer;
     }
 
     /**
      * Creates a new post with role-based and location-based restrictions.
+     * The post is initially saved as PENDING_MODERATION and an event is sent to Kafka.
      * @param user The user creating the post.
      * @param requestDto The post data (content, image, channel).
      * @param ipAddress The source IP address.
-     * @return The created post or exception if unauthorized.
+     * @return The created post.
      */
     @Transactional
     public Post createPost(User user, PostRequestDTO requestDto, String ipAddress) {
@@ -43,22 +46,29 @@ public class PostService {
             }
         }
 
-        // Issue #5: Modération IA (Content filtering)
-        PostStatus status = PostStatus.VISIBLE;
-        if (!moderationService.isSafeContent(requestDto.getContent())) {
-            status = PostStatus.PENDING_MODERATION;
-        }
-
+        // All posts start as PENDING_MODERATION in this async flow
         Post post = Post.builder()
                 .author(user)
                 .content(requestDto.getContent())
                 .imageUrl(requestDto.getImageUrl())
                 .channelId(requestDto.getChannelId())
                 .ipAddress(ipAddress)
-                .status(status)
+                .status(PostStatus.PENDING_MODERATION)
                 .build();
 
-        return postRepository.save(post);
+        Post savedPost = postRepository.save(post);
+
+        // Publish event to Kafka for async processing (moderation, stats, etc.)
+        PostCreatedEvent event = new PostCreatedEvent(
+                savedPost.getId(),
+                user.getId(),
+                savedPost.getContent(),
+                savedPost.getImageUrl(),
+                savedPost.getChannelId()
+        );
+        postEventProducer.publishPostCreated(event);
+
+        return savedPost;
     }
 
     /**
