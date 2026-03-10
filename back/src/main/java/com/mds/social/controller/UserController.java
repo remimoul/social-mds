@@ -37,8 +37,7 @@ public class UserController {
     @Operation(summary = "Mon profil", description = "Retourne les informations complètes de l'utilisateur actuellement connecté.")
     @ApiResponse(responseCode = "200", description = "Utilisateur récupéré", content = @Content(schema = @Schema(implementation = User.class)))
     @ApiResponse(responseCode = "401", description = "Non authentifié")
-    public ResponseEntity<User> getMe(@AuthenticationPrincipal Jwt jwt) {
-        String email = jwt.getClaimAsString("email");
+    public ResponseEntity<User> getMe(@AuthenticationPrincipal String email) {
         return userRepository.findByEmail(email)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
@@ -59,9 +58,8 @@ public class UserController {
     )
     @ApiResponse(responseCode = "200", description = "Profil mis à jour", content = @Content(schema = @Schema(implementation = User.class)))
     @ApiResponse(responseCode = "401", description = "Non authentifié")
-    public ResponseEntity<User> updateMe(@AuthenticationPrincipal Jwt jwt,
+    public ResponseEntity<User> updateMe(@AuthenticationPrincipal String email,
                                        @RequestBody UpdateUserRequest request) {
-        String email = jwt.getClaimAsString("email");
         Optional<User> userOptional = userRepository.findByEmail(email);
 
         if (userOptional.isEmpty()) {

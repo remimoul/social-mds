@@ -6,6 +6,7 @@ import com.mds.social.model.User;
 import com.mds.social.service.PostService;
 import com.mds.social.service.UserService;
 import com.mds.social.repository.PostRepository;
+import com.mds.social.repository.UserRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -17,7 +18,6 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -32,11 +32,13 @@ public class PostController {
     private final PostService postService;
     private final UserService userService;
     private final PostRepository postRepository;
+    private final UserRepository userRepository;
 
-    public PostController(PostService postService, UserService userService, PostRepository postRepository) {
+    public PostController(PostService postService, UserService userService, PostRepository postRepository, UserRepository userRepository) {
         this.postService = postService;
         this.userService = userService;
         this.postRepository = postRepository;
+        this.userRepository = userRepository;
     }
 
     /**
@@ -71,12 +73,10 @@ public class PostController {
     @ApiResponse(responseCode = "201", description = "Scoop créé avec succès", content = @Content(schema = @Schema(implementation = Post.class)))
     @ApiResponse(responseCode = "403", description = "Accès refusé (non authentifié ou hors WiFi école)")
     public ResponseEntity<Post> createPost(@Valid @RequestBody PostRequestDTO requestDto,
-                                         @AuthenticationPrincipal Jwt jwt,
+                                         @AuthenticationPrincipal String email,
                                          HttpServletRequest request) {
-        String email = jwt.getClaimAsString("email");
-        String name = jwt.getClaimAsString("name");
 
-        Optional<User> user = userService.getOrCreateUser(email, name);
+        Optional<User> user = userRepository.findByEmail(email);
         if (user.isEmpty()) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }

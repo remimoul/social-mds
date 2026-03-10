@@ -14,7 +14,6 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -40,8 +39,7 @@ public class ChatRestController {
     @Operation(summary = "Lister les conversations", description = "Retourne toutes les conversations de l'utilisateur connecté.")
     @ApiResponse(responseCode = "200", description = "Liste des conversations récupérée", 
                 content = @Content(array = @ArraySchema(schema = @Schema(implementation = Conversation.class))))
-    public ResponseEntity<List<Conversation>> getConversations(@AuthenticationPrincipal Jwt jwt) {
-        String email = jwt.getClaimAsString("email");
+    public ResponseEntity<List<Conversation>> getConversations(@AuthenticationPrincipal String email) {
         return userRepository.findByEmail(email)
                 .map(user -> ResponseEntity.ok(messageService.getUserConversations(user.getId())))
                 .orElse(ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
@@ -65,8 +63,7 @@ public class ChatRestController {
     @Operation(summary = "Démarrer une conversation", description = "Crée ou récupère une conversation directe avec un autre utilisateur.")
     @ApiResponse(responseCode = "200", description = "Conversation prête", content = @Content(schema = @Schema(implementation = Conversation.class)))
     public ResponseEntity<Conversation> startDirectConversation(@PathVariable UUID userId,
-                                                              @AuthenticationPrincipal Jwt jwt) {
-        String email = jwt.getClaimAsString("email");
+                                                              @AuthenticationPrincipal String email) {
         User currentUser = userRepository.findByEmail(email)
                 .orElseThrow(() -> new IllegalStateException("Current user not found"));
         
