@@ -5,6 +5,8 @@ draft: false
 weight: 5
 ---
 
+# Variables d'Environnement - Backend MyDigitalScoop
+
 Ce document liste les variables d'environnement configurées dans le fichier `application.properties` du backend.
 
 ## 📋 Table des Matières
@@ -19,22 +21,22 @@ Ce document liste les variables d'environnement configurées dans le fichier `ap
 
 ## Database Configuration
 
-Le backend utilise les propriétés Spring Boot standard pour la connexion PostgreSQL.
+Le backend utilise les propriétés Spring Boot standard pour la connexion PostgreSQL. Ces valeurs peuvent être surchargées par des variables d'environnement.
 
-| Variable (Env) | Propriété Spring             | Description                    | Valeur par défaut                       |
-| :------------- | :--------------------------- | :----------------------------- | :-------------------------------------- |
-| -              | `spring.datasource.url`      | URL JDBC de la base de données | `jdbc:postgresql://...neon.tech/neondb` |
-| -              | `spring.datasource.username` | Utilisateur de la base         | `neondb_owner`                          |
-| -              | `spring.datasource.password` | Mot de passe de la base        | `npg_4jwz...`                           |
+| Propriété Spring | Variable d'Environnement | Description | Valeur par défaut |
+| :--- | :--- | :--- | :--- |
+| `spring.datasource.url` | `SPRING_DATASOURCE_URL` | URL JDBC de la base de données | `jdbc:postgresql://localhost:5432/social_db` |
+| `spring.datasource.username` | `SPRING_DATASOURCE_USERNAME` | Utilisateur de la base | `social_user` |
+| `spring.datasource.password` | `SPRING_DATASOURCE_PASSWORD` | Mot de passe de la base | `social_password` |
 
 ---
 
 ## Application & Server
 
-| Variable (Env) | Propriété Spring          | Description                    | Valeur par défaut       |
-| :------------- | :------------------------ | :----------------------------- | :---------------------- |
-| -              | `server.port`             | Port d'écoute du serveur       | `8080`                  |
-| `BASE_URL`     | `mds.magic-link.base-url` | URL du frontend pour les liens | `http://localhost:3000` |
+| Propriété Spring | Variable d'Environnement | Description | Valeur par défaut |
+| :--- | :--- | :--- | :--- |
+| `server.port` | - | Port d'écoute du serveur | `8080` |
+| `mds.magic-link.base-url` | `BASE_URL` | URL du frontend pour les liens | `http://localhost:3000` |
 
 ---
 
@@ -42,22 +44,22 @@ Le backend utilise les propriétés Spring Boot standard pour la connexion Postg
 
 MyDigitalScoop supporte à la fois une validation JWT via un serveur externe et une génération locale.
 
-| Variable (Env) | Propriété Spring                                       | Description                          | Valeur par défaut                 |
-| :------------- | :----------------------------------------------------- | :----------------------------------- | :-------------------------------- |
-| -              | `app.jwt.secret`                                       | Clé secrète pour la signature locale | `votre_secret_tres_long_...`      |
-| -              | `app.jwt.expiration`                                   | Durée de validité du token (ms)      | `86400000` (24h)                  |
-| -              | `spring.security.oauth2.resourceserver.jwt.issuer-uri` | Émetteur pour validation externe     | `https://auth.mydigitalscoop.com` |
+| Propriété Spring | Variable d'Environnement | Description | Valeur par défaut |
+| :--- | :--- | :--- | :--- |
+| `app.jwt.secret` | - | Clé secrète pour la signature locale | `votre_secret_tres_long_...` |
+| `app.jwt.expiration` | - | Durée de validité du token (ms) | `86400000` (24h) |
+| `spring.security.oauth2.resourceserver.jwt.issuer-uri` | - | Émetteur pour validation externe | `https://auth.mydigitalscoop.com` |
 
 ---
 
 ## Mail Configuration (SMTP)
 
-| Variable (Env)  | Propriété Spring       | Description                 | Valeur par défaut      |
-| :-------------- | :--------------------- | :-------------------------- | :--------------------- |
-| `MAIL_USERNAME` | `spring.mail.username` | Login du compte SMTP        | `your-email@gmail.com` |
-| `MAIL_PASSWORD` | `spring.mail.password` | Mot de passe / App Password | `your-app-password`    |
-| -               | `spring.mail.host`     | Serveur hôte SMTP           | `smtp.gmail.com`       |
-| -               | `spring.mail.port`     | Port SMTP                   | `587`                  |
+| Propriété Spring | Variable d'Environnement | Description | Valeur par défaut |
+| :--- | :--- | :--- | :--- |
+| `spring.mail.username` | `MAIL_USERNAME` | Login du compte SMTP | `your-email@gmail.com` |
+| `spring.mail.password` | `MAIL_PASSWORD` | Mot de passe / App Password | `your-app-password` |
+| `spring.mail.host` | - | Serveur hôte SMTP | `smtp.gmail.com` |
+| `spring.mail.port` | - | Port SMTP | `587` |
 
 ---
 
@@ -65,11 +67,11 @@ MyDigitalScoop supporte à la fois une validation JWT via un serveur externe et 
 
 ### Domaines & Réseau
 
-| Variable (Env)           | Propriété Spring           | Description                     | Valeur par défaut              |
-| :----------------------- | :------------------------- | :------------------------------ | :----------------------------- |
-| `MDS_AUTHORIZED_DOMAINS` | `app.auth.allowed-domains` | Domaines emails autorisés       | `my-digital-school.org,mds.fr` |
-| `MDS_WIFI_IP_RANGES`     | `app.mds.wifi.ips`         | Liste blanche d'IPs (WiFi)      | `127.0.0.1, ::1, 192.168.1.1`  |
-| -                        | `mds.wifi.ip.prefix`       | Préfixe IP pour le réseau école | `10.0.`                        |
+| Propriété Spring | Variable d'Environnement | Description | Valeur par défaut |
+| :--- | :--- | :--- | :--- |
+| `app.auth.allowed-domains` | `MDS_AUTHORIZED_DOMAINS` | Domaines emails autorisés | `my-digital-school.org,mds.fr` |
+| `app.mds.wifi.ips` | `MDS_WIFI_IP_RANGES` | Liste blanche d'IPs (WiFi) | `127.0.0.1, ::1, 192.168.1.1` |
+| `mds.wifi.ip.prefix` | - | Préfixe IP pour le réseau école | `10.0.` |
 
 ---
 
@@ -78,5 +80,5 @@ MyDigitalScoop supporte à la fois une validation JWT via un serveur externe et 
 ⚠️ **Attention** : Les valeurs par défaut présentes dans `application.properties` sont destinées au développement. Pour un déploiement en production, vous **devez** surcharger les variables suivantes via votre environnement :
 
 1. `MAIL_PASSWORD` : Utilisez un token d'application.
-2. `app.jwt.secret` : Utilisez une chaîne aléatoire complexe.
-3. `spring.datasource.password` : Ne jamais laisser le mot de passe Neon en clair dans le repo.
+2. `SPRING_DATASOURCE_PASSWORD` : Ne jamais laisser le mot de passe en clair dans le repo.
+3. `SPRING_DATASOURCE_URL` : URL pointant vers votre instance de production (Neon, etc.).
