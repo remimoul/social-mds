@@ -28,46 +28,53 @@ export const SidebarProfile = ({
   variant = "default",
 }: SidebarProfileProps) => {
   const containerStyles = cn(
-    "flex items-center gap-3 min-h-[44px] w-full rounded-full transition-all px-3 group/profile",
-    variant === "admin" ? "hover:bg-red-500/10" : "hover:bg-white/5",
-    isExpanded ? "justify-start" : "justify-center",
+    "flex items-center gap-3 min-h-[56px] w-full rounded-2xl transition-all px-3 group/profile relative overflow-hidden",
+    variant === "admin" 
+      ? "hover:bg-red-500/10 border border-transparent hover:border-red-500/20" 
+      : type === "VIP" 
+        ? "hover:bg-amber-500/5 border border-transparent hover:border-amber-500/20" 
+        : "hover:bg-white/5 border border-transparent hover:border-white/10",
+    !isExpanded && "justify-center px-0",
   );
 
   const avatarStyles = cn(
-    "w-10 h-10 rounded-full flex items-center justify-center font-black text-white shadow-lg shrink-0 border border-white/10 group-hover/profile:scale-110 transition-transform",
+    "w-10 h-10 rounded-xl flex items-center justify-center font-black text-white shadow-xl shrink-0 border-2 transition-all duration-500 group-hover/profile:scale-110 group-hover/profile:rotate-3",
     variant === "admin"
-      ? "bg-red-500/20 text-red-500 border-red-500/10"
-      : "bg-gradient-to-tr from-blue-500 to-purple-600",
+      ? "bg-gradient-to-br from-red-500 to-red-700 border-red-400/50 shadow-red-500/20"
+      : type === "VIP"
+        ? "bg-gradient-to-br from-amber-400 via-amber-500 to-orange-600 border-amber-300/60 shadow-amber-500/30"
+        : "bg-gradient-to-br from-slate-700 to-slate-900 border-white/10 shadow-black/40",
   );
 
   return (
     <div className={containerStyles}>
-      <div className={avatarStyles}>{avatar}</div>
+      <div className={avatarStyles}>
+        <span className="drop-shadow-md">{avatar}</span>
+      </div>
       {isExpanded && (
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          initial={{ opacity: 0, x: -10 }}
+          animate={{ opacity: 1, x: 0 }}
           className="flex flex-col overflow-hidden min-w-0 flex-1"
         >
           <div className="flex items-center gap-2">
             <p
               className={cn(
-                "text-[11px] font-black uppercase tracking-tighter truncate",
-                variant === "admin" ? "text-white" : "text-white",
+                "text-[11px] font-black uppercase tracking-wider truncate",
+                variant === "admin" ? "text-red-400"
+                  : type === "VIP" ? "text-amber-400"
+                  : "text-foreground",
               )}
             >
-              {name.split(' ')[0]}
+              {name}
             </p>
-            <RoleBadge
-              role={type}
-              showIcon={false}
-              className={cn(
-                "px-1 py-0 scale-75 origin-left shrink-0",
-                variant === "admin" && "border-red-500/20 text-red-500",
-              )}
-            />
           </div>
-          <p className="text-[9px] font-bold text-white/30 truncate">{email}</p>
+          <p className={cn(
+            "text-[9px] font-bold truncate opacity-50",
+            variant === "admin" ? "text-red-200"
+              : type === "VIP" ? "text-amber-200"
+              : "text-blue-200"
+          )}>{email}</p>
         </motion.div>
       )}
     </div>

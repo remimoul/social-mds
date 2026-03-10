@@ -22,7 +22,7 @@ services:
 
   # Backend Service (Java Spring Boot)
   backend:
-    image: ${DOCKERHUB_USERNAME:-remimoul}/social-mds-backend:latest
+    image: remimoul/social-mds-backend:latest
     container_name: social-mds-backend
     restart: always
     depends_on:
@@ -30,16 +30,27 @@ services:
         condition: service_healthy
     environment:
       # Database Connection
-      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-social_mds}
-      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-social_user}
-      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-social_password}
+      DATABASE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-social_mds}
+      DATABASE_USER: ${POSTGRES_USER:-social_user}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-social_password}
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
       
-      # Security (Overwrite with your actual values)
-      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: ${JWT_ISSUER_URI:-https://auth.mydigitalscoop.com}
-      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: ${JWT_JWK_SET_URI:-https://auth.mydigitalscoop.com/.well-known/jwks.json}
+      # Frontend URL
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
       
-      # Application specific
+      # Mail Configuration
+      MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-your-email@gmail.com}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-your-app-password}
+      
+      # Security
+      JWT_ISSUER: ${JWT_ISSUER:-https://auth.mydigitalscoop.com}
+      JWT_JWK_SET_URI: ${JWT_JWK_SET_URI:-https://auth.mydigitalscoop.com/.well-known/jwks.json}
+      
+      # MDS Specific
+      MDS_AUTHORIZED_DOMAINS: ${MDS_AUTHORIZED_DOMAINS:-my-digital-school.org,mds.fr}
+      MDS_WIFI_IP_RANGES: ${MDS_WIFI_IP_RANGES:-127.0.0.1,0:0:0:0:0:0:0:1,192.168.1.1}
       MDS_WIFI_IP_PREFIX: ${MDS_WIFI_IP_PREFIX:-10.0.}
     ports:
       - "8080:8080"
@@ -55,14 +66,14 @@ services:
 
   # Frontend Service (Next.js)
   frontend:
-    image: ${DOCKERHUB_USERNAME:-remimoul}/social-mds-frontend:latest
+    image: remimoul/social-mds-frontend:latest
     container_name: social-mds-frontend
     restart: always
     depends_on:
       - backend
     environment:
       # API URL (Client side)
-      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8080}
+      JAVA_BACK_API_URL: ${JAVA_BACK_API_URL:-http://localhost:8080}
       # API URL (Server side for SSR)
       BACKEND_URL: http://backend:8080
     ports:

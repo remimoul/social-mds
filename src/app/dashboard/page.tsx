@@ -65,11 +65,11 @@ export default function DashboardPage() {
         title="Gestion des scoops"
         subtitle="Mon Espace Personnel"
         action={
-          <div className="glass-card px-6 py-3 rounded-2xl border-white/10 bg-white/5 flex items-center gap-4 shadow-xl">
+          <div className="glass-card px-6 py-3 rounded-2xl border border-white/10 flex items-center gap-4 hover:scale-105">
             <Sparkles size={14} className="text-amber-500" />
             <div>
-              <p className="text-xl font-black leading-none">{posts.length}</p>
-              <p className="text-[8px] font-bold text-white/20 uppercase tracking-widest">
+              <p className="text-xl font-black leading-none text-foreground">{posts.length}</p>
+              <p className="text-[8px] font-bold text-muted uppercase tracking-widest">
                 Scoops publiés
               </p>
             </div>
@@ -79,7 +79,7 @@ export default function DashboardPage() {
 
       <div className="px-6 py-10">
         {isLoading ? (
-          <div className="flex flex-col items-center justify-center py-24 gap-4 opacity-20">
+          <div className="flex flex-col items-center justify-center py-24 gap-4 text-muted">
             <Loader2 className="animate-spin" size={32} />
             <p className="text-[10px] font-black uppercase tracking-[0.4em]">
               Chargement...
@@ -103,7 +103,7 @@ export default function DashboardPage() {
           </div>
         )}
 
-        <footer className="mt-24 py-12 border-t border-white/5 text-center opacity-20">
+        <footer className="mt-24 py-12 border-t border-foreground/10 text-center text-muted">
           <p className="text-[9px] font-black uppercase tracking-[0.5em]">
             Fin de votre journal personnel
           </p>

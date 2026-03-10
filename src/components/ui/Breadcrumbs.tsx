@@ -19,7 +19,7 @@ export const Breadcrumbs = () => {
     if (prevSegment === "channel") {
       return MOCK_CHANNELS.find((c) => c.id === segment)?.name || "Canal";
     }
-    if (prevSegment === "event") {
+    if (prevSegment === "events") {
       return MOCK_EVENTS.find((e) => e.id === segment)?.title || "Événement";
     }
     if (prevSegment === "scoop") {
@@ -47,10 +47,10 @@ export const Breadcrumbs = () => {
   };
 
   return (
-    <nav className="flex items-center gap-3 text-[11px] font-black uppercase tracking-[0.2em] text-white/30 mb-8 px-2">
+    <nav className="flex items-center gap-3 text-[11px] font-black uppercase tracking-[0.2em] text-muted mb-8 px-2">
       <Link
         href="/feed"
-        className="hover:text-blue-400 transition-colors flex items-center gap-2"
+        className="hover:text-blue-500 transition-colors flex items-center gap-2"
       >
         <Home size={14} />
       </Link>
@@ -60,27 +60,27 @@ export const Breadcrumbs = () => {
         const isLast = i === segments.length - 1;
         const label = getLabel(segment, i);
 
-        // Skip "channel", "event", "scoop" parents if they are followed by an ID
+        // Skip "channel", "events", "scoop" parents if they are followed by an ID
         if (
-          ["channel", "event", "scoop"].includes(segment) &&
+          ["channel", "events", "scoop"].includes(segment) &&
           segments[i + 1]
         ) {
           return (
             <div key={href} className="flex items-center gap-3">
-              <ChevronRight size={12} className="text-white/10" />
+              <ChevronRight size={12} className="text-muted" />
               <Link
                 href={
                   segment === "channel"
                     ? "/channels"
-                    : segment === "event"
+                    : segment === "events"
                       ? "/events"
                       : "/feed"
                 }
-                className="hover:text-white transition-colors"
+                className="hover:text-foreground transition-colors"
               >
                 {segment === "channel"
                   ? "Canaux"
-                  : segment === "event"
+                  : segment === "events"
                     ? "Événements"
                     : "Hub"}
               </Link>
@@ -90,13 +90,13 @@ export const Breadcrumbs = () => {
 
         return (
           <div key={href} className="flex items-center gap-3">
-            <ChevronRight size={12} className="text-white/10" />
+            <ChevronRight size={12} className="text-muted" />
             {isLast ? (
-              <span className="text-white/80 truncate max-w-[200px]">
+              <span className="text-foreground truncate max-w-[200px]">
                 {label}
               </span>
             ) : (
-              <Link href={href} className="hover:text-white transition-colors">
+              <Link href={href} className="hover:text-foreground transition-colors">
                 {label}
               </Link>
             )}

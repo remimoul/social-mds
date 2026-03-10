@@ -15,6 +15,7 @@ import { MainLayout } from "@/components/layouts/MainLayout";
 import { ScoopCard } from "@/components/ScoopCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ScoopSkeleton, UserSkeleton } from "@/components/ui/Skeleton";
+import { CampusBadge } from "@/components/ui/CampusBadge";
 import { INITIAL_SCOOPS, MOCK_USERS } from "@/lib/mockData";
 import type { Scoop } from "@/types";
 
@@ -187,13 +188,7 @@ const SearchContent = () => {
                               <span className="text-[10px] text-white/10">
                                 •
                               </span>
-                              <div className="flex items-center gap-1 text-[9px] font-bold text-white/30">
-                                <MapPin
-                                  size={10}
-                                  className="text-blue-500/50"
-                                />{" "}
-                                {user.campus}
-                              </div>
+                              <CampusBadge campus={user.campus} size="sm" />
                             </div>
                           </div>
                         </div>

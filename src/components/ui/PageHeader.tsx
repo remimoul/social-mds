@@ -13,6 +13,10 @@ interface PageHeaderProps {
   action?: React.ReactNode;
   sticky?: boolean;
   className?: string;
+  /** Optional extra classes for the title (e.g. gradient, size) */
+  titleClassName?: string;
+  /** Optional extra classes for the subtitle */
+  subtitleClassName?: string;
   children?: React.ReactNode;
 }
 
@@ -24,6 +28,8 @@ export const PageHeader = ({
   action,
   sticky = true,
   className,
+  titleClassName,
+  subtitleClassName,
   children,
 }: PageHeaderProps) => {
   const router = useRouter();
@@ -31,7 +37,7 @@ export const PageHeader = ({
   return (
     <header
       className={cn(
-        "z-40 bg-[#020617]/80 backdrop-blur-xl border-b border-white/5",
+        "z-40 bg-background/80 backdrop-blur-xl border-b border-foreground/5",
         sticky && "sticky top-0",
         className,
       )}
@@ -45,17 +51,17 @@ export const PageHeader = ({
                 type="button"
                 onClick={() => router.back()}
                 aria-label="Retour à la page précédente"
-                className="w-10 h-10 rounded-full glass-card border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:bg-white/5 transition-all shrink-0"
+                className="w-10 h-10 rounded-full glass-card border-foreground/10 flex items-center justify-center text-muted hover:text-foreground hover:bg-foreground/5 transition-all shrink-0"
               >
                 <ChevronLeft size={20} />
               </button>
             )}
             <div>
-              <h1 className="text-xl font-black tracking-tight uppercase">
+              <h1 className={cn("text-xl font-black tracking-tight uppercase text-foreground", titleClassName)}>
                 {title}
               </h1>
               {subtitle && (
-                <p className="text-[10px] font-bold text-white/20 uppercase tracking-[0.2em]">
+                <p className={cn("text-[10px] font-bold text-muted uppercase tracking-[0.2em]", subtitleClassName)}>
                   {subtitle}
                 </p>
               )}

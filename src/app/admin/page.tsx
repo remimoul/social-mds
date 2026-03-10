@@ -23,8 +23,10 @@ export default function AdminPage() {
         title="Dashboard"
         subtitle="Analytics"
         showBackButton={false}
+        titleClassName="text-3xl lg:text-4xl"
+        subtitleClassName="text-xs lg:text-sm tracking-[0.3em]"
         action={
-          <div className="flex items-center gap-2 p-1.5 rounded-full glass-card border-white/5 bg-white/5 max-w-fit">
+          <div className="flex items-center gap-2 p-1.5 rounded-full glass-card border border-foreground/10 bg-foreground/5 max-w-fit">
             {ranges.map((range) => (
               <button
                 key={range.id}
@@ -32,8 +34,8 @@ export default function AdminPage() {
                 onClick={() => setTimeRange(range.id)}
                 className={`px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${
                   timeRange === range.id
-                    ? "bg-white text-black shadow-xl scale-105"
-                    : "text-white/30 hover:text-white"
+                    ? "bg-foreground text-background shadow-lg dark:shadow-xl scale-105"
+                    : "text-muted hover:text-foreground hover:bg-foreground/5"
                 }`}
               >
                 {range.label}

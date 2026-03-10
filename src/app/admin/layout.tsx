@@ -16,7 +16,7 @@ export default function AdminLayout({
     <BaseLayout
       sidebar={<AdminSidebar />}
       maxWidth="max-w-none"
-      contentClassName="lg:pl-40 px-6 lg:pr-12 pb-20 pt-24"
+      contentClassName="lg:ml-[var(--sidebar-collapsed-width)] px-6 lg:px-12 pb-20 pt-24 transition-all duration-500"
       glowColors={{
         top: "bg-blue-950/20",
         bottom: "bg-indigo-950/20",
@@ -25,7 +25,7 @@ export default function AdminLayout({
       {/* Floating Mobile Burger Button for Admin */}
       <button
         onClick={toggleMobileMenu}
-        className="lg:hidden fixed top-6 left-6 z-[60] w-12 h-12 rounded-2xl glass-card border-white/10 bg-white/5 flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-all shadow-2xl"
+        className="lg:hidden fixed top-6 left-6 z-[60] w-12 h-12 rounded-2xl glass-card border border-foreground/10 bg-foreground/5 flex items-center justify-center text-muted hover:text-foreground hover:bg-foreground/10 transition-all shadow-lg dark:shadow-xl"
         aria-label="Menu Admin"
       >
         <Menu size={24} />

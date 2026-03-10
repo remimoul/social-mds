@@ -10,17 +10,24 @@ import {
   Users,
   Zap,
   X,
+  LogOut,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useModal } from "@/context/ModalContext";
+import { useToast } from "@/context/ToastContext";
+import { useAuth } from "@/context/AuthContext";
 import { SidebarItem } from "./ui/SidebarItem";
 import { SidebarProfile } from "./ui/SidebarProfile";
+import { ConfirmModal } from "./ui/ConfirmModal";
 
 export const AdminSidebar = () => {
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
   const { isMobileMenuOpen, setIsMobileMenuOpen } = useModal();
+  const { logout } = useAuth();
+  const { showToast } = useToast();
   const pathname = usePathname();
 
   const menuItems = [
@@ -46,29 +53,40 @@ export const AdminSidebar = () => {
     },
   ];
 
+  const handleLogout = () => {
+    setIsLogoutModalOpen(true);
+  };
+
+  const confirmLogout = () => {
+    showToast("Session admin terminée.", "info");
+    logout();
+    if (isMobileMenuOpen) setIsMobileMenuOpen(false);
+    setIsLogoutModalOpen(false);
+  };
+
   const SidebarContent = ({ mobile = false }: { mobile?: boolean }) => (
-    <div className="h-full lg:h-fit lg:max-h-[90vh] py-10 glass-card lg:rounded-[40px] border-white/10 shadow-2xl flex flex-col items-center overflow-hidden pointer-events-auto">
-      <div className="w-full flex justify-between items-center px-8 mb-12 lg:justify-center lg:px-0">
+    <div className="h-full flex flex-col glass-card lg:rounded-r-[40px] border-l-0 border-foreground/10 shadow-2xl pointer-events-auto relative overflow-hidden bg-background/95 backdrop-blur-3xl">
+      <div className="shrink-0 pt-8 pb-6 flex justify-between items-center px-6 lg:justify-center">
         <Link
           href="/"
           onClick={() => mobile && setIsMobileMenuOpen(false)}
           className="hover:scale-110 transition-transform shrink-0"
         >
-          <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-xl">
-            <Zap className="text-[#020617] fill-current" size={24} />
+          <div className="w-12 h-12 bg-foreground rounded-2xl flex items-center justify-center shadow-xl">
+            <Zap className="text-background fill-current" size={24} />
           </div>
         </Link>
         {mobile && (
           <button 
             onClick={() => setIsMobileMenuOpen(false)}
-            className="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-white/20 hover:text-white"
+            className="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-muted hover:text-foreground"
           >
             <X size={24} />
           </button>
         )}
       </div>
 
-      <div className="flex flex-col gap-6 w-full px-4 flex-1">
+      <nav className="flex-1 min-h-0 flex flex-col gap-1 w-full px-3 overflow-y-auto no-scrollbar overflow-x-hidden pt-4">
         {menuItems.map((item) => (
           <SidebarItem
             key={item.href}
@@ -78,9 +96,20 @@ export const AdminSidebar = () => {
             onClick={() => mobile && setIsMobileMenuOpen(false)}
           />
         ))}
-      </div>
+        
+        <SidebarItem 
+          icon={<LogOut size={22} />}
+          label="Quitter l'Admin"
+          href="#"
+          active={false}
+          isExpanded={mobile ? true : isExpanded}
+          variant="danger"
+          onClick={handleLogout}
+          className="mt-4"
+        />
+      </nav>
 
-      <div className="mt-12 flex flex-col items-center gap-8 w-full px-4 shrink-0">
+      <div className="shrink-0 flex flex-col items-center gap-4 w-full px-3 pt-4 pb-6 border-t border-foreground/10">
         <SidebarProfile
           name="Alain Admin"
           email="alain.a@mds.fr"
@@ -90,38 +119,43 @@ export const AdminSidebar = () => {
           isExpanded={mobile ? true : isExpanded}
           variant="admin"
         />
-
-        {!mobile && (
-          <button
-            type="button"
-            onClick={() => setIsExpanded(!isExpanded)}
-            aria-label={
-              isExpanded
-                ? "Réduire la barre latérale"
-                : "Agrandir la barre latérale"
-            }
-            className="w-10 h-10 flex items-center justify-center text-white/20 hover:text-white transition-colors cursor-pointer"
-          >
-            {isExpanded ? (
-              <ChevronLeft size={24} />
-            ) : (
-              <ChevronRight size={24} />
-            )}
-          </button>
-        )}
       </div>
     </div>
   );
 
   return (
     <>
+      <ConfirmModal
+        isOpen={isLogoutModalOpen}
+        onClose={() => setIsLogoutModalOpen(false)}
+        onConfirm={confirmLogout}
+        title="Fermer la session Admin ?"
+        description="Vous allez être redirigé vers la page d'accueil."
+        confirmText="Déconnexion"
+        variant="danger"
+      />
+
       {/* --- DESKTOP ADMIN SIDEBAR --- */}
-      <aside className="hidden lg:flex fixed left-8 top-0 bottom-0 items-center z-[100] pointer-events-none">
+      <aside className="hidden lg:flex fixed left-0 top-0 bottom-0 flex flex-col items-end z-50 pointer-events-none pr-8">
         <motion.nav
-          animate={{ width: isExpanded ? 240 : 80 }}
-          className="h-fit pointer-events-auto"
+          animate={{ width: isExpanded ? "var(--sidebar-expanded-width)" : "var(--sidebar-collapsed-width)" }}
+          className="h-full pointer-events-auto relative"
         >
           <SidebarContent />
+          
+          {/* Floating Toggle Button */}
+          <button
+            type="button"
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="absolute -right-5 top-[15%] w-10 h-10 rounded-full bg-foreground text-background flex items-center justify-center shadow-xl z-[60] hover:scale-110 active:scale-90 transition-all border-4 border-background cursor-pointer"
+            aria-label={isExpanded ? "Réduire" : "Agrandir"}
+          >
+            {isExpanded ? (
+              <ChevronLeft size={20} strokeWidth={3} />
+            ) : (
+              <ChevronRight size={20} strokeWidth={3} />
+            )}
+          </button>
         </motion.nav>
       </aside>
 

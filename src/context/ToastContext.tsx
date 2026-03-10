@@ -67,15 +67,15 @@ export const ToastProvider = ({ children }: { children: ReactNode }) => {
               initial={{ opacity: 0, y: 50, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
-              className="glass-card p-4 rounded-2xl border-white/10 shadow-2xl flex items-center gap-4 pointer-events-auto bg-[#0f172a]/90 backdrop-blur-xl"
+              className="glass-card pl-6 pr-4 py-3 rounded-full border-foreground/10 shadow-2xl flex items-center gap-4 pointer-events-auto bg-background/90 dark:bg-[#0f172a]/90 backdrop-blur-xl"
             >
               <div className="shrink-0">{getIcon(toast.type)}</div>
-              <p className="flex-grow text-xs font-black uppercase tracking-widest text-white/90">
+              <p className="flex-grow text-[10px] font-black uppercase tracking-widest text-foreground">
                 {toast.message}
               </p>
               <button
                 onClick={() => removeToast(toast.id)}
-                className="p-1 hover:bg-white/5 rounded-lg text-white/20 hover:text-white transition-colors"
+                className="p-1.5 hover:bg-foreground/10 rounded-full text-muted hover:text-foreground transition-all"
               >
                 <X size={14} />
               </button>

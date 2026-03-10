@@ -18,18 +18,17 @@ export const RoleBadge = ({
   const config = {
     STUDENT: {
       label: "Étudiant",
-      styles: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+      styles: "border-blue-500/30 text-blue-500 bg-blue-500/5",
       icon: <User size={10} />,
     },
     VIP: {
       label: "VIP",
-      styles:
-        "bg-gradient-to-r from-amber-400/20 to-orange-500/20 text-amber-500 border-amber-500/20",
-      icon: <Star size={10} fill="currentColor" />,
+      styles: "border-amber-500/30 text-amber-500 bg-amber-500/5 shadow-[0_0_10px_rgba(245,158,11,0.1)]",
+      icon: <Star size={10} />,
     },
     ADMIN: {
       label: "Admin",
-      styles: "bg-red-500/10 text-red-500 border-red-500/20",
+      styles: "border-red-500/30 text-red-500 bg-red-500/5",
       icon: <ShieldCheck size={10} />,
     },
   };
@@ -39,7 +38,7 @@ export const RoleBadge = ({
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[8px] font-black uppercase tracking-widest",
+        "inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[8px] font-black uppercase tracking-[0.2em] transition-all",
         current.styles,
         className,
       )}

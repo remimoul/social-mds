@@ -1,0 +1,102 @@
+version: '3.8'
+
+services:
+  # Backend Service (Java Spring Boot)
+  backend:
+    image: remimoul/social-mds-backend:${BACKEND_TAG}
+    container_name: social-mds-backend
+    restart: always
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      DATABASE_USER: ${DATABASE_USER}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      FRONTEND_URL: ${FRONTEND_URL}
+      MAIL_HOST: ${MAIL_HOST}
+      MAIL_PORT: ${MAIL_PORT}
+      MAIL_USERNAME: ${MAIL_USERNAME}
+      MAIL_PASSWORD: ${MAIL_PASSWORD}
+      JWT_ISSUER: ${JWT_ISSUER:-https://auth.mydigitalscoop.com}
+      JWT_JWK_SET_URI: ${JWT_JWK_SET_URI:-https://auth.mydigitalscoop.com/.well-known/jwks.json}
+      MDS_AUTHORIZED_DOMAINS: ${MDS_AUTHORIZED_DOMAINS}
+      MDS_WIFI_IP_RANGES: ${MDS_WIFI_IP_RANGES}
+      MDS_WIFI_IP_PREFIX: ${MDS_WIFI_IP_PREFIX}
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://backend:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.backend.rule=Host(`${JAVA_BACK_API_URL}`)"
+      - "traefik.http.routers.backend.entrypoints=websecure"
+      - "traefik.http.routers.backend.tls.certresolver=myresolver"
+      - "traefik.http.services.backend.loadbalancer.server.port=8080"
+      - "traefik.docker.network=web"
+
+  # Frontend Service (Next.js)
+  frontend:
+    image: remimoul/social-mds-frontend:${FRONTEND_TAG}
+    container_name: social-mds-frontend
+    restart: always
+    depends_on:
+      - backend
+    environment:
+      JAVA_BACK_API_URL: ${JAVA_BACK_API_URL}
+      BACKEND_URL: http://backend:8080
+    ports:
+      - "3000:3000"
+    networks:
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.frontend.rule=Host(`${FRONTEND_URL}`)"
+      - "traefik.http.routers.frontend.entrypoints=websecure"
+      - "traefik.http.routers.frontend.tls.certresolver=myresolver"
+      - "traefik.http.services.frontend.loadbalancer.server.port=3000"
+      - "traefik.docker.network=web"
+  
+  traefik:
+    image: traefik:v3.2.1
+    container_name: traefik_reverse_proxy
+    command:
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--providers.file.watch=true"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.web.http.redirections.entryPoint.to=websecure"
+      - "--entrypoints.websecure.address=:443"
+      # Activation du /ping pour le healthcheck
+      - "--ping=true"
+      - "--ping.entrypoint=web"
+      # Activation des logs
+      - "--log=true"
+      - "--log.level=DEBUG"
+      # Activation des access logs au format json
+      - "--accesslog=true"
+      - "--accesslog.format=json"
+      # On ne garde que les erreurs et on log les headers
+      - "--accesslog.filters.statuscodes=400-499,500-599"
+      - "--accesslog.fields.headers.defaultMode=keep"
+      - "--certificatesresolvers.myresolver.acme.tlschallenge=true"
+      - "--certificatesresolvers.myresolver.acme.email=remi.moul@my-digital-school.org"
+      - "--certificatesresolvers.myresolver.acme.storage=/letsencrypt/acme.json"
+    ports:
+      - "443:443"
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+      - "./letsencrypt:/letsencrypt"
+    networks:
+      - web
+
+networks:
+  web:
+    external: true
+
+volumes:
+  postgres_data:

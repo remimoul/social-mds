@@ -25,22 +25,25 @@ import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { useModal } from "@/context/ModalContext";
 import { useToast } from "@/context/ToastContext";
+import { useMessaging } from "@/hooks/useMessaging";
+import { cn } from "@/lib/utils";
 import { SidebarItem } from "./ui/SidebarItem";
 import { SidebarProfile } from "./ui/SidebarProfile";
 import { ConfirmModal } from "./ui/ConfirmModal";
 
-const LeftSidebar = ({
-  isExpanded,
-  setIsExpanded,
-}: {
-  isExpanded: boolean;
-  setIsExpanded: (v: boolean) => void;
-}) => {
+const LeftSidebar = ({ isExpanded, setIsExpanded }: { isExpanded: boolean; setIsExpanded: (v: boolean) => void }) => {
   const pathname = usePathname();
-  const { openCreateScoop, isMobileMenuOpen, setIsMobileMenuOpen } = useModal();
+  const { isMobileMenuOpen, setIsMobileMenuOpen, openCreateScoop } = useModal();
   const { user: currentUser, isMdsWifi, setWifiStatus, logout } = useAuth();
+  const { conversations: chatConversations } = useMessaging();
   const { showToast } = useToast();
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
+
+  // Calculate Badge Counts
+  const unreadMessagesCount = chatConversations.filter(
+    (c) => !c.lastMessage.isRead && c.lastMessage.senderId !== "1",
+  ).length;
+  const unreadNotificationsCount = 3; // Simulated count
 
   const handleLogout = () => {
     setIsLogoutModalOpen(true);
@@ -57,10 +60,8 @@ const LeftSidebar = ({
     const newStatus = !isMdsWifi;
     setWifiStatus(newStatus);
     showToast(
-      newStatus 
-        ? "Connecté au WiFi MDS. Tu peux maintenant publier !" 
-        : "Hors réseau MDS. Publication restreinte.",
-      newStatus ? "success" : "info"
+      newStatus ? "Connecté au WiFi MDS. Tu peux maintenant publier !" : "Hors réseau MDS. Publication restreinte.",
+      newStatus ? "success" : "info",
     );
   };
 
@@ -86,15 +87,31 @@ const LeftSidebar = ({
   ];
 
   const SidebarContent = ({ mobile = false }: { mobile?: boolean }) => (
-    <div className="h-full flex flex-col glass-card lg:rounded-r-[40px] border-l-0 border-white/10 shadow-2xl pointer-events-auto relative">
-      <div className="shrink-0 pt-8 pb-6 flex justify-between items-center px-6 lg:justify-center">
-        <Link href="/" onClick={() => mobile && setIsMobileMenuOpen(false)} className="block hover:scale-110 transition-transform">
-          <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-xl">
-            <Zap className="text-[#020617] fill-current" size={24} />
-          </div>
-        </Link>
+    <div className={cn(
+      "h-full flex flex-col sidebar-glass lg:rounded-r-[40px] pointer-events-auto relative",
+      currentUser?.type === "VIP" && "vip-sidebar-premium"
+    )}>
+      <div className="shrink-0 pt-10 pb-8 flex justify-between items-center px-6 lg:px-10">
+        <div className="flex items-center gap-4">
+          <Link href="/" onClick={() => mobile && setIsMobileMenuOpen(false)} className="block group">
+            <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-[0_10px_20px_-5px_rgba(255,255,255,0.2)] group-hover:scale-110 transition-all duration-300">
+              <Zap className="text-[#020617] fill-current" size={24} />
+            </div>
+          </Link>
+          <button
+            onClick={() => {
+              openCreateScoop();
+              if (mobile) setIsMobileMenuOpen(false);
+            }}
+            aria-label="Créer un nouveau scoop"
+            className="w-6 h-6 rounded-full bg-blue-600 text-white shadow-[0_5px_15px_rgba(37,99,235,0.4)] hover:scale-110 active:scale-95 transition-all flex items-center justify-center shrink-0 border border-white/20"
+            type="button"
+          >
+            <Plus size={14} strokeWidth={3} />
+          </button>
+        </div>
         {mobile && (
-          <button 
+          <button
             onClick={() => setIsMobileMenuOpen(false)}
             className="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-white/20 hover:text-white"
           >
@@ -103,20 +120,25 @@ const LeftSidebar = ({
         )}
       </div>
 
-      <nav className="flex-1 min-h-0 flex flex-col gap-1 w-full px-3 overflow-y-auto no-scrollbar overflow-x-hidden">
+      <nav className="flex-1 min-h-0 flex flex-col gap-1 w-full px-4 overflow-y-auto no-scrollbar overflow-x-hidden">
         {menuItems.map((item) => (
           <SidebarItem
             key={item.href}
             {...item}
-            active={
-              pathname === item.href ||
-              (item.href === "/feed" && pathname === "/")
-            }
+            active={pathname === item.href || (item.href === "/feed" && pathname === "/")}
             isExpanded={mobile ? true : isExpanded}
             onClick={() => mobile && setIsMobileMenuOpen(false)}
+            badgeCount={
+              item.label === "Notifications"
+                ? unreadNotificationsCount
+                : item.label === "Messages"
+                  ? unreadMessagesCount
+                  : undefined
+            }
+            isVip={currentUser?.type === "VIP"}
           />
         ))}
-        
+
         <SidebarItem 
           icon={<LogOut size={22} />}
           label="Déconnexion"
@@ -125,38 +147,35 @@ const LeftSidebar = ({
           isExpanded={mobile ? true : isExpanded}
           variant="danger"
           onClick={handleLogout}
-          className="mt-4"
+          className="mt-6 opacity-60 hover:opacity-100"
         />
       </nav>
 
-      <div className="shrink-0 flex flex-col items-center gap-4 w-full px-3 pt-4 pb-6 border-t border-white/5">
+      <div className="shrink-0 flex flex-col items-center gap-6 w-full px-4 pt-6 pb-10 border-t border-white/5">
         {currentUser && (
           <Link href={`/profile/${currentUser.handle}`} className="w-full">
             <SidebarProfile {...currentUser} isExpanded={mobile ? true : isExpanded} />
           </Link>
         )}
 
-        <button
-          onClick={() => {
-            openCreateScoop();
-            if (mobile) setIsMobileMenuOpen(false);
-          }}
-          aria-label="Créer un nouveau scoop"
-          className={`h-12 rounded-full bg-blue-600 text-white shadow-lg hover:scale-105 active:scale-95 transition-all shrink-0 flex items-center justify-center ${mobile || isExpanded ? 'w-full gap-3 px-6' : 'w-12'}`}
-          type="button"
-        >
-          <Plus size={24} />
-          {(mobile || isExpanded) && <span className="font-black uppercase tracking-widest text-xs">Créer un Scoop</span>}
-        </button>
-
-        <div className="flex items-center justify-center w-full px-2 mt-2">
+        <div className="flex items-center justify-center w-full px-2">
           <button
             onClick={handleWifiToggle}
             aria-label={isMdsWifi ? "WiFi MDS Connecté" : "WiFi MDS Déconnecté"}
-            className={`w-10 h-10 flex items-center justify-center rounded-xl transition-all ${isMdsWifi ? "text-green-500 bg-green-500/10 border border-green-500/20" : "text-white/20 hover:bg-white/5 border border-white/5"}`}
+            className={cn(
+              "w-full h-12 flex items-center justify-center gap-3 rounded-2xl transition-all duration-300",
+              isMdsWifi 
+                ? "text-green-400 bg-green-500/10 border border-green-500/20 shadow-[inset_0_0_15px_rgba(34,197,94,0.1)]" 
+                : "text-muted hover:bg-white/5 border border-white/5"
+            )}
             type="button"
           >
-            {isMdsWifi ? <Wifi size={20} /> : <WifiOff size={20} />}
+            {isMdsWifi ? <Wifi size={18} /> : <WifiOff size={18} />}
+            {isExpanded && (
+              <span className="text-[10px] font-black uppercase tracking-widest">
+                {isMdsWifi ? "Connecté MDS" : "Mode Lecteur"}
+              </span>
+            )}
           </button>
         </div>
       </div>
@@ -181,18 +200,14 @@ const LeftSidebar = ({
         >
           <SidebarContent />
           
-          {/* Floating Toggle Button - OUTSIDE glass-card to avoid overflow:hidden */}
+          {/* Floating Toggle Button */}
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
-            className="absolute -right-5 top-[15%] w-10 h-10 rounded-full bg-white text-slate-950 flex items-center justify-center shadow-[0_0_20px_rgba(0,0,0,0.4)] z-[60] hover:scale-110 active:scale-90 transition-all border-[5px] border-[#020617] cursor-pointer"
+            className="absolute -right-5 top-[15%] w-10 h-10 rounded-full toggle-button-3d flex items-center justify-center z-[60] active:scale-90 transition-all border-4 border-[#0a0e1a] cursor-pointer"
             aria-label={isExpanded ? "Réduire" : "Agrandir"}
           >
-            {isExpanded ? (
-              <ChevronLeft size={20} strokeWidth={3} />
-            ) : (
-              <ChevronRight size={20} strokeWidth={3} />
-            )}
+            {isExpanded ? <ChevronLeft size={20} strokeWidth={3} /> : <ChevronRight size={20} strokeWidth={3} />}
           </button>
         </motion.nav>
       </aside>

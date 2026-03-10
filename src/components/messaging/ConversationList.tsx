@@ -31,7 +31,7 @@ export const ConversationList = ({
         {[1, 2, 3].map((i) => (
           <div
             key={i}
-            className="h-16 w-full rounded-2xl bg-white/5 animate-pulse"
+            className="h-16 w-full rounded-2xl bg-foreground/5 animate-pulse"
           />
         ))}
       </div>
@@ -45,7 +45,7 @@ export const ConversationList = ({
           onClick={() => setIsListExpanded(!isListExpanded)}
           className="flex items-center group mb-4"
         >
-          <h2 className="text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-white/40 group-hover:text-white/60 transition-colors">
+          <h2 className="text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-muted group-hover:text-foreground transition-colors">
             Messages Directs ({conversations.length})
           </h2>
         </button>
@@ -60,13 +60,13 @@ export const ConversationList = ({
             >
               {conversations.length === 0 ? (
                 <div className="py-12 text-center px-6">
-                  <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mx-auto mb-4 border border-white/5 shadow-xl">
-                    <Trash2 size={24} className="text-white/10" />
+                  <div className="w-16 h-16 rounded-2xl bg-foreground/5 flex items-center justify-center mx-auto mb-4 border border-foreground/10 shadow-lg dark:shadow-xl">
+                    <Trash2 size={24} className="text-muted" />
                   </div>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-1">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-muted mb-1">
                     Boîte vide
                   </p>
-                  <p className="text-[9px] text-white/20 font-bold uppercase leading-relaxed">
+                  <p className="text-[9px] text-muted font-bold uppercase leading-relaxed">
                     Aucune discussion pour le moment.
                   </p>
                 </div>
@@ -86,41 +86,41 @@ export const ConversationList = ({
                       className={`p-4 rounded-[2rem] cursor-pointer transition-all border group relative mb-2 ${
                         isActive
                           ? "bg-blue-600/10 border-blue-500/20 shadow-[0_0_30px_rgba(37,99,235,0.1)]"
-                          : "bg-white/[0.03] border-white/5 hover:border-white/10 hover:bg-white/[0.05]"
+                          : "bg-foreground/[0.03] border-foreground/10 hover:border-foreground/20 hover:bg-foreground/[0.06]"
                       }`}
                     >
                       <div className="flex gap-4 items-center">
                         <div className={`w-12 h-12 rounded-2xl flex items-center justify-center font-black text-white text-xs border transition-all duration-500 shadow-lg shrink-0 ${
-                          isActive ? "bg-blue-600 border-blue-400 scale-110" : "bg-gradient-to-tr from-slate-700 to-slate-800 border-white/10"
+                          isActive ? "bg-blue-600 border-blue-400 scale-110" : "bg-gradient-to-tr from-slate-600 to-slate-700 dark:from-slate-700 dark:to-slate-800 border-foreground/10"
                         }`}>
                           {otherParticipant?.avatar || otherParticipant?.name[0]}
                         </div>
                         <div className="flex-grow overflow-hidden pr-6">
                           <div className="flex justify-between items-center mb-1">
-                            <span className={`text-xs font-black uppercase tracking-tight truncate mr-2 ${isActive ? "text-blue-400" : "text-white"}`}>
+                            <span className={`text-xs font-black uppercase tracking-tight truncate mr-2 ${isActive ? "text-blue-600" : "text-foreground"}`}>
                               {formatUserName(otherParticipant?.name)}
                             </span>
-                            <span className="text-[9px] font-bold text-white/20 shrink-0">
+                            <span className="text-[9px] font-bold text-muted shrink-0">
                               {conv.lastMessage.sentAt}
                             </span>
                           </div>
-                          <p className={`text-[10px] truncate font-medium ${isActive ? "text-white/60" : "text-white/30"}`}>
+                          <p className={`text-[10px] truncate font-medium ${isActive ? "text-foreground/80" : "text-muted"}`}>
                             {conv.lastMessage.content}
                           </p>
                         </div>
                         
-                                              <div className="absolute right-3 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity flex gap-1">
-                                                <button
-                                                  onClick={(e) => {
-                                                    e.stopPropagation();
-                                                    onDeleteConversation(conv.id);
-                                                  }}
-                                                  className="p-1.5 rounded-lg bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-all"
-                                                  title="Supprimer"
-                                                >
-                                                  <Trash2 size={12} />
-                                                </button>
-                                              </div>
+                        <div className="absolute right-3 top-1/2 -translate-y-1/2 opacity-70 group-hover:opacity-100 transition-opacity flex gap-1">
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onDeleteConversation(conv.id);
+                            }}
+                            className="p-1.5 rounded-lg bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-all"
+                            title="Supprimer"
+                          >
+                            <Trash2 size={12} />
+                          </button>
+                        </div>
                         {!conv.lastMessage.isRead &&
                           conv.lastMessage.senderId !== user?.id && (
                             <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)] animate-pulse shrink-0 ml-1 group-hover:hidden" />

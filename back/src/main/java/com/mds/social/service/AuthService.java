@@ -41,8 +41,25 @@ public class AuthService {
         this.mailSender = mailSender;
     }
 
-    @Transactional
     public void sendMagicLink(String email) {
+        String token = createAndSaveToken(email);
+        String magicLink = frontendUrl + "/auth/callback?token=" + token;
+        
+        // Envoi de l'email (hors transaction pour éviter rollback)
+        try {
+            SimpleMailMessage message = new SimpleMailMessage();
+            message.setTo(email);
+            message.setSubject("Ton MagicLink MyDigitalScoop");
+            message.setText("Clique ici pour te connecter : " + magicLink);
+            mailSender.send(message);
+        } catch (Exception e) {
+            System.err.println("ERREUR CRITIQUE ENVOI MAIL : " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    @Transactional
+    public String createAndSaveToken(String email) {
         boolean isAllowedDomain = Arrays.stream(allowedDomains.split(","))
                 .anyMatch(domain -> email.endsWith("@" + domain.trim()));
 
@@ -60,19 +77,8 @@ public class AuthService {
         String token = UUID.randomUUID().toString();
         AuthToken authToken = new AuthToken(token, email, LocalDateTime.now().plusMinutes(15));
         authTokenRepository.save(authToken);
-
-        String magicLink = frontendUrl + "/auth/callback?token=" + token;
         
-        // Envoi de l'email (simulé en log si mailSender n'est pas configuré)
-        try {
-            SimpleMailMessage message = new SimpleMailMessage();
-            message.setTo(email);
-            message.setSubject("Ton MagicLink MyDigitalScoop");
-            message.setText("Clique ici pour te connecter : " + magicLink);
-            mailSender.send(message);
-        } catch (Exception e) {
-            System.err.println("ERREUR ENVOI MAIL (Simulé) : " + magicLink);
-        }
+        return token;
     }
 
     @Transactional

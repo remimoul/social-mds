@@ -31,7 +31,7 @@ export default function ChannelsPage() {
           </Badge>
         }
       >
-        <div className="relative group max-w-2xl mx-auto">
+        <div className="relative group max-w-xl mx-auto">
           <Search
             className="absolute left-6 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-blue-500 transition-colors"
             size={20}

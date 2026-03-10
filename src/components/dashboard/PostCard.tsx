@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Clock, Trash2 } from "lucide-react";
 import { formatRelativeDate } from "@/lib/utils";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
 import { StatusBadge } from "./StatusBadge";
 
 type Post = {
@@ -19,37 +21,54 @@ export const PostCard = ({
   post: Post;
   onDelete: (id: string) => void;
 }) => {
-  return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      className="glass-card p-6 rounded-[2rem] border-white/10 shadow-xl relative overflow-hidden group"
-    >
-      <div className="flex justify-between items-start mb-4 relative z-10">
-        <StatusBadge status={post.status} />
-        <button
-          type="button"
-          onClick={() => onDelete(post.id)}
-          aria-label="Supprimer mon scoop"
-          className="p-2 rounded-full hover:bg-red-500/10 text-white/20 hover:text-red-500 transition-all active:scale-90"
-          title="Supprimer mon scoop"
-        >
-          <Trash2 size={16} />
-        </button>
-      </div>
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
 
-      <p className="text-white/90 text-sm leading-relaxed mb-6 font-medium italic">
+  const handleConfirmDelete = () => {
+    onDelete(post.id);
+    setIsConfirmOpen(false);
+  };
+
+  return (
+    <>
+      <ConfirmModal
+        isOpen={isConfirmOpen}
+        onClose={() => setIsConfirmOpen(false)}
+        onConfirm={handleConfirmDelete}
+        title="Supprimer ce scoop ?"
+        description="Cette action est irréversible. Ton scoop sera définitivement retiré."
+        confirmText="Supprimer"
+        variant="danger"
+      />
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.95 }}
+        className="glass-card p-6 rounded-[2rem] border border-foreground/10 relative overflow-visible group hover:-translate-y-2"
+      >
+        <div className="flex justify-between items-start mb-4 relative z-10">
+          <StatusBadge status={post.status} />
+          <button
+            type="button"
+            onClick={() => setIsConfirmOpen(true)}
+            aria-label="Supprimer mon scoop"
+            className="p-2 rounded-full hover:bg-red-500/10 text-muted hover:text-red-500 transition-all active:scale-90"
+            title="Supprimer mon scoop"
+          >
+            <Trash2 size={16} />
+          </button>
+        </div>
+
+      <p className="text-foreground/90 text-sm leading-relaxed mb-6 font-medium italic">
         &ldquo;{post.content}&rdquo;
       </p>
 
-      <div className="flex items-center justify-between pt-4 border-t border-white/5 relative z-10">
-        <div className="flex items-center gap-2 text-[10px] font-black text-white/20 uppercase tracking-widest">
+      <div className="flex items-center justify-between pt-4 border-t border-foreground/10 relative z-10">
+        <div className="flex items-center gap-2 text-[10px] font-black text-muted uppercase tracking-widest">
           <Clock size={12} />
           {formatRelativeDate(post.createdAt)}
         </div>
       </div>
     </motion.div>
+    </>
   );
 };

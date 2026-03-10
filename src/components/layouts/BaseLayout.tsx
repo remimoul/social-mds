@@ -28,25 +28,27 @@ export const BaseLayout = ({
   },
 }: BaseLayoutProps) => {
   return (
-    <div className="min-h-screen bg-[#020617] text-white selection:bg-blue-500/30">
+    <div className="min-h-screen bg-background text-foreground selection:bg-blue-500/30 overflow-x-hidden relative transition-colors duration-500">
       {/* Dynamic Background Atmosphere */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
-        <motion.div
-          animate={{ opacity: [0.3, 0.5, 0.3], scale: [1, 1.1, 1] }}
-          transition={{ duration: 15, repeat: Infinity }}
-          className={cn(
-            "absolute top-[-10%] right-[-10%] w-[70vw] h-[70vw] blur-[140px] rounded-full",
-            glowColors.top,
-          )}
-        />
-        <motion.div
-          animate={{ opacity: [0.2, 0.4, 0.2], scale: [1.1, 1, 1.1] }}
-          transition={{ duration: 12, repeat: Infinity }}
-          className={cn(
-            "absolute bottom-[-10%] left-[-10%] w-[60vw] h-[60vw] blur-[140px] rounded-full",
-            glowColors.bottom,
-          )}
-        />
+      <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10 bg-background">
+        
+        {/* --- DARK MODE (Pulse Atmosphere) --- */}
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-[radial-gradient(at_0%_0%,rgba(29,78,216,0.15)_0%,transparent_50%),radial-gradient(at_100%_100%,rgba(79,70,229,0.1)_0%,transparent_50%)]" />
+          <motion.div
+            animate={{ x: ["-20%", "20%", "-20%"], y: ["-10%", "10%", "-10%"] }}
+            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+            className="absolute -top-[20%] -left-[10%] w-[120vw] h-[60vh] bg-blue-600/10 blur-[140px] skew-y-12"
+          />
+          <motion.div
+            animate={{ x: ["20%", "-20%", "20%"], y: ["10%", "-10%", "20%"] }}
+            transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
+            className="absolute -bottom-[20%] -right-[10%] w-[120vw] h-[60vh] bg-indigo-600/10 blur-[140px] -skew-y-12"
+          />
+        </div>
+
+        {/* Noise overlay */}
+        <div className="absolute inset-0 bg-[url('https://transparenttextures.com/patterns/asfalt-dark.png')] opacity-[0.05] mix-blend-overlay" />
       </div>
 
       {sidebar}

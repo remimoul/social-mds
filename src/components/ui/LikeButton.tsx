@@ -57,7 +57,7 @@ export const LikeButton = ({
         }
         className={cn(
           "flex items-center gap-2.5 transition-all hover:scale-110 relative z-10",
-          isLiked ? "text-pink-500" : "text-white/40 hover:text-pink-500",
+          isLiked ? "text-pink-500" : "text-muted hover:text-pink-500",
         )}
       >
         <motion.div
@@ -81,7 +81,7 @@ export const LikeButton = ({
           key={likes}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-sm font-black"
+          className="text-sm font-black text-foreground"
         >
           {likes}
         </motion.span>

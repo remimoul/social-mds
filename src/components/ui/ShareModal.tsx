@@ -76,16 +76,16 @@ export const ShareModal = ({ isOpen, onClose, scoopUrl }: ShareModalProps) => {
               initial={{ scale: 0.9, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              className="w-full max-w-sm glass-card rounded-[2.5rem] border-white/10 shadow-2xl overflow-hidden pointer-events-auto bg-[#0f172a]"
+              className="w-full max-w-sm glass-card rounded-[2.5rem] border-foreground/10 shadow-2xl overflow-hidden pointer-events-auto bg-background/95 dark:bg-[#0f172a]"
             >
-              <div className="px-8 py-6 border-b border-white/5 flex items-center justify-between">
-                <h2 className="text-sm font-black uppercase tracking-widest text-white">
+              <div className="px-8 py-6 border-b border-foreground/5 flex items-center justify-between">
+                <h2 className="text-sm font-black uppercase tracking-widest text-foreground">
                   Partager le Scoop
                 </h2>
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-8 h-8 rounded-full flex items-center justify-center text-white/20 hover:text-white hover:bg-white/5 transition-all"
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-muted hover:text-foreground hover:bg-foreground/5 transition-all"
                 >
                   <X size={18} />
                 </button>
@@ -105,7 +105,7 @@ export const ShareModal = ({ isOpen, onClose, scoopUrl }: ShareModalProps) => {
                       >
                         {option.icon}
                       </div>
-                      <span className="text-[10px] font-black uppercase tracking-widest text-white/40">
+                      <span className="text-[10px] font-black uppercase tracking-widest text-muted">
                         {option.label}
                       </span>
                     </button>
@@ -114,18 +114,18 @@ export const ShareModal = ({ isOpen, onClose, scoopUrl }: ShareModalProps) => {
 
                 {/* Link Copy Area */}
                 <div className="space-y-3">
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/20 ml-2">
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted ml-2">
                     Lien direct
                   </p>
-                  <div className="glass-card bg-black/20 border-white/5 rounded-2xl p-2 flex items-center gap-3">
+                  <div className="glass-card bg-foreground/5 dark:bg-black/20 border-foreground/5 rounded-2xl p-2 flex items-center gap-3">
                     <div className="flex-grow px-3 overflow-hidden">
-                      <p className="text-[10px] text-white/40 truncate font-mono">
+                      <p className="text-[10px] text-muted truncate font-mono">
                         {scoopUrl}
                       </p>
                     </div>
                     <button
                       onClick={handleCopy}
-                      className={`shrink-0 w-10 h-10 rounded-xl flex items-center justify-center transition-all ${copied ? "bg-green-500 text-black" : "bg-white text-black hover:scale-105"}`}
+                      className={`shrink-0 w-10 h-10 rounded-xl flex items-center justify-center transition-all ${copied ? "bg-green-500 text-white" : "bg-foreground text-background hover:scale-105"}`}
                     >
                       {copied ? <Check size={18} /> : <Copy size={18} />}
                     </button>

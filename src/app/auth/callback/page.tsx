@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, Suspense } from "react";
+import { useEffect, Suspense, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
@@ -14,8 +14,11 @@ const CallbackContent = () => {
   const { showToast } = useToast();
   const token = searchParams.get("token");
 
+  const hasCalled = useRef(false);
+
   useEffect(() => {
-    if (token) {
+    if (token && !hasCalled.current) {
+      hasCalled.current = true;
       verifyToken(token).then((success) => {
         if (success) {
           showToast("Connexion réussie ! Bienvenue.", "success");
@@ -25,7 +28,7 @@ const CallbackContent = () => {
           router.push("/?error=invalid_token");
         }
       });
-    } else {
+    } else if (!token) {
       router.push("/");
     }
   }, [token, verifyToken, router, showToast]);

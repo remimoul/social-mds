@@ -23,13 +23,13 @@ export const Button = ({
 }: ButtonProps) => {
   const variants = {
     primary:
-      "bg-white text-[#020617] hover:scale-[1.02] active:scale-[0.98] shadow-xl shadow-white/5",
+      "bg-gradient-to-b from-white/20 to-white/5 border-white/20 text-foreground hover:scale-[1.02] active:scale-[0.98] shadow-2xl high-contrast-text button-glass",
     secondary:
-      "bg-blue-600 text-white hover:bg-blue-500 shadow-lg shadow-blue-500/20",
-    glass: "glass-card border-white/10 text-white/80 hover:bg-white/5",
+      "bg-gradient-to-b from-blue-500 to-blue-700 text-white border-blue-400/30 hover:from-blue-400 hover:to-blue-600 shadow-xl shadow-blue-500/30 button-glass",
+    glass: "glass-card border-white/10 text-white/80 hover:bg-white/10 button-glass",
     danger:
-      "bg-red-500/10 border border-red-500/20 text-red-500 hover:bg-red-500 hover:text-white",
-    ghost: "text-white/40 hover:text-white hover:bg-white/5",
+      "bg-gradient-to-b from-red-500/20 to-red-900/30 border-red-500/40 text-red-400 hover:text-white hover:from-red-500 hover:to-red-600 shadow-[0_10px_20px_-5px_rgba(239,68,68,0.2)] button-glass",
+    ghost: "text-white/40 hover:text-white hover:bg-white/5 button-glass",
   };
 
   const sizes = {

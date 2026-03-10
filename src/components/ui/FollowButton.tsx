@@ -50,10 +50,10 @@ export const FollowButton = ({
         isFollowing ? `Ne plus suivre ${username}` : `Suivre ${username}`
       }
       className={cn(
-        "relative flex items-center justify-center gap-2 rounded-xl font-black uppercase tracking-[0.1em] transition-all duration-300",
+        "relative flex items-center justify-center gap-2 rounded-xl font-black uppercase tracking-[0.15em] transition-all duration-300 button-glass",
         isFollowing
-          ? "bg-white/5 border border-white/10 text-white/40 hover:text-red-500 hover:bg-red-500/10 hover:border-red-500/20 group/unfollow"
-          : "bg-white text-slate-900 hover:bg-blue-50 hover:scale-105 active:scale-95 shadow-[0_10px_20px_rgba(255,255,255,0.1)]",
+          ? "bg-slate-900/60 border border-white/5 text-slate-500 shadow-inner group/unfollow"
+          : "bg-gradient-to-br from-[#3b82f6] via-[#2563eb] to-[#1e40af] text-white border-white/30 shadow-[0_15px_30px_-10px_rgba(37,99,235,0.6)] hover:brightness-110",
         size === "sm" ? "px-4 py-2 text-[8px]" : "px-6 py-2.5 text-[9px]",
         className,
       )}

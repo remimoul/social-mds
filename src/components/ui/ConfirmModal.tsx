@@ -37,23 +37,23 @@ export const ConfirmModal = ({
             initial={{ scale: 0.9, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.9, opacity: 0, y: 20 }}
-            className="relative w-full max-w-sm glass-card p-8 rounded-[2.5rem] border-white/10 shadow-2xl bg-[#0f172a] text-center"
+            className="relative w-full max-w-sm glass-card p-8 rounded-[2.5rem] border-foreground/10 shadow-2xl bg-background/95 dark:bg-[#0f172a] text-center"
           >
             <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6 ${
               variant === "danger" ? "bg-red-500/10" : "bg-amber-500/10"
             }`}>
               <AlertCircle size={32} className={variant === "danger" ? "text-red-500" : "text-amber-500"} />
             </div>
-            <h4 className="text-lg font-black uppercase tracking-tight text-white mb-2">
+            <h4 className="text-lg font-black uppercase tracking-tight text-foreground mb-2">
               {title}
             </h4>
-            <p className="text-sm text-white/40 font-medium mb-8 leading-relaxed">
+            <p className="text-sm text-muted font-medium mb-8 leading-relaxed">
               {description}
             </p>
             <div className="flex gap-3">
               <button
                 onClick={onClose}
-                className="flex-1 py-4 rounded-2xl bg-white/5 border border-white/10 text-xs font-black uppercase tracking-widest text-white/60 hover:text-white transition-all"
+                className="flex-1 py-4 rounded-2xl bg-foreground/5 border border-foreground/10 text-xs font-black uppercase tracking-widest text-muted hover:text-foreground transition-all"
               >
                 Annuler
               </button>
