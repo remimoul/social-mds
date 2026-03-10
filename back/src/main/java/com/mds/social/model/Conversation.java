@@ -58,6 +58,19 @@ public class Conversation {
         this.participants.add(user);
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Conversation that = (Conversation) o;
+        return id != null && id.equals(that.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return getClass().hashCode();
+    }
+
     public static ConversationBuilder builder() {
         return new ConversationBuilder();
     }
