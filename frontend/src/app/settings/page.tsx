@@ -11,7 +11,6 @@ import {
   Wifi,
   WifiOff,
   Camera,
-  Check,
   LogOut,
 } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -33,11 +32,41 @@ const CAMPUSES = [
 ];
 
 export default function SettingsPage() {
-  const { user, setUser, isMdsWifi, logout } = useAuth();
+  const { user, setUser, token, isMdsWifi, logout } = useAuth();
   const { showToast } = useToast();
   const [activeSection, setActiveSection] = useState("Profil");
   const [isSaving, setIsSaving] = useState(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+
+  const [formData, setFormData] = useState({
+    displayName: "",
+    bio: "",
+    campus: "",
+    avatarUrl: "",
+    handle: "",
+    notifications: {
+      scoops: true,
+      messages: true,
+      mentions: true,
+    },
+    privacy: {
+      privateProfile: false,
+      onlineStatus: true,
+    },
+  });
+
+  useEffect(() => {
+    if (user) {
+      setFormData((prev) => ({
+        ...prev,
+        displayName: user.displayName || "",
+        bio: user.bio || "",
+        campus: user.campus || "Paris",
+        avatarUrl: user.avatarUrl || "",
+        handle: user.handle || "",
+      }));
+    }
+  }, [user]);
 
   const handleLogout = () => {
     setShowLogoutConfirm(true);
@@ -49,50 +78,41 @@ export default function SettingsPage() {
     setShowLogoutConfirm(false);
   };
 
-  const [formData, setFormData] = useState({
-    name: "",
-    bio: "",
-    campus: "",
-    avatar: "",
-    notifications: {
-      scoops: true,
-      messages: true,
-      mentions: true,
-    },
-    privacy: {
-      privateProfile: false,
-      onlineStatus: true,
-    },
-    });
-  useEffect(() => {
-    if (user) {
-      setFormData((prev) => ({
-        ...prev,
-        name: user.name,
-        bio: user.bio || "",
-        campus: user.campus,
-        avatar: user.avatar,
-      }));
-    }
-  }, [user]);
-
   const handleSave = async () => {
-    if (!user) return;
+    if (!user || !token) return;
     setIsSaving(true);
 
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    try {
+      const apiUrl = process.env.NEXT_PUBLIC_JAVA_BACK_API_URL || "http://localhost:8080";
+      const response = await fetch(`${apiUrl}/api/users/me`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          displayName: formData.displayName,
+          bio: formData.bio,
+          avatarUrl: formData.avatarUrl,
+          handle: formData.handle,
+          campus: formData.campus
+        }),
+      });
 
-    setUser({
-      ...user,
-      name: formData.name,
-      bio: formData.bio,
-      campus: formData.campus,
-      avatar: formData.avatar,
-    });
-
-    setIsSaving(false);
-    showToast("Réglages enregistrés avec succès !", "success");
+      if (response.ok) {
+        const updatedUser = await response.json();
+        setUser(updatedUser);
+        localStorage.setItem("auth_user", JSON.stringify(updatedUser));
+        showToast("Réglages enregistrés avec succès !", "success");
+      } else {
+        const data = await response.json();
+        showToast(data.error || "Erreur lors de l'enregistrement.", "error");
+      }
+    } catch (err) {
+      showToast("Impossible de contacter le serveur.", "error");
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const sections = [
@@ -163,12 +183,8 @@ export default function SettingsPage() {
                   <div className="flex flex-col md:flex-row items-center gap-8">
                     <div className="relative group cursor-pointer">
                       <div className="w-32 h-32 rounded-[2.5rem] bg-gradient-to-tr from-slate-600 to-slate-700 dark:from-slate-700 dark:to-slate-800 flex items-center justify-center text-4xl font-black text-white border border-foreground/10 shadow-inner overflow-hidden">
-                        {formData.avatar ? (
-                          formData.avatar.length === 1 ? (
-                            formData.avatar
-                          ) : (
-                            <img src={formData.avatar} alt="Avatar" className="w-full h-full object-cover" />
-                          )
+                        {formData.avatarUrl ? (
+                          <img src={formData.avatarUrl} alt="Avatar" className="w-full h-full object-cover" />
                         ) : (
                           <Camera size={40} className="text-muted" />
                         )}
@@ -180,12 +196,12 @@ export default function SettingsPage() {
                     <div className="space-y-2 text-center md:text-left">
                       <div className="flex items-center justify-center md:justify-start gap-3">
                         <h3 className="text-2xl font-black uppercase tracking-tight text-foreground">
-                          {formData.name || "Utilisateur"}
+                          {formData.displayName || "Utilisateur"}
                         </h3>
-                        <RoleBadge role={user?.type || "STUDENT"} />
+                        <RoleBadge role={user?.role || "SIMPLE"} />
                       </div>
                       <p className="text-[10px] font-black text-muted uppercase tracking-[0.2em]">
-                        @{user?.handle}
+                        {formData.handle ? (formData.handle.startsWith('@') ? formData.handle : `@${formData.handle}`) : "@handle"}
                       </p>
                     </div>
                   </div>
@@ -197,10 +213,22 @@ export default function SettingsPage() {
                       </label>
                       <input
                         type="text"
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        value={formData.displayName}
+                        onChange={(e) => setFormData({ ...formData, displayName: e.target.value })}
                         className="w-full glass-input rounded-full px-8 py-4 text-sm font-medium text-foreground border border-foreground/10 focus:border-foreground/20"
                         placeholder="Ton nom"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-black uppercase tracking-widest text-muted ml-4">
+                        Nom d'utilisateur (Handle)
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.handle}
+                        onChange={(e) => setFormData({ ...formData, handle: e.target.value })}
+                        className="w-full glass-input rounded-full px-8 py-4 text-sm font-medium text-foreground border border-foreground/10 focus:border-foreground/20"
+                        placeholder="@identifiant"
                       />
                     </div>
                     <div className="space-y-2">
@@ -219,6 +247,18 @@ export default function SettingsPage() {
                         </select>
                         <MapPin size={16} className="absolute right-6 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
                       </div>
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-black uppercase tracking-widest text-muted ml-4">
+                        Avatar URL
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.avatarUrl}
+                        onChange={(e) => setFormData({ ...formData, avatarUrl: e.target.value })}
+                        className="w-full glass-input rounded-full px-8 py-4 text-sm font-medium text-foreground border border-foreground/10 focus:border-foreground/20"
+                        placeholder="https://..."
+                      />
                     </div>
                   </div>
 
@@ -256,11 +296,11 @@ export default function SettingsPage() {
                     </div>
                     <div className="space-y-2">
                       <label className="text-[10px] font-black uppercase tracking-widest text-muted ml-4">
-                        Mot de passe
+                        Authentification
                       </label>
                       <div className="glass-card bg-foreground/5 border border-foreground/10 p-4 px-8 rounded-full flex items-center justify-between gap-3">
-                        <span className="text-sm font-bold text-foreground">••••••••••••</span>
-                        <button type="button" className="text-[9px] font-black uppercase tracking-widest text-blue-500 dark:text-blue-400 hover:text-blue-600 dark:hover:text-blue-300">Modifier</button>
+                        <span className="text-xs font-bold text-foreground italic">Sécurisé par MagicLink</span>
+                        <Check className="text-blue-500" size={16} />
                       </div>
                     </div>
                   </div>

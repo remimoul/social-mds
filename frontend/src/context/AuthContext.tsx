@@ -22,14 +22,17 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 // Default mock user for development if no token
 const MOCK_STUDENT: User = {
   id: "u1",
-  name: "Rémi Moul",
-  handle: "remi_moul",
-  avatar: "R",
-  role: "B3 Digital",
-  type: "STUDENT",
+  displayName: "Rémi Moul",
+  handle: "@remi_moul",
+  avatarUrl: "https://ui-avatars.com/api/?name=Remi+Moul",
+  role: "SIMPLE",
+  roleDisplay: "B3 Digital",
   email: "remi.m@mds.fr",
   campus: "Paris",
   bio: "Étudiant à MyDigitalSchool Paris. J'adore le café et le code !",
+  viewCount: 0,
+  createdAt: new Date().toISOString(),
+  updatedAt: new Date().toISOString(),
 };
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
@@ -55,7 +58,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const login = async (email: string) => {
     try {
-      const apiUrl = process.env.JAVA_BACK_API_URL || "http://localhost:8080";
+      const apiUrl = process.env.NEXT_PUBLIC_JAVA_BACK_API_URL || "http://localhost:8080";
       const response = await fetch(`${apiUrl}/api/auth/magic-link`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -75,7 +78,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const verifyToken = async (token: string) => {
     try {
-      const apiUrl = process.env.JAVA_BACK_API_URL || "http://localhost:8080";
+      const apiUrl = process.env.NEXT_PUBLIC_JAVA_BACK_API_URL || "http://localhost:8080";
       const response = await fetch(`${apiUrl}/api/auth/verify?token=${token}`);
       const data = await response.json();
 
@@ -100,7 +103,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     router.push("/");
   };
 
-  const canPublish = user?.type === "VIP" || user?.type === "ADMIN" || isMdsWifi;
+  // Logic: VIP and ADMIN can publish anywhere. SIMPLE users need MDS WiFi.
+  const canPublish = user?.role === "VIP" || user?.role === "ADMIN" || isMdsWifi;
 
   return (
     <AuthContext.Provider

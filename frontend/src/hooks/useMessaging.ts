@@ -4,17 +4,10 @@ import { Client } from "@stomp/stompjs";
 import { useCallback, useEffect, useRef, useState } from "react";
 import SockJS from "sockjs-client";
 import { useAuth } from "@/context/AuthContext";
+import type { User, Message as BackendMessage, Conversation as BackendConversation } from "@/types";
 
-export type User = {
-  id: string;
-  name: string;
-  avatar: string;
-  role: string;
-  handle?: string;
-  campus?: string;
-};
-
-export type Message = {
+// Local UI-friendly message type
+export type LocalMessage = {
   id: string;
   senderId: string;
   content: string;
@@ -22,10 +15,9 @@ export type Message = {
   isRead?: boolean;
 };
 
-export type Conversation = {
-  id: string;
-  participants: User[];
-  lastMessage: {
+// Local UI-friendly conversation type
+export type LocalConversation = BackendConversation & {
+  lastMessage?: {
     content: string;
     sentAt: string;
     isRead: boolean;
@@ -35,16 +27,19 @@ export type Conversation = {
 
 export function useMessaging() {
   const { user, token } = useAuth();
-  const [conversations, setConversations] = useState<Conversation[]>([]);
-  const [messages, setMessages] = useState<Record<string, Message[]>>({});
+  const [conversations, setConversations] = useState<LocalConversation[]>([]);
+  const [messages, setMessages] = useState<Record<string, LocalMessage[]>>({});
   const [isLoading, setIsLoading] = useState(true);
   const stompClient = useRef<Client | null>(null);
+
+  const apiUrl = process.env.NEXT_PUBLIC_JAVA_BACK_API_URL || "http://localhost:8080";
+  const wsUrl = apiUrl.replace("http", "ws") + "/ws";
 
   // Fetch conversations from real API
   const fetchConversations = useCallback(async () => {
     if (!token) return;
     try {
-      const response = await fetch("http://localhost:8080/api/conversations", {
+      const response = await fetch(`${apiUrl}/api/conversations`, {
         headers: { "Authorization": `Bearer ${token}` }
       });
       if (response.ok) {
@@ -56,52 +51,43 @@ export function useMessaging() {
     } finally {
       setIsLoading(false);
     }
-  }, [token]);
+  }, [token, apiUrl]);
 
   // Fetch messages for a conversation from real API
   const fetchMessages = useCallback(async (conversationId: string) => {
     if (!token) return;
     try {
       const response = await fetch(
-        `http://localhost:8080/api/conversations/${conversationId}/messages`,
+        `${apiUrl}/api/conversations/${conversationId}/messages`,
         { headers: { "Authorization": `Bearer ${token}` } }
       );
       if (response.ok) {
-        const data = await response.json();
+        const data: BackendMessage[] = await response.json();
+        const formattedMessages: LocalMessage[] = data.map(m => ({
+          id: m.id,
+          senderId: m.sender.id,
+          content: m.content,
+          sentAt: new Date(m.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          isRead: true
+        }));
+        
         setMessages((prev) => ({
           ...prev,
-          [conversationId]: data,
+          [conversationId]: formattedMessages,
         }));
       }
     } catch (error) {
       console.error("Failed to fetch messages", error);
     }
-  }, [token]);
-
-  // Mark conversation as read
-  const markAsRead = useCallback((conversationId: string) => {
-    setConversations((prev) =>
-      prev.map((c) =>
-        c.id === conversationId
-          ? {
-              ...c,
-              lastMessage: {
-                ...c.lastMessage,
-                isRead: true,
-              },
-            }
-          : c,
-      ),
-    );
-  }, []);
+  }, [token, apiUrl]);
 
   // Send message
   const sendMessage = useCallback((conversationId: string, content: string) => {
     if (!user) return;
     
-    // Add message locally for immediate feedback (optimistic UI)
-    const newMessage: Message = {
-      id: Math.random().toString(36).substr(2, 9),
+    // Optimistic UI update
+    const newMessage: LocalMessage = {
+      id: `temp-${Date.now()}`,
       senderId: user.id, 
       content: content,
       sentAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -116,28 +102,20 @@ export function useMessaging() {
     if (stompClient.current?.connected) {
       stompClient.current.publish({
         destination: `/app/chat/${conversationId}`,
-        body: content,
+        body: content, // Backend expects simple string as @Payload
+      });
+    } else {
+      // Fallback to REST if WS is down
+      fetch(`${apiUrl}/api/conversations/${conversationId}/messages`, {
+        method: "POST",
+        headers: { 
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}` 
+        },
+        body: JSON.stringify({ content }),
       });
     }
-  }, [user]);
-
-  // Delete conversation
-  const deleteConversation = useCallback((conversationId: string) => {
-    setConversations((prev) => prev.filter((c) => c.id !== conversationId));
-    setMessages((prev) => {
-      const newMessages = { ...prev };
-      delete newMessages[conversationId];
-      return newMessages;
-    });
-  }, []);
-
-  // Delete message
-  const deleteMessage = useCallback((conversationId: string, messageId: string) => {
-    setMessages((prev) => ({
-      ...prev,
-      [conversationId]: prev[conversationId].filter((m) => m.id !== messageId),
-    }));
-  }, []);
+  }, [user, token, apiUrl]);
 
   // WebSocket setup
   useEffect(() => {
@@ -145,8 +123,8 @@ export function useMessaging() {
     fetchConversations();
 
     const client = new Client({
-      brokerURL: "ws://localhost:8080/ws",
-      webSocketFactory: () => new SockJS("http://localhost:8080/ws"),
+      brokerURL: wsUrl,
+      webSocketFactory: () => new SockJS(`${apiUrl}/ws`),
       connectHeaders: {
         Authorization: `Bearer ${token}`
       },
@@ -167,22 +145,22 @@ export function useMessaging() {
     return () => {
       client.deactivate();
     };
-  }, [fetchConversations, token]);
+  }, [fetchConversations, token, apiUrl, wsUrl]);
 
   // Subscribe to conversation topics
   useEffect(() => {
-    if (!stompClient.current?.connected || !user) return;
+    if (!stompClient.current?.connected || !user || conversations.length === 0) return;
 
     const subscriptions = conversations.map((conv) => {
       return stompClient.current?.subscribe(
         `/topic/conversation/${conv.id}`,
         (payload) => {
-          const newMessage = JSON.parse(payload.body);
+          const newMessage: BackendMessage = JSON.parse(payload.body);
           
-          // Don't add if it's our own message (already added via optimistic UI)
+          // Don't duplicate if it's our own message
           if (newMessage.sender.id === user.id) return;
 
-          const formattedMessage: Message = {
+          const formattedMessage: LocalMessage = {
             id: newMessage.id,
             senderId: newMessage.sender.id,
             content: newMessage.content,
@@ -193,22 +171,6 @@ export function useMessaging() {
             ...prev,
             [conv.id]: [...(prev[conv.id] || []), formattedMessage],
           }));
-
-          setConversations((prev) =>
-            prev.map((c) =>
-              c.id === conv.id
-                ? {
-                    ...c,
-                    lastMessage: {
-                      content: formattedMessage.content,
-                      sentAt: formattedMessage.sentAt,
-                      isRead: false,
-                      senderId: formattedMessage.senderId,
-                    },
-                  }
-                : c,
-            ),
-          );
         },
       );
     });
@@ -226,8 +188,5 @@ export function useMessaging() {
     isLoading,
     fetchMessages,
     sendMessage,
-    markAsRead,
-    deleteConversation,
-    deleteMessage,
   };
 }

@@ -45,10 +45,11 @@ export const CreateScoopModal = ({
   const [tags, setTags] = useState<string[]>([]);
   const [tagInput, setTagInput] = useState("");
   const [images, setImages] = useState<string[]>([]);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const { showToast } = useToast();
-  const { canPublish, user: currentUser } = useAuth();
+  const { canPublish, user: currentUser, token } = useAuth();
 
   // Close on ESC
   useEffect(() => {
@@ -85,15 +86,41 @@ export const CreateScoopModal = ({
     }
   };
 
-  const handlePublish = () => {
-    if (!canPublish) return;
-    console.log("Publishing Scoop:", { content, campus, tags, images });
-    showToast("Votre scoop a été publié avec succès !");
-    // Reset and close
-    setContent("");
-    setTags([]);
-    setImages([]);
-    onClose();
+  const handlePublish = async () => {
+    if (!canPublish || !content.trim()) return;
+    
+    setIsSubmitting(true);
+    try {
+      const apiUrl = process.env.NEXT_PUBLIC_JAVA_BACK_API_URL || "http://localhost:8080";
+      const response = await fetch(`${apiUrl}/api/posts`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          content,
+          imageUrl: images.length > 0 ? images[0] : null,
+          channelId: null // Optional
+        }),
+      });
+
+      if (response.ok) {
+        showToast("Votre scoop a été publié avec succès !");
+        // Reset and close
+        setContent("");
+        setTags([]);
+        setImages([]);
+        onClose();
+      } else {
+        const data = await response.json();
+        showToast(data.error || "Erreur lors de la publication.", "error");
+      }
+    } catch (err) {
+      showToast("Impossible de contacter le serveur.", "error");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -154,7 +181,7 @@ export const CreateScoopModal = ({
               {/* Body */}
               <div className="p-6 sm:p-8 space-y-6 sm:space-y-8 max-h-[calc(92vh-160px)] sm:max-h-none overflow-y-auto no-scrollbar">
                 {/* WiFi Warning for Students */}
-                {!canPublish && currentUser?.type === "STUDENT" && (
+                {!canPublish && currentUser?.role === "SIMPLE" && (
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -177,15 +204,19 @@ export const CreateScoopModal = ({
 
                 {/* Content Area */}
                 <div className="flex gap-3 sm:gap-4">
-                  {!canPublish && currentUser?.type === "STUDENT" ? (
+                  {!canPublish && currentUser?.role === "SIMPLE" ? (
                     <Tooltip content="WiFi MDS Requis">
                       <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-amber-500/20 flex items-center justify-center shrink-0 border border-amber-500/20 shadow-lg">
                         <WifiOff size={16} className="text-amber-500" />
                       </div>
                     </Tooltip>
                   ) : (
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-tr from-slate-700 to-slate-800 border border-foreground/10 flex items-center justify-center text-xs sm:text-sm font-black text-white shrink-0">
-                      {currentUser?.avatar || "R"}
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-tr from-slate-700 to-slate-800 border border-foreground/10 flex items-center justify-center text-xs sm:text-sm font-black text-white shrink-0 overflow-hidden">
+                      {currentUser?.avatarUrl ? (
+                        <img src={currentUser.avatarUrl} alt="" className="w-full h-full object-cover" />
+                      ) : (
+                        currentUser?.displayName?.charAt(0) || "U"
+                      )}
                     </div>
                   )}
                   <div className="flex-grow space-y-4">
@@ -324,7 +355,7 @@ export const CreateScoopModal = ({
                   <button
                     type="button"
                     aria-label="Ajouter un emoji"
-                    className="w-10 h-10 rounded-xl flex items-center justify-center text-muted hover:text-yellow-500 hover:bg-yellow-500/10 transition-all"
+                    className="w-10 h-10 rounded-xl flex items-center justify-center text-muted hover: yellows-500 hover:bg-yellow-500/10 transition-all"
                   >
                     <Smile size={20} />
                   </button>
@@ -347,12 +378,12 @@ export const CreateScoopModal = ({
                   <div className="relative group/publish flex-grow sm:flex-grow-0">
                     <Button
                       variant="secondary"
-                      disabled={!content.trim() || !canPublish}
+                      disabled={!content.trim() || !canPublish || isSubmitting}
                       onClick={handlePublish}
                       className="w-full sm:w-auto px-6 sm:px-8 py-3"
                       icon={<Send size={16} />}
                     >
-                      Publier
+                      {isSubmitting ? "Publication..." : "Publier"}
                     </Button>
                   </div>
                 </div>

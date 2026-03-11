@@ -1,32 +1,32 @@
-export type UserRole = "STUDENT" | "VIP" | "ADMIN";
+export type UserRole = "SIMPLE" | "VIP" | "ADMIN";
 
 export type Badge = {
   id: string;
   name: string;
-  icon: string; // Lucide icon name or emoji
+  iconUrl: string;
   description: string;
-  color: string;
 };
 
 export type User = {
   id: string;
-  name: string;
-  handle: string;
-  avatar: string;
-  role: string; // Display role like "B3 Digital"
-  type: UserRole; // Internal role for logic
   email: string;
-  campus: string;
+  displayName: string;
+  handle: string;
+  role: UserRole;
+  roleDisplay?: string;
+  campus?: string;
   bio?: string;
+  avatarUrl?: string;
+  viewCount: number;
   badges?: Badge[];
+  createdAt: string;
+  updatedAt: string;
 };
 
 export type Comment = {
   id: string;
-  author: string;
-  role: string;
+  author: User;
   content: string;
-  time: string; // Deprecated
   createdAt: string;
 };
 
@@ -52,23 +52,17 @@ export type CalendarEvent = {
 
 export type Scoop = {
   id: string;
-  user: {
-    name: string;
-    handle: string;
-    avatar: string;
-    role: string;
-    type: UserRole;
-  };
+  author: User;
   content: string;
-  time: string; // Deprecated, use createdAt
-  createdAt: string;
-  stats: {
-    comments: number;
-    likes: number;
-    views?: number;
-  };
-  campus: string;
-  image?: string;
-  hasLiked?: boolean;
+  imageUrl?: string;
   channelId?: string;
+  ipAddress?: string;
+  status: "VISIBLE" | "PENDING_MODERATION" | "REJECTED";
+  viewCount: number;
+  createdAt: string;
+  updatedAt: string;
+  // Mocked for UI if not in DB yet
+  hasLiked?: boolean;
+  likesCount?: number;
+  commentsCount?: number;
 };

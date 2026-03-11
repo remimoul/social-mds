@@ -1,14 +1,14 @@
 "use client";
 
-import { use, useEffect, useState } from "react";
+import { use, useEffect, useState, useCallback } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
 import { ProfileHeader } from "@/components/profile/ProfileHeader";
 import { ScoopCard } from "@/components/ScoopCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ScoopSkeleton } from "@/components/ui/Skeleton";
-import { MOCK_USERS, INITIAL_SCOOPS } from "@/lib/mockData";
 import type { User, Scoop } from "@/types";
 import { useAuth } from "@/context/AuthContext";
+import { useToast } from "@/context/ToastContext";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { UserX, MessageSquareOff } from "lucide-react";
 
@@ -18,38 +18,46 @@ interface ProfilePageProps {
 
 export default function ProfilePage({ params }: ProfilePageProps) {
   const { id } = use(params);
-  const { user: currentUser } = useAuth();
+  const { user: currentUser, token } = useAuth();
+  const { showToast } = useToast();
+  
   const [user, setUser] = useState<User | null>(null);
   const [userScoops, setUserScoops] = useState<Scoop[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    // Simulate fetching user and scoops
-    const fetchProfile = () => {
-      setIsLoading(true);
-      
-      // If we are looking at our own profile, use the context user
-      if (currentUser && (currentUser.id === id || currentUser.handle === id)) {
-        setUser(currentUser);
-        const scoops = INITIAL_SCOOPS.filter((s) => s.user.handle === currentUser.handle);
-        setUserScoops(scoops);
-        setIsLoading(false);
-        return;
-      }
+  const fetchProfileData = useCallback(async () => {
+    setIsLoading(true);
+    try {
+      const apiUrl = process.env.NEXT_PUBLIC_JAVA_BACK_API_URL || "http://localhost:8080";
+      const headers = {
+        "Authorization": token ? `Bearer ${token}` : "",
+      };
 
-      const foundUser = MOCK_USERS.find((u) => u.id === id || u.handle === id);
-      
-      if (foundUser) {
-        setUser(foundUser);
-        const scoops = INITIAL_SCOOPS.filter((s) => s.user.handle === foundUser.handle);
-        setUserScoops(scoops);
+      // Fetch User Info
+      const userRes = await fetch(`${apiUrl}/api/profiles/${id}`, { headers });
+      if (userRes.ok) {
+        const userData = await userRes.json();
+        setUser(userData);
+
+        // Fetch User Scoops
+        const scoopsRes = await fetch(`${apiUrl}/api/profiles/${userData.id}/posts`, { headers });
+        if (scoopsRes.ok) {
+          const scoopsData = await scoopsRes.json();
+          setUserScoops(scoopsData);
+        }
+      } else {
+        setUser(null);
       }
-      
+    } catch (err) {
+      showToast("Erreur de connexion au serveur.", "error");
+    } finally {
       setIsLoading(false);
-    };
+    }
+  }, [id, token, showToast]);
 
-    fetchProfile();
-  }, [id, currentUser]);
+  useEffect(() => {
+    fetchProfileData();
+  }, [fetchProfileData]);
 
   if (isLoading) {
     return (
@@ -83,7 +91,7 @@ export default function ProfilePage({ params }: ProfilePageProps) {
 
   return (
     <MainLayout maxWidth="max-w-5xl">
-      <PageHeader title={user.name.split(' ')[0]} showBackButton showBreadcrumbs={false} />
+      <PageHeader title={user.displayName.split(' ')[0]} showBackButton showBreadcrumbs={false} />
       
       <div className="pb-32 px-4 lg:px-0">
         <ProfileHeader user={user} />

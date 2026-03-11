@@ -4,60 +4,98 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ChevronUp,
   Image as ImageIcon,
-  Info,
   MapPin,
   RefreshCw,
   Smile,
   WifiOff,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
 import { ScoopCard } from "@/components/ScoopCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ScoopSkeleton } from "@/components/ui/Skeleton";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { useAuth } from "@/context/AuthContext";
-import { INITIAL_SCOOPS } from "@/lib/mockData";
+import { useToast } from "@/context/ToastContext";
+import type { Scoop } from "@/types";
 
 export default function FeedPage() {
-  const { canPublish, user: currentUser } = useAuth();
+  const { canPublish, user: currentUser, token } = useAuth();
+  const { showToast } = useToast();
+  
   const [showScroll, setShowScroll] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
   const [activeFilter, setActiveFilter] = useState("Récent");
   const [content, setContent] = useState("");
-  const [scoops, setScoops] = useState(INITIAL_SCOOPS);
-  const [isFetchingMore, setIsFetchingMore] = useState(false);
+  const [scoops, setScoops] = useState<Scoop[]>([]);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const observerRef = useRef<IntersectionObserver | null>(null);
-  const loadMoreRef = useRef<HTMLDivElement>(null);
+
+  const fetchScoops = useCallback(async (quiet = false) => {
+    if (!quiet) setIsLoading(true);
+    try {
+      const apiUrl = process.env.NEXT_PUBLIC_JAVA_BACK_API_URL || "http://localhost:8080";
+      const response = await fetch(`${apiUrl}/api/posts/feed`, {
+        headers: {
+          "Authorization": token ? `Bearer ${token}` : "",
+        }
+      });
+      
+      if (response.ok) {
+        const data = await response.json();
+        setScoops(data);
+      } else {
+        showToast("Erreur lors de la récupération des scoops.", "error");
+      }
+    } catch (err) {
+      showToast("Impossible de joindre le serveur.", "error");
+    } finally {
+      setIsLoading(false);
+      setIsRefreshing(false);
+    }
+  }, [token, showToast]);
 
   useEffect(() => {
-    // Simulate initial loading
-    const timer = setTimeout(() => setIsLoading(false), 1500);
-    return () => clearTimeout(timer);
-  }, []);
+    fetchScoops();
+  }, [fetchScoops]);
 
-  useEffect(() => {
-    if (isLoading || isFetchingMore) return;
-    observerRef.current = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) loadMoreScoops();
-    });
-    if (loadMoreRef.current) observerRef.current.observe(loadMoreRef.current);
-    return () => observerRef.current?.disconnect();
-  }, [isLoading, isFetchingMore, scoops]);
+  const handlePublishInline = async () => {
+    if (!canPublish || !content.trim()) return;
+    
+    setIsSubmitting(true);
+    try {
+      const apiUrl = process.env.NEXT_PUBLIC_JAVA_BACK_API_URL || "http://localhost:8080";
+      const response = await fetch(`${apiUrl}/api/posts`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          content,
+          imageUrl: null,
+          channelId: null
+        }),
+      });
 
-  const loadMoreScoops = () => {
-    setIsFetchingMore(true);
-    setTimeout(() => {
-      const moreScoops = INITIAL_SCOOPS.map((s) => ({
-        ...s,
-        id: `${s.id}-${Date.now()}-${Math.random()}`,
-      }));
-      setScoops((prev) => [...prev, ...moreScoops]);
-      setIsFetchingMore(false);
-    }, 1000);
+      if (response.ok) {
+        showToast("Votre scoop a été publié avec succès !");
+        setContent("");
+        setIsTyping(false);
+        // Refresh the feed to see the new post (it might be PENDING though)
+        fetchScoops(true);
+      } else {
+        const data = await response.json();
+        showToast(data.error || "Erreur lors de la publication.", "error");
+      }
+    } catch (err) {
+      showToast("Erreur de connexion.", "error");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   useEffect(() => {
@@ -80,7 +118,7 @@ export default function FeedPage() {
             type="button"
             onClick={() => {
               setIsRefreshing(true);
-              setTimeout(() => setIsRefreshing(false), 800);
+              fetchScoops(true);
             }}
             className={`p-2.5 rounded-full glass-feed border-foreground/10 text-muted hover:text-foreground hover:bg-foreground/5 transition-all ${isRefreshing ? "animate-spin" : ""}`}
             aria-label="Actualiser le fil"
@@ -110,23 +148,27 @@ export default function FeedPage() {
       <div className="feed-content px-4 py-10">
         <motion.div
           layout
-          className={`glass-feed mb-12 overflow-hidden transition-all duration-500 mx-auto border-foreground/10 ${isTyping ? "rounded-[2rem] p-6 max-w-xl shadow-lg dark:shadow-xl" : "rounded-full p-3 px-5 max-w-lg hover:bg-foreground/5 dark:hover:bg-foreground/5 hover:border-foreground/10"} ${!canPublish && currentUser?.type === "STUDENT" ? "opacity-60 grayscale-[0.5]" : ""}`}
+          className={`glass-feed mb-12 overflow-hidden transition-all duration-500 mx-auto border-foreground/10 ${isTyping ? "rounded-[2rem] p-6 max-w-xl shadow-lg dark:shadow-xl" : "rounded-full p-3 px-5 max-w-lg hover:bg-foreground/5 dark:hover:bg-foreground/5 hover:border-foreground/10"} ${!canPublish && currentUser?.role === "SIMPLE" ? "opacity-60 grayscale-[0.5]" : ""}`}
         >
           <div className="flex gap-3 items-center">
-            {!canPublish && currentUser?.type === "STUDENT" ? (
+            {!canPublish && currentUser?.role === "SIMPLE" ? (
               <Tooltip content="WiFi MDS Requis">
                 <div className="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center shrink-0 border border-amber-500/20 shadow-lg">
                   <WifiOff size={14} className="text-amber-500" />
                 </div>
               </Tooltip>
             ) : (
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-slate-600 to-slate-700 dark:from-slate-700 dark:to-slate-800 flex items-center justify-center font-black text-white text-[10px] shrink-0 border border-foreground/10 shadow-md">
-                {currentUser?.avatar || "R"}
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-slate-600 to-slate-700 dark:from-slate-700 dark:to-slate-800 flex items-center justify-center font-black text-white text-[10px] shrink-0 border border-foreground/10 shadow-md overflow-hidden">
+                {currentUser?.avatarUrl ? (
+                  <img src={currentUser.avatarUrl} alt="" className="w-full h-full object-cover" />
+                ) : (
+                  currentUser?.displayName?.charAt(0) || "U"
+                )}
               </div>
             )}
             <div className="flex-grow min-w-0">
               <label htmlFor="scoop-composer-input" className="sr-only italic">
-                {!canPublish && currentUser?.type === "STUDENT"
+                {!canPublish && currentUser?.role === "SIMPLE"
                   ? "Zone de rédaction (WiFi MDS requis)"
                   : "Écrire un scoop"}
               </label>
@@ -136,16 +178,14 @@ export default function FeedPage() {
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 onFocus={() => setIsTyping(true)}
-                disabled={!canPublish && currentUser?.type === "STUDENT"}
+                disabled={!canPublish && currentUser?.role === "SIMPLE"}
                 placeholder={
-                  !canPublish && currentUser?.type === "STUDENT"
+                  !canPublish && currentUser?.role === "SIMPLE"
                     ? "Connectez-vous au WiFi MDS pour scoop..."
                     : "Un scoop ?"
                 }
                 rows={1}
                 maxLength={500}
-                aria-invalid={false}
-                aria-describedby={isTyping ? "scoop-composer-actions" : undefined}
                 className={`w-full bg-transparent text-foreground placeholder:text-muted/90 placeholder:italic outline-none resize-none transition-all duration-300 focus:ring-0 ${
                   isTyping
                     ? "text-base min-h-[100px] mt-2 leading-relaxed"
@@ -163,18 +203,9 @@ export default function FeedPage() {
                     className="flex items-center justify-between pt-4 border-t border-foreground/5 mt-3"
                   >
                     <div className="flex gap-4 text-muted">
-                      <ImageIcon
-                        size={18}
-                        className="hover:text-blue-500 cursor-pointer transition-colors"
-                      />
-                      <Smile
-                        size={18}
-                        className="hover:text-blue-500 cursor-pointer transition-colors"
-                      />
-                      <MapPin
-                        size={18}
-                        className="hover:text-blue-500 cursor-pointer transition-colors"
-                      />
+                      <ImageIcon size={18} className="hover:text-blue-500 cursor-pointer transition-colors" />
+                      <Smile size={18} className="hover:text-blue-500 cursor-pointer transition-colors" />
+                      <MapPin size={18} className="hover:text-blue-500 cursor-pointer transition-colors" />
                     </div>
                     <div className="flex items-center gap-4">
                       <button
@@ -187,21 +218,14 @@ export default function FeedPage() {
                       >
                         Fermer
                       </button>
-                      <div className="relative group/publish">
-                        <button
-                          type="button"
-                          disabled={!content.trim() || !canPublish}
-                          className={`px-5 py-1.5 rounded-full font-black text-[9px] uppercase tracking-widest transition-all ${content.trim() && canPublish ? "bg-foreground text-background shadow-lg hover:opacity-90 dark:shadow-xl" : "bg-foreground/5 text-muted cursor-not-allowed"}`}
-                        >
-                          Publier
-                        </button>
-                        {!canPublish && currentUser?.type === "STUDENT" && (
-                          <div className="absolute bottom-full right-0 mb-3 px-4 py-3 rounded-2xl bg-amber-500 text-black text-[10px] font-black uppercase tracking-widest w-64 opacity-0 group-hover/publish:opacity-100 transition-all pointer-events-none shadow-2xl flex items-center gap-3 z-50">
-                            <Info size={16} />
-                            WiFi MDS Requis
-                          </div>
-                        )}
-                      </div>
+                      <button
+                        type="button"
+                        disabled={!content.trim() || !canPublish || isSubmitting}
+                        onClick={handlePublishInline}
+                        className={`px-5 py-1.5 rounded-full font-black text-[9px] uppercase tracking-widest transition-all ${content.trim() && canPublish && !isSubmitting ? "bg-foreground text-background shadow-lg hover:opacity-90 dark:shadow-xl" : "bg-foreground/5 text-muted cursor-not-allowed"}`}
+                      >
+                        {isSubmitting ? "Envoi..." : "Publier"}
+                      </button>
                     </div>
                   </motion.div>
                 )}
@@ -217,21 +241,17 @@ export default function FeedPage() {
               <ScoopSkeleton />
               <ScoopSkeleton />
             </>
-          ) : (
+          ) : scoops.length > 0 ? (
             scoops.map((scoop) => <ScoopCard key={scoop.id} scoop={scoop} />)
-          )}
-        </div>
-
-        <div
-          ref={loadMoreRef}
-          className="h-10 w-full flex items-center justify-center mt-8"
-        >
-          {isFetchingMore && (
-            <div className="flex items-center gap-3">
-              <div className="w-5 h-5 border-2 border-blue-500/20 border-t-blue-500 rounded-full animate-spin" />
-              <p className="text-[10px] font-black uppercase tracking-widest text-muted">
-                Chargement des scoops...
-              </p>
+          ) : (
+            <div className="text-center py-20 space-y-4">
+              <p className="text-muted text-sm font-medium">Aucun scoop pour le moment.</p>
+              <button 
+                onClick={() => fetchScoops()}
+                className="text-blue-500 text-xs font-bold uppercase tracking-widest"
+              >
+                Actualiser
+              </button>
             </div>
           )}
         </div>

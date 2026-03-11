@@ -1,32 +1,32 @@
 services:
   # Database Service
-  db:
-    image: postgres:15-alpine
-    container_name: social-mds-db
-    restart: always
-    environment:
-      POSTGRES_USER: ${SPRING_DATASOURCE_USERNAME}
-      POSTGRES_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
-      POSTGRES_DB: ${SPRING_DATASOURCE_DB}
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    networks:
-      - backend-network
+  # db:
+  #   image: postgres:15-alpine
+  #   container_name: social-mds-db
+  #   restart: always
+  #   environment:
+  #     POSTGRES_USER: ${SPRING_DATASOURCE_USERNAME}
+  #     POSTGRES_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+  #     POSTGRES_DB: ${SPRING_DATASOURCE_URL##*/} # Extract DB name from URL
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+  #   networks:
+  #     - backend-network
 
   # Backend Service (Java Spring Boot)
   backend:
-    image: remimoul/social-mds-backend:1.0.0
+    image: remimoul/social-mds-backend:9.9.9
     platform: linux/amd64
     container_name: social-mds-backend
     restart: always
-    depends_on:
-      db:
-        condition: service_healthy
+    # depends_on:
+    #   db:
+    #     condition: service_healthy
     environment:
       # Database Connection
       SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
@@ -35,13 +35,13 @@ services:
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
       
       # Frontend URL
-      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      FRONTEND_URL: ${FRONTEND_URL}
       
       # Mail Configuration
-      MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
-      MAIL_PORT: ${MAIL_PORT:-587}
-      MAIL_USERNAME: ${MAIL_USERNAME:-your-email@gmail.com}
-      MAIL_PASSWORD: ${MAIL_PASSWORD:-your-app-password}
+      MAIL_HOST: ${MAIL_HOST}
+      MAIL_PORT: ${MAIL_PORT}
+      MAIL_USERNAME: ${MAIL_USERNAME}
+      MAIL_PASSWORD: ${MAIL_PASSWORD}
       
       # Security
       JWT_ISSUER: ${JWT_ISSUER:-https://auth.mydigitalscoop.com}
@@ -65,7 +65,7 @@ services:
 
   # Frontend Service (Next.js)
   frontend:
-    image: remimoul/social-mds-frontend:1.0.0
+    image: remimoul/social-mds-frontend:9.9.9
     platform: linux/amd64
     container_name: social-mds-frontend
     restart: always
@@ -73,7 +73,7 @@ services:
       - backend
     environment:
       # API URL (Client side)
-      JAVA_BACK_API_URL: ${JAVA_BACK_API_URL:-http://localhost:8080}
+      JAVA_BACK_API_URL: ${JAVA_BACK_API_URL}
       # API URL (Server side for SSR)
       BACKEND_URL: http://backend:8080
     ports:

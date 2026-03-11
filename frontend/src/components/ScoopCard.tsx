@@ -51,36 +51,21 @@ export const ScoopCard = ({
   const [showComments, setShowComments] = useState(isDetailView);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [commentText, setContentText] = useState("");
-  const [comments, setComments] = useState<Comment[]>(
-    initialScoop.id === "1"
-      ? [
-          {
-            id: "c1",
-            author: "Lucie",
-            role: "B2 Digital",
-            content: "C'est clair ! On va enfin pouvoir bosser ☕️",
-            time: "1m",
-            createdAt: new Date(Date.now() - 60000).toISOString(),
-          },
-        ]
-      : [],
-  );
+  const [comments, setComments] = useState<Comment[]>([]);
 
   const handleAddComment = () => {
-    if (!commentText.trim()) return;
+    if (!commentText.trim() || !currentUser) return;
     const newComment: Comment = {
       id: Date.now().toString(),
-      author: currentUser?.name || "Utilisateur",
-      role: currentUser?.role || "Étudiant",
+      author: currentUser,
       content: commentText,
-      time: "Maintenant",
       createdAt: new Date().toISOString(),
     };
     setComments([newComment, ...comments]);
     setContentText("");
     setScoop((prev) => ({
       ...prev,
-      stats: { ...prev.stats, comments: prev.stats.comments + 1 },
+      commentsCount: (prev.commentsCount || 0) + 1,
     }));
     showToast("Commentaire ajouté !", "success");
   };
@@ -113,7 +98,7 @@ export const ScoopCard = ({
     ? MOCK_CHANNELS.find((c) => c.id === scoop.channelId)
     : null;
 
-  const isOwner = currentUser?.handle === scoop.user.handle;
+  const isOwner = currentUser?.id === scoop.author.id;
 
   return (
     <>
@@ -123,7 +108,7 @@ export const ScoopCard = ({
         viewport={{ once: true }}
         onClick={handleCardClick}
         role="article"
-        aria-label={`Scoop de ${scoop.user.name}`}
+        aria-label={`Scoop de ${scoop.author.displayName}`}
         className={`glass-card p-8 rounded-[2.5rem] shadow-2xl relative overflow-visible group mb-8 border border-foreground/10 ${
           !isDetailView
             ? "cursor-pointer hover:bg-foreground/[0.02] dark:hover:bg-foreground/[0.01] hover:border-foreground/15 transition-[background-color,border-color,transform,box-shadow] duration-200"
@@ -132,23 +117,27 @@ export const ScoopCard = ({
       >
         <div className="flex justify-between items-start mb-6 relative z-10">
           <Link 
-            href={`/profile/${scoop.user.handle}`}
+            href={`/profile/${scoop.author.handle}`}
             onClick={(e) => e.stopPropagation()}
             className="flex items-center gap-4 group/user"
           >
-            <div className="w-12 h-12 rounded-2xl bg-slate-800 dark:bg-slate-900 border border-foreground/10 flex items-center justify-center text-sm font-black uppercase text-white shadow-inner shrink-0 group-hover/user:scale-105 transition-transform">
-              {scoop.user.avatar}
+            <div className="w-12 h-12 rounded-2xl bg-slate-800 dark:bg-slate-900 border border-foreground/10 flex items-center justify-center text-sm font-black uppercase text-white shadow-inner shrink-0 group-hover/user:scale-105 transition-transform overflow-hidden">
+              {scoop.author.avatarUrl ? (
+                <img src={scoop.author.avatarUrl} alt="" className="w-full h-full object-cover" />
+              ) : (
+                scoop.author.displayName.charAt(0)
+              )}
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 mb-0.5">
                 <h3 className="font-black text-foreground text-base tracking-tight truncate group-hover/user:text-blue-600 dark:group-hover/user:text-blue-500 transition-colors">
-                  {formatUserName(scoop.user.name)}
+                  {formatUserName(scoop.author.displayName)}
                 </h3>
-                <RoleBadge role={scoop.user.type} />
+                <RoleBadge role={scoop.author.role} />
               </div>
               <div className="flex items-center gap-2">
                 <p className="text-[10px] font-bold text-muted uppercase tracking-[0.2em] truncate">
-                  {scoop.user.role}
+                  {scoop.author.roleDisplay || scoop.author.role}
                 </p>
                 {channel && (
                   <>
@@ -165,15 +154,15 @@ export const ScoopCard = ({
             {!isOwner && (
               <FollowButton
                 size="sm"
-                username={scoop.user.name}
+                username={scoop.author.displayName}
                 initialIsFollowing={false}
               />
             )}
-            <CampusBadge campus={scoop.campus} size="sm" />
+            {scoop.author.campus && <CampusBadge campus={scoop.author.campus} size="sm" />}
             <div className="relative shrink-0 overflow-visible">
               <ScoopMenu
                 isOwner={isOwner}
-                authorName={scoop.user.name}
+                authorName={scoop.author.displayName}
                 onShare={() => setIsShareModalOpen(true)}
               />
             </div>
@@ -184,10 +173,10 @@ export const ScoopCard = ({
           &ldquo;{renderContent(scoop.content)}&rdquo;
         </p>
 
-        {scoop.image && (
+        {scoop.imageUrl && (
           <div className="relative w-full h-80 rounded-[2.5rem] overflow-hidden mb-8 border border-foreground/10 shadow-2xl">
             <Image
-              src={scoop.image}
+              src={scoop.imageUrl}
               alt="Scoop visual"
               fill
               className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -208,7 +197,7 @@ export const ScoopCard = ({
               className={`flex items-center gap-2.5 transition-all hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-lg ${showComments ? "text-blue-600 dark:text-blue-500 font-black" : "text-muted hover:text-blue-600 dark:hover:text-blue-500"}`}
             >
               <MessageSquare size={20} />
-              <span className="text-sm font-black">{scoop.stats.comments}</span>
+              <span className="text-sm font-black">{scoop.commentsCount || 0}</span>
             </button>
 
             <button
@@ -221,15 +210,15 @@ export const ScoopCard = ({
             </button>
 
             <LikeButton
-              count={scoop.stats.likes}
+              count={scoop.likesCount || 0}
               initialLiked={scoop.hasLiked}
               onClick={() => {}}
             />
           </div>
 
           <div className="flex items-center gap-6">
-            {(isOwner || currentUser?.type === "ADMIN") && scoop.stats.views !== undefined && (
-              <ViewCounter count={scoop.stats.views} />
+            {(isOwner || currentUser?.role === "ADMIN") && scoop.viewCount !== undefined && (
+              <ViewCounter count={scoop.viewCount} />
             )}
             <button
               type="button"
@@ -254,8 +243,12 @@ export const ScoopCard = ({
               className="mt-6 pt-6 border-t border-foreground/10 dark:border-foreground/5 space-y-6"
             >
               <div className="flex gap-4 items-center">
-                <div className="w-8 h-8 rounded-full bg-foreground/5 flex items-center justify-center text-[10px] font-black border border-foreground/10 shrink-0 text-muted">
-                  {currentUser?.avatar || "R"}
+                <div className="w-8 h-8 rounded-full bg-foreground/5 flex items-center justify-center text-[10px] font-black border border-foreground/10 shrink-0 text-muted overflow-hidden">
+                  {currentUser?.avatarUrl ? (
+                    <img src={currentUser.avatarUrl} alt="" className="w-full h-full object-cover" />
+                  ) : (
+                    currentUser?.displayName?.charAt(0) || "U"
+                  )}
                 </div>
                 <div className="relative flex-grow min-w-0">
                   <label htmlFor={`scoop-comment-${scoop.id}`} className="sr-only">
@@ -286,12 +279,16 @@ export const ScoopCard = ({
                     key={c.id}
                     className="flex gap-3 animate-in fade-in slide-in-from-left-2 duration-300"
                   >
-                    <div className="w-7 h-7 rounded-full bg-foreground/5 border border-foreground/10 flex items-center justify-center text-[9px] font-black text-muted shrink-0 uppercase">
-                      {c.author[0]}
+                    <div className="w-7 h-7 rounded-full bg-foreground/5 border border-foreground/10 flex items-center justify-center text-[9px] font-black text-muted shrink-0 uppercase overflow-hidden">
+                      {c.author.avatarUrl ? (
+                        <img src={c.author.avatarUrl} alt="" className="w-full h-full object-cover" />
+                      ) : (
+                        c.author.displayName[0]
+                      )}
                     </div>
                     <div className="space-y-1">
                       <p className="text-[10px] font-black text-foreground/60">
-                        {c.author} • {c.role}{" "}
+                        {c.author.displayName} • {c.author.roleDisplay || c.author.role}{" "}
                         <span className="text-muted ml-2 font-bold uppercase tracking-tighter">
                           {formatRelativeDate(c.createdAt)}
                         </span>
