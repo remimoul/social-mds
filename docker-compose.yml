@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # Database Service
   db:
@@ -22,7 +20,8 @@ services:
 
   # Backend Service (Java Spring Boot)
   backend:
-    image: remimoul/social-mds-backend:latest
+    image: remimoul/social-mds-backend:1.0.0
+    platform: linux/amd64
     container_name: social-mds-backend
     restart: always
     depends_on:
@@ -30,9 +29,9 @@ services:
         condition: service_healthy
     environment:
       # Database Connection
-      DATABASE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-social_mds}
-      DATABASE_USER: ${POSTGRES_USER:-social_user}
-      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-social_password}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-social_mds}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-social_user}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-social_password}
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
       
       # Frontend URL
@@ -66,7 +65,8 @@ services:
 
   # Frontend Service (Next.js)
   frontend:
-    image: remimoul/social-mds-frontend:latest
+    image: remimoul/social-mds-frontend:1.0.0
+    platform: linux/amd64
     container_name: social-mds-frontend
     restart: always
     depends_on:
