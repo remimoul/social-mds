@@ -37,7 +37,6 @@ next-env.d.ts
 
 docs/public
 .pnpm-store
-
 frontend/node_modules
 frontend/.next
 frontend/out
@@ -45,3 +44,4 @@ frontend/build
 frontend/.vercel
 frontend/.env*.local
 frontend/.env
+frontend/next-env.d.ts

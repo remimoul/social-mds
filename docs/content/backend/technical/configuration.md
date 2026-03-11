@@ -37,6 +37,7 @@ Le backend utilise les propriétés Spring Boot standard pour la connexion Postg
 | :--- | :--- | :--- | :--- |
 | `server.port` | - | Port d'écoute du serveur | `8080` |
 | `mds.magic-link.base-url` | `BASE_URL` | URL du frontend pour les liens | `http://localhost:3000` |
+| `app.security.cors.allowed-origins` | `ALLOWED_ORIGINS` | Liste des URLs autorisées (CORS) | `http://localhost:3000,http://127.0.0.1:3000,http://localhost:8080` |
 
 ---
 

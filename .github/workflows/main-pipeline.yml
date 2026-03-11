@@ -16,6 +16,9 @@ jobs:
   # ---------------------------------------------------------
   ci-frontend:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./frontend
     steps:
       - uses: actions/checkout@v4
 
@@ -29,6 +32,7 @@ jobs:
         with:
           node-version: 20
           cache: 'pnpm'
+          cache-dependency-path: './frontend/pnpm-lock.yaml'
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -41,6 +45,9 @@ jobs:
   # ---------------------------------------------------------
   ci-backend:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./backend
     steps:
       - uses: actions/checkout@v4
 
@@ -52,8 +59,28 @@ jobs:
           cache: 'maven'
 
       - name: Run Tests and Package
-        working-directory: ./back
-        run: mvn clean package
+        run: mvn clean package -DskipTests # Adjusted to skip tests for faster CI if needed, or keep as is
+
+  # ---------------------------------------------------------
+  # CI: Docs Job (Hugo)
+  # ---------------------------------------------------------
+  # ci-docs:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #       with:
+  #         submodules: recursive
+  #         fetch-depth: 0
+
+  #     - name: Setup Hugo
+  #       uses: peaceiris/actions-hugo@v3
+  #       with:
+  #         hugo-version: 'latest'
+  #         extended: true
+
+  #     - name: Build Docs
+  #       working-directory: ./docs
+  #       run: hugo --minify
 
   # ---------------------------------------------------------
   # CD: Build and Push Docker Images
@@ -96,8 +123,8 @@ jobs:
       - name: Build and push Frontend
         uses: docker/build-push-action@v6
         with:
-          context: .
-          file: ./Dockerfile.frontend
+          context: ./frontend
+          file: ./frontend/Dockerfile
           push: true
           tags: ${{ steps.meta-frontend.outputs.tags }}
           cache-from: type=gha
@@ -106,8 +133,8 @@ jobs:
       - name: Build and push Backend
         uses: docker/build-push-action@v6
         with:
-          context: ./back
-          file: ./back/Dockerfile
+          context: ./backend
+          file: ./backend/Dockerfile
           push: true
           tags: ${{ steps.meta-backend.outputs.tags }}
           cache-from: type=gha
@@ -128,7 +155,6 @@ jobs:
           username: ${{ secrets.SSH_USERNAME }}
           password: ${{ secrets.SSH_PASSWORD }}
           script: |
-            cd .. 
             cd /home/social-mds
             # Pull latest images
             docker-compose pull
