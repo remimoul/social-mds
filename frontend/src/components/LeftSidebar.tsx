@@ -47,7 +47,7 @@ const LeftSidebar = ({
 
   // Calculate Badge Counts
   const unreadMessagesCount = chatConversations.filter(
-    (c) => !c.lastMessage.isRead && c.lastMessage.senderId !== "1",
+    (c) => c.lastMessage && !c.lastMessage.isRead && c.lastMessage.senderId !== currentUser?.id,
   ).length;
   const unreadNotificationsCount = 3; // Simulated count
 
@@ -73,7 +73,7 @@ const LeftSidebar = ({
     );
   };
 
-  const dashboardHref = currentUser?.type === "ADMIN" ? "/admin" : "/dashboard";
+  const dashboardHref = currentUser?.role === "ADMIN" ? "/admin" : "/dashboard";
 
   const menuItems = [
     { icon: <Home size={22} />, label: "Accueil", href: "/feed" },
@@ -102,7 +102,7 @@ const LeftSidebar = ({
     <div
       className={cn(
         "h-full flex flex-col sidebar-glass lg:rounded-r-[40px] pointer-events-auto relative",
-        currentUser?.type === "VIP" && "vip-sidebar-premium",
+        currentUser?.role === "VIP" && "vip-sidebar-premium",
       )}
     >
       <div className="shrink-0 pt-10 pb-8 flex justify-between items-center px-6 lg:px-10">
@@ -157,7 +157,7 @@ const LeftSidebar = ({
                   ? unreadMessagesCount
                   : undefined
             }
-            isVip={currentUser?.type === "VIP"}
+            isVip={currentUser?.role === "VIP"}
           />
         ))}
 
@@ -177,7 +177,10 @@ const LeftSidebar = ({
         {currentUser && (
           <Link href={`/profile/${currentUser.handle}`} className="w-full">
             <SidebarProfile
-              {...currentUser}
+              name={currentUser.displayName}
+              email={currentUser.email}
+              avatar={currentUser.avatarUrl || currentUser.displayName[0]}
+              type={currentUser.role}
               isExpanded={mobile ? true : isExpanded}
             />
           </Link>

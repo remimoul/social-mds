@@ -12,6 +12,7 @@ import {
   WifiOff,
   X,
 } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { CampusBadge } from "@/components/ui/CampusBadge";
@@ -210,12 +211,13 @@ export const CreateScoopModal = ({
                       </div>
                     </Tooltip>
                   ) : (
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-tr from-slate-700 to-slate-800 border border-foreground/10 flex items-center justify-center text-xs sm:text-sm font-black text-white shrink-0 overflow-hidden">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-tr from-slate-700 to-slate-800 border border-foreground/10 flex items-center justify-center text-xs sm:text-sm font-black text-white shrink-0 overflow-hidden relative">
                       {currentUser?.avatarUrl ? (
-                        <img
+                        <Image
                           src={currentUser.avatarUrl}
                           alt=""
-                          className="w-full h-full object-cover"
+                          fill
+                          className="object-cover"
                         />
                       ) : (
                         currentUser?.displayName?.charAt(0) || "U"
@@ -237,11 +239,14 @@ export const CreateScoopModal = ({
                           const key = `img-preview-${i}`;
                           return (
                             <div key={key} className="relative group shrink-0">
-                              <img
-                                src={img}
-                                alt="Preview"
-                                className="w-24 h-24 sm:w-32 sm:h-32 object-cover rounded-xl sm:rounded-2xl border border-foreground/10"
-                              />
+                              <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-xl sm:rounded-2xl border border-foreground/10 overflow-hidden relative">
+                                <Image
+                                  src={img}
+                                  alt="Preview"
+                                  fill
+                                  className="object-cover"
+                                />
+                              </div>
                               <button
                                 type="button"
                                 onClick={() =>
@@ -289,7 +294,7 @@ export const CreateScoopModal = ({
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 10 }}
-                          className="absolute bottom-full mb-2 left-0 right-0 glass-card border-foreground/10 bg-background/95 dark:bg-[#0f172a] rounded-xl sm:rounded-2xl overflow-hidden z-10 shadow-2xl"
+                          className="absolute bottom-full mb-2 left-0 right-0 glass-card border border-foreground/10 bg-background/95 dark:bg-[#0f172a] rounded-xl sm:rounded-2xl overflow-hidden z-10 shadow-2xl"
                         >
                           {CAMPUSES.map((c) => (
                             <button
@@ -366,7 +371,7 @@ export const CreateScoopModal = ({
                   <button
                     type="button"
                     aria-label="Ajouter un emoji"
-                    className="w-10 h-10 rounded-xl flex items-center justify-center text-muted hover: yellows-500 hover:bg-yellow-500/10 transition-all"
+                    className="w-10 h-10 rounded-xl flex items-center justify-center text-muted hover:text-yellow-500 hover:bg-yellow-500/10 transition-all"
                   >
                     <Smile size={20} />
                   </button>
@@ -392,6 +397,7 @@ export const CreateScoopModal = ({
                       disabled={!content.trim() || !canPublish || isSubmitting}
                       onClick={handlePublish}
                       className="w-full sm:w-auto px-6 sm:px-8 py-3"
+                      isLoading={isSubmitting}
                       icon={<Send size={16} />}
                     >
                       {isSubmitting ? "Publication..." : "Publier"}

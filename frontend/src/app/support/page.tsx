@@ -106,7 +106,7 @@ export default function SupportPage() {
           </div>
 
           <div className="space-y-4">
-            {faq.map((item) => (
+            {faq.map((item, i) => (
               <motion.div
                 key={item.q}
                 initial={{ opacity: 0, y: 10 }}

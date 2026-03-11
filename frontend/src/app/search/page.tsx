@@ -15,7 +15,8 @@ import { CampusBadge } from "@/components/ui/CampusBadge";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ScoopSkeleton, UserSkeleton } from "@/components/ui/Skeleton";
 import { INITIAL_SCOOPS, MOCK_USERS } from "@/lib/mockData";
-import type { Scoop } from "@/types";
+import type { Scoop, User } from "@/types";
+import Image from "next/image";
 
 const SearchContent = () => {
   const router = useRouter();
@@ -27,7 +28,7 @@ const SearchContent = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [results, setResults] = useState<{
     scoops: Scoop[];
-    users: typeof MOCK_USERS;
+    users: User[];
   }>({
     scoops: [],
     users: [],
@@ -42,11 +43,11 @@ const SearchContent = () => {
       const filteredScoops = INITIAL_SCOOPS.filter(
         (s) =>
           s.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          s.user.name.toLowerCase().includes(searchTerm.toLowerCase()),
+          s.author.displayName.toLowerCase().includes(searchTerm.toLowerCase()),
       );
       const filteredUsers = MOCK_USERS.filter(
         (u) =>
-          u.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          u.displayName.toLowerCase().includes(searchTerm.toLowerCase()) ||
           u.handle.toLowerCase().includes(searchTerm.toLowerCase()),
       );
 
@@ -168,25 +169,29 @@ const SearchContent = () => {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {results.users.map((user) => (
                       <div
-                        key={user.handle}
+                        key={user.id}
                         className="glass-card p-6 rounded-3xl border-white/10 flex items-center justify-between group hover:bg-white/[0.02] transition-all cursor-pointer"
                       >
                         <div className="flex items-center gap-4">
-                          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-slate-800 to-slate-700 flex items-center justify-center font-black text-white shadow-inner border border-white/5">
-                            {user.avatar}
+                          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-slate-800 to-slate-700 flex items-center justify-center font-black text-white shadow-inner border border-white/5 overflow-hidden relative">
+                            {user.avatarUrl ? (
+                              <Image src={user.avatarUrl} alt={user.displayName} fill className="object-cover" />
+                            ) : (
+                              user.displayName[0]
+                            )}
                           </div>
                           <div>
                             <p className="text-sm font-black text-white group-hover:text-blue-400 transition-colors">
-                              {user.name}
+                              {user.displayName}
                             </p>
                             <div className="flex items-center gap-2">
                               <p className="text-[10px] text-white/20 font-black uppercase tracking-widest">
-                                @{user.handle}
+                                {user.handle}
                               </p>
                               <span className="text-[10px] text-white/10">
                                 •
                               </span>
-                              <CampusBadge campus={user.campus} size="sm" />
+                              {user.campus && <CampusBadge campus={user.campus} size="sm" />}
                             </div>
                           </div>
                         </div>

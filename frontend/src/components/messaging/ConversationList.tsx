@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Trash2 } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import type { LocalConversation } from "@/hooks/useMessaging";
@@ -97,17 +98,18 @@ export const ConversationList = ({
                           className={`flex items-center ${isCollapsed ? "justify-center" : "gap-4"}`}
                         >
                           <div
-                            className={`w-12 h-12 rounded-2xl flex items-center justify-center font-black text-white text-xs border transition-all duration-500 shadow-lg shrink-0 ${
+                            className={`w-12 h-12 rounded-2xl flex items-center justify-center font-black text-white text-xs border transition-all duration-500 shadow-lg shrink-0 overflow-hidden relative ${
                               isActive
                                 ? "bg-blue-600 border-blue-400 scale-110"
                                 : "bg-gradient-to-tr from-slate-600 to-slate-700 dark:from-slate-700 dark:to-slate-800 border-foreground/10"
                             }`}
                           >
                             {otherParticipant?.avatarUrl ? (
-                              <img
+                              <Image
                                 src={otherParticipant.avatarUrl}
                                 alt=""
-                                className="w-full h-full object-cover rounded-2xl"
+                                fill
+                                className="object-cover"
                               />
                             ) : (
                               otherParticipant?.displayName[0]

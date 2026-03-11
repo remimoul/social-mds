@@ -16,7 +16,7 @@ export const RoleBadge = ({
   showIcon = true,
 }: RoleBadgeProps) => {
   const config = {
-    STUDENT: {
+    SIMPLE: {
       label: "Étudiant",
       styles: "border-blue-500/30 text-blue-500 bg-blue-500/5",
       icon: <User size={10} />,

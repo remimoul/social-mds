@@ -17,15 +17,15 @@ import { ConfirmModal } from "@/components/ui/ConfirmModal";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useToast } from "@/context/ToastContext";
+import Image from "next/image";
 
 import { formatRelativeDate } from "@/lib/utils";
 
 type Notification = {
   id: string;
   type: "LIKE" | "COMMENT" | "FOLLOW" | "REPOST" | "SYSTEM";
-  user?: { name: string; avatar: string };
+  user?: { displayName: string; avatarUrl: string };
   content: string;
-  time: string; // Deprecated
   createdAt: string;
   read: boolean;
   scoopId?: string;
@@ -35,9 +35,8 @@ const MOCK_NOTIFS: Notification[] = [
   {
     id: "1",
     type: "LIKE",
-    user: { name: "Sophie Dev", avatar: "S" },
+    user: { displayName: "Sophie BERTRAND", avatarUrl: "https://ui-avatars.com/api/?name=Sophie+Bertrand" },
     content: "a aimé votre scoop sur le TP Docker.",
-    time: "2m",
     createdAt: new Date(Date.now() - 120000).toISOString(),
     read: false,
     scoopId: "2",
@@ -45,9 +44,8 @@ const MOCK_NOTIFS: Notification[] = [
   {
     id: "2",
     type: "COMMENT",
-    user: { name: "Marc BDE", avatar: "M" },
+    user: { displayName: "Marc DUPONT", avatarUrl: "https://ui-avatars.com/api/?name=Marc+Dupont" },
     content: "a commenté: 'On s'occupe de la machine à café !'",
-    time: "15m",
     createdAt: new Date(Date.now() - 900000).toISOString(),
     read: false,
     scoopId: "1",
@@ -56,7 +54,6 @@ const MOCK_NOTIFS: Notification[] = [
     id: "3",
     type: "SYSTEM",
     content: "Votre scoop a été validé par la modération.",
-    time: "1h",
     createdAt: new Date(Date.now() - 3600000).toISOString(),
     read: true,
     scoopId: "1",
@@ -64,18 +61,16 @@ const MOCK_NOTIFS: Notification[] = [
   {
     id: "4",
     type: "FOLLOW",
-    user: { name: "Julie Design", avatar: "J" },
+    user: { displayName: "Julie DESIGN", avatarUrl: "https://ui-avatars.com/api/?name=Julie+Design" },
     content: "commence à vous suivre.",
-    time: "3h",
     createdAt: new Date(Date.now() - 10800000).toISOString(),
     read: true,
   },
   {
     id: "5",
     type: "REPOST",
-    user: { name: "Thomas Dev", avatar: "T" },
+    user: { displayName: "Thomas DEV", avatarUrl: "https://ui-avatars.com/api/?name=Thomas+Dev" },
     content: "a partagé votre scoop.",
-    time: "5h",
     createdAt: new Date(Date.now() - 18000000).toISOString(),
     read: true,
     scoopId: "2",
@@ -191,8 +186,12 @@ export default function NotificationsPage() {
               >
                 <div className="w-12 h-12 rounded-full bg-foreground/5 border border-foreground/10 flex items-center justify-center shrink-0 relative">
                   {n.user ? (
-                    <div className="w-full h-full rounded-full bg-gradient-to-tr from-slate-600 to-slate-700 dark:from-slate-700 dark:to-slate-800 flex items-center justify-center font-black text-xs text-white">
-                      {n.user.avatar}
+                    <div className="w-full h-full rounded-full bg-gradient-to-tr from-slate-600 to-slate-700 dark:from-slate-700 dark:to-slate-800 flex items-center justify-center font-black text-xs text-white overflow-hidden relative">
+                      {n.user.avatarUrl ? (
+                        <Image src={n.user.avatarUrl} alt={n.user.displayName} fill className="object-cover" />
+                      ) : (
+                        n.user.displayName[0]
+                      )}
                     </div>
                   ) : (
                     <ShieldCheck size={20} className="text-amber-500" />
@@ -205,7 +204,7 @@ export default function NotificationsPage() {
                 <div className="flex-grow space-y-1">
                   <p className="text-sm text-foreground/90 leading-tight">
                     {n.user && (
-                      <span className="font-black mr-1">{n.user.name}</span>
+                      <span className="font-black mr-1">{n.user.displayName}</span>
                     )}
                     <span
                       className={

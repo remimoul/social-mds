@@ -66,3 +66,20 @@ export type Scoop = {
   likesCount?: number;
   commentsCount?: number;
 };
+
+export type Message = {
+  id: string;
+  conversation: Conversation;
+  sender: User;
+  content: string;
+  ipAddress?: string;
+  status: "VISIBLE" | "PENDING_MODERATION";
+  createdAt: string;
+};
+
+export type Conversation = {
+  id: string;
+  participants: User[];
+  createdAt: string;
+  updatedAt: string;
+};

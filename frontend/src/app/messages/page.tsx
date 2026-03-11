@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ChevronLeft, MoreVertical, Plus, Search, Send } from "lucide-react";
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
 import { ConversationList } from "@/components/messaging/ConversationList";
@@ -48,9 +49,8 @@ export default function MessagesPage() {
   );
 
   const chatPartner = activeConversation?.participants.find(
-    (p) => p.id !== user?.id,
+    (p: any) => p.id !== user?.id,
   );
-
   return (
     <MainLayout maxWidth="max-w-[1400px]">
       <div className="flex h-[calc(100vh-120px)] bg-foreground/[0.02] dark:bg-background/20 rounded-[3rem] border border-foreground/10 overflow-hidden shadow-2xl backdrop-blur-sm mt-4 mx-4">
@@ -147,10 +147,11 @@ export default function MessagesPage() {
                 <div className="flex items-center gap-4 ml-12 lg:ml-0">
                   <div className="w-10 h-10 rounded-2xl bg-slate-800 border border-foreground/10 flex items-center justify-center text-xs font-black text-white shadow-lg overflow-hidden relative">
                     {chatPartner?.avatarUrl ? (
-                      <motion.img
+                      <Image
                         src={chatPartner.avatarUrl}
                         alt={chatPartner.displayName}
-                        className="w-full h-full object-cover"
+                        fill
+                        className="object-cover"
                       />
                     ) : (
                       chatPartner?.displayName[0] || "?"
@@ -182,8 +183,9 @@ export default function MessagesPage() {
                   {messages[selectedConversationId]?.map((msg) => (
                     <MessageBubble
                       key={msg.id}
-                      message={msg}
-                      isOwn={msg.senderId === user?.id}
+                      content={msg.content}
+                      sentAt={msg.sentAt}
+                      isMe={msg.senderId === user?.id}
                     />
                   ))}
                   <div ref={messagesEndRef} />

@@ -17,10 +17,6 @@ export default function AdminLayout({
       sidebar={<AdminSidebar />}
       maxWidth="max-w-none"
       contentClassName="lg:ml-[var(--sidebar-collapsed-width)] px-6 lg:px-12 pb-20 pt-24 transition-all duration-500"
-      glowColors={{
-        top: "bg-blue-950/20",
-        bottom: "bg-indigo-950/20",
-      }}
     >
       {/* Floating Mobile Burger Button for Admin */}
       <button

@@ -10,10 +10,6 @@ interface BaseLayoutProps {
   rightPanel?: ReactNode;
   maxWidth?: string;
   contentClassName?: string;
-  glowColors?: {
-    top?: string;
-    bottom?: string;
-  };
 }
 
 export const BaseLayout = ({
@@ -22,10 +18,6 @@ export const BaseLayout = ({
   rightPanel,
   maxWidth = "max-w-[650px]",
   contentClassName,
-  glowColors = {
-    top: "bg-blue-600/10",
-    bottom: "bg-purple-600/10",
-  },
 }: BaseLayoutProps) => {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-blue-500/30 overflow-x-hidden relative transition-colors duration-500">
