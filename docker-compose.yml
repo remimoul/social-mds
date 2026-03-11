@@ -5,13 +5,13 @@ services:
     container_name: social-mds-db
     restart: always
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-social_user}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-social_password}
-      POSTGRES_DB: ${POSTGRES_DB:-social_mds}
+      POSTGRES_USER: ${SPRING_DATASOURCE_USERNAME}
+      POSTGRES_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      POSTGRES_DB: ${SPRING_DATASOURCE_DB}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-social_user} -d ${POSTGRES_DB:-social_mds}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -29,9 +29,9 @@ services:
         condition: service_healthy
     environment:
       # Database Connection
-      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-social_mds}
-      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-social_user}
-      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-social_password}
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
       
       # Frontend URL

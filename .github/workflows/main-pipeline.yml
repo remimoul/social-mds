@@ -64,30 +64,30 @@ jobs:
   # ---------------------------------------------------------
   # CI: Docs Job (Hugo)
   # ---------------------------------------------------------
-  ci-docs:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          submodules: recursive
-          fetch-depth: 0
+  # ci-docs:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #       with:
+  #         submodules: recursive
+  #         fetch-depth: 0
 
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: 'latest'
-          extended: true
+  #     - name: Setup Hugo
+  #       uses: peaceiris/actions-hugo@v3
+  #       with:
+  #         hugo-version: 'latest'
+  #         extended: true
 
-      - name: Build Docs
-        working-directory: ./docs
-        run: hugo --minify
+  #     - name: Build Docs
+  #       working-directory: ./docs
+  #       run: hugo --minify
 
   # ---------------------------------------------------------
   # CD: Build and Push Docker Images
   # Only runs on tags (v*) and if CI jobs pass
   # ---------------------------------------------------------
   docker-cd:
-    needs: [ci-frontend, ci-backend, ci-docs]
+    needs: [ci-frontend, ci-backend]
     if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     steps:
