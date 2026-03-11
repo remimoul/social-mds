@@ -4,7 +4,6 @@ import com.mds.social.model.AuthToken;
 import com.mds.social.model.Role;
 import com.mds.social.model.User;
 import com.mds.social.repository.AuthTokenRepository;
-import com.mds.social.repository.AuthorizedEmailRepository;
 import com.mds.social.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
@@ -13,94 +12,92 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
-import java.util.Arrays;
 import java.util.Optional;
 import java.util.UUID;
 
 @Service
 public class AuthService {
 
+    private final MailingListService mailingListService;
     private final AuthTokenRepository authTokenRepository;
-    private final AuthorizedEmailRepository authorizedEmailRepository;
     private final UserRepository userRepository;
     private final JavaMailSender mailSender;
 
-    @Value("${app.frontend.url:http://localhost:3000}")
-    private String frontendUrl;
+    @Value("${mds.magic-link.base-url:http://localhost:3000}")
+    private String baseUrl;
 
-    @Value("${app.auth.allowed-domains:mydigitalschool.com,mds.fr}")
-    private String allowedDomains;
+    @Value("${mds.magic-link.sender-email:your-email@gmail.com}")
+    private String fromEmail;
 
-    public AuthService(AuthTokenRepository authTokenRepository, 
-                       AuthorizedEmailRepository authorizedEmailRepository,
+    public AuthService(MailingListService mailingListService, 
+                       AuthTokenRepository authTokenRepository, 
                        UserRepository userRepository,
                        JavaMailSender mailSender) {
+        this.mailingListService = mailingListService;
         this.authTokenRepository = authTokenRepository;
-        this.authorizedEmailRepository = authorizedEmailRepository;
         this.userRepository = userRepository;
         this.mailSender = mailSender;
     }
 
-    public void sendMagicLink(String email) {
-        String token = createAndSaveToken(email);
-        String magicLink = frontendUrl + "/auth/callback?token=" + token;
-        
-        // Envoi de l'email (hors transaction pour éviter rollback)
-        try {
-            SimpleMailMessage message = new SimpleMailMessage();
-            message.setTo(email);
-            message.setSubject("Ton MagicLink MyDigitalScoop");
-            message.setText("Clique ici pour te connecter : " + magicLink);
-            mailSender.send(message);
-        } catch (Exception e) {
-            System.err.println("ERREUR CRITIQUE ENVOI MAIL : " + e.getMessage());
-            e.printStackTrace();
-        }
-    }
-
+    /**
+     * Sends a MagicLink to the user if authorized.
+     */
     @Transactional
-    public String createAndSaveToken(String email) {
-        boolean isAllowedDomain = Arrays.stream(allowedDomains.split(","))
-                .anyMatch(domain -> email.endsWith("@" + domain.trim()));
-
-        if (!isAllowedDomain) {
-            throw new IllegalArgumentException("Email académique requis (domaines autorisés : " + allowedDomains + ")");
+    public void sendMagicLink(String email) {
+        if (!mailingListService.isAuthorized(email)) {
+            throw new IllegalArgumentException("Email non autorisé.");
         }
 
-        if (!authorizedEmailRepository.existsByEmail(email)) {
-            throw new IllegalArgumentException("Email non autorisé dans la mailing list.");
-        }
-
-        // Nettoyer les anciens tokens pour cet email
-        authTokenRepository.deleteByEmail(email);
-
+        // Generate token
         String token = UUID.randomUUID().toString();
         AuthToken authToken = new AuthToken(token, email, LocalDateTime.now().plusMinutes(15));
         authTokenRepository.save(authToken);
-        
-        return token;
+
+        // Send email
+        String link = baseUrl + "/auth/callback?token=" + token;
+        sendEmail(email, link);
     }
 
+    private void sendEmail(String to, String link) {
+        SimpleMailMessage message = new SimpleMailMessage();
+        message.setFrom(fromEmail);
+        message.setTo(to);
+        message.setSubject("Lien magique MyDigitalScoop");
+        message.setText("Cliquez ici pour vous connecter : " + link);
+        
+        try {
+            mailSender.send(message);
+        } catch (Exception e) {
+            // Log error but don't fail in development if mail server is not configured
+            System.err.println("Failed to send email: " + e.getMessage());
+            System.out.println("MAGIC LINK: " + link);
+        }
+    }
+
+    /**
+     * Verifies the token and returns the corresponding user.
+     */
     @Transactional
     public Optional<User> verifyToken(String token) {
-        Optional<AuthToken> authTokenOpt = authTokenRepository.findByToken(token);
+        Optional<AuthToken> tokenOpt = authTokenRepository.findByToken(token);
         
-        if (authTokenOpt.isEmpty() || authTokenOpt.get().isExpired()) {
+        if (tokenOpt.isEmpty() || tokenOpt.get().isExpired()) {
             return Optional.empty();
         }
 
-        AuthToken authToken = authTokenOpt.get();
+        AuthToken authToken = tokenOpt.get();
         String email = authToken.getEmail();
-
+        
         Optional<User> userOpt = userRepository.findByEmail(email);
         User user;
+        
         if (userOpt.isEmpty()) {
-            // Créer l'utilisateur s'il n'existe pas
-            String displayName = email.split("@")[0].replace(".", " ");
+            // Create user automatically upon first connection
+            String name = email.split("@")[0].replace(".", " ");
             user = User.builder()
                 .email(email)
-                .displayName(displayName)
-                .role(Role.SIMPLE) // Par défaut étudiant
+                .displayName(name)
+                .role(Role.SIMPLE) // Default student
                 .build();
             user = userRepository.save(user);
         } else {
