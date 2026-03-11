@@ -20,7 +20,7 @@ services:
 
   # Backend Service (Java Spring Boot)
   backend:
-    image: remimoul/social-mds-backend:9.9.9
+    image: remimoul/social-mds-backend:1.0.1
     platform: linux/amd64
     container_name: social-mds-backend
     restart: always
@@ -51,12 +51,12 @@ services:
       MDS_AUTHORIZED_DOMAINS: ${MDS_AUTHORIZED_DOMAINS:-my-digital-school.org,mds.fr}
       MDS_WIFI_IP_RANGES: ${MDS_WIFI_IP_RANGES}
       MDS_WIFI_IP_PREFIX: ${MDS_WIFI_IP_PREFIX}
-
+      JWT_SECRET: ${JWT_SECRET}
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS}
     ports:
       - "8080:8080"
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8080/actuator/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -67,7 +67,7 @@ services:
 
   # Frontend Service (Next.js)
   frontend:
-    image: remimoul/social-mds-frontend:9.9.9
+    image: remimoul/social-mds-frontend:1.0.1
     platform: linux/amd64
     container_name: social-mds-frontend
     restart: always
@@ -77,8 +77,8 @@ services:
       # API URL (Client side)
       JAVA_BACK_API_URL: ${JAVA_BACK_API_URL}
       # API URL (Server side for SSR)
-      BACKEND_URL: http://localhost:8080
-      NEXT_PUBLIC_API_URL: http://localhost:8080
+      BACKEND_URL: http://127.0.0.1:8080
+      NEXT_PUBLIC_API_URL: http://127.0.0.1:8080
     ports:
       - "3000:3000"
     networks:

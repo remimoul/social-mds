@@ -33,16 +33,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
 
         final String authHeader = request.getHeader("Authorization");
-        final String jwt;
-        final String userEmail;
 
+        // SI PAS DE TOKEN -> ON CONTINUE DIRECTEMENT LA CHAINE
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-            logger.debug("No Bearer token found in header for path: {}", request.getServletPath());
             filterChain.doFilter(request, response);
             return;
         }
 
-        jwt = authHeader.substring(7);
+        final String jwt = authHeader.substring(7);
         try {
             Claims claims = Jwts.parserBuilder()
                     .setSigningKey(getSignInKey())
@@ -50,12 +48,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     .parseClaimsJws(jwt)
                     .getBody();
 
-            userEmail = claims.getSubject();
+            String userEmail = claims.getSubject();
             String role = claims.get("role", String.class);
-            logger.debug("JWT Decoded - Email: {}, Role: {}", userEmail, role);
 
             if (userEmail != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-                // Ensure the role has the ROLE_ prefix for Spring Security (e.g., ROLE_SIMPLE, ROLE_ADMIN)
                 String formattedRole = role.startsWith("ROLE_") ? role : "ROLE_" + role;
                 SimpleGrantedAuthority authority = new SimpleGrantedAuthority(formattedRole);
                 
@@ -65,10 +61,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                         Collections.singletonList(authority)
                 );
                 SecurityContextHolder.getContext().setAuthentication(authToken);
-                logger.debug("Authentication set for user: {} with role: {}", userEmail, formattedRole);
+                logger.debug("Authenticated user: {}", userEmail);
             }
         } catch (Exception e) {
-            logger.error("JWT authentication failed: {}", e.getMessage());
+            logger.error("JWT Error: {}", e.getMessage());
+            // Même en cas d'erreur JWT, on laisse filtrer. 
+            // C'est le SecurityConfig qui bloquera les routes privées plus tard.
         }
 
         filterChain.doFilter(request, response);
