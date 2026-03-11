@@ -51,6 +51,8 @@ services:
       MDS_AUTHORIZED_DOMAINS: ${MDS_AUTHORIZED_DOMAINS:-my-digital-school.org,mds.fr}
       MDS_WIFI_IP_RANGES: ${MDS_WIFI_IP_RANGES:-127.0.0.1,0:0:0:0:0:0:0:1,192.168.1.1}
       MDS_WIFI_IP_PREFIX: ${MDS_WIFI_IP_PREFIX:-10.0.}
+
+      ALLOWED_ORIGINS: "http://localhost:3000,http://localhost:8080"
     ports:
       - "8080:8080"
     healthcheck:
