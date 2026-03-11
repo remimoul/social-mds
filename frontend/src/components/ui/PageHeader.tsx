@@ -57,11 +57,21 @@ export const PageHeader = ({
               </button>
             )}
             <div>
-              <h1 className={cn("text-xl font-black tracking-tight uppercase text-foreground", titleClassName)}>
+              <h1
+                className={cn(
+                  "text-xl font-black tracking-tight uppercase text-foreground",
+                  titleClassName,
+                )}
+              >
                 {title}
               </h1>
               {subtitle && (
-                <p className={cn("text-[10px] font-bold text-muted uppercase tracking-[0.2em]", subtitleClassName)}>
+                <p
+                  className={cn(
+                    "text-[10px] font-bold text-muted uppercase tracking-[0.2em]",
+                    subtitleClassName,
+                  )}
+                >
                   {subtitle}
                 </p>
               )}

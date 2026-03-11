@@ -23,7 +23,8 @@ export const RoleBadge = ({
     },
     VIP: {
       label: "VIP",
-      styles: "border-amber-500/30 text-amber-500 bg-amber-500/5 shadow-[0_0_10px_rgba(245,158,11,0.1)]",
+      styles:
+        "border-amber-500/30 text-amber-500 bg-amber-500/5 shadow-[0_0_10px_rgba(245,158,11,0.1)]",
       icon: <Star size={10} />,
     },
     ADMIN: {

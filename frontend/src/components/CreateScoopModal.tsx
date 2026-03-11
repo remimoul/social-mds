@@ -6,8 +6,6 @@ import {
   Globe,
   Hash,
   Image as ImageIcon,
-  Info,
-  MapPin,
   Send,
   Smile,
   Sparkles,
@@ -16,8 +14,8 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { Tooltip } from "@/components/ui/Tooltip";
 import { CampusBadge } from "@/components/ui/CampusBadge";
+import { Tooltip } from "@/components/ui/Tooltip";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
 
@@ -88,20 +86,21 @@ export const CreateScoopModal = ({
 
   const handlePublish = async () => {
     if (!canPublish || !content.trim()) return;
-    
+
     setIsSubmitting(true);
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_JAVA_BACK_API_URL || "http://localhost:8080";
+      const apiUrl =
+        process.env.NEXT_PUBLIC_JAVA_BACK_API_URL || "http://localhost:8080";
       const response = await fetch(`${apiUrl}/api/posts`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
           content,
           imageUrl: images.length > 0 ? images[0] : null,
-          channelId: null // Optional
+          channelId: null, // Optional
         }),
       });
 
@@ -116,7 +115,7 @@ export const CreateScoopModal = ({
         const data = await response.json();
         showToast(data.error || "Erreur lors de la publication.", "error");
       }
-    } catch (err) {
+    } catch (_err) {
       showToast("Impossible de contacter le serveur.", "error");
     } finally {
       setIsSubmitting(false);
@@ -213,7 +212,11 @@ export const CreateScoopModal = ({
                   ) : (
                     <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-tr from-slate-700 to-slate-800 border border-foreground/10 flex items-center justify-center text-xs sm:text-sm font-black text-white shrink-0 overflow-hidden">
                       {currentUser?.avatarUrl ? (
-                        <img src={currentUser.avatarUrl} alt="" className="w-full h-full object-cover" />
+                        <img
+                          src={currentUser.avatarUrl}
+                          alt=""
+                          className="w-full h-full object-cover"
+                        />
                       ) : (
                         currentUser?.displayName?.charAt(0) || "U"
                       )}
@@ -221,7 +224,6 @@ export const CreateScoopModal = ({
                   )}
                   <div className="flex-grow space-y-4">
                     <textarea
-                      autoFocus
                       value={content}
                       onChange={(e) => setContent(e.target.value)}
                       placeholder="Quoi de neuf aujourd'hui ?"
@@ -231,24 +233,29 @@ export const CreateScoopModal = ({
                     {/* Image Preview */}
                     {images.length > 0 && (
                       <div className="flex gap-2 sm:gap-3 overflow-x-auto pb-2 no-scrollbar">
-                        {images.map((img, i) => (
-                          <div key={i} className="relative group shrink-0">
-                            <img
-                              src={img}
-                              alt="Preview"
-                              className="w-24 h-24 sm:w-32 sm:h-32 object-cover rounded-xl sm:rounded-2xl border border-foreground/10"
-                            />
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setImages(images.filter((_, idx) => idx !== i))
-                              }
-                              className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center shadow-lg opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity"
-                            >
-                              <X size={12} />
-                            </button>
-                          </div>
-                        ))}
+                        {images.map((img, i) => {
+                          const key = `img-preview-${i}`;
+                          return (
+                            <div key={key} className="relative group shrink-0">
+                              <img
+                                src={img}
+                                alt="Preview"
+                                className="w-24 h-24 sm:w-32 sm:h-32 object-cover rounded-xl sm:rounded-2xl border border-foreground/10"
+                              />
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setImages(
+                                    images.filter((_, idx) => idx !== i),
+                                  )
+                                }
+                                className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center shadow-lg opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity"
+                              >
+                                <X size={12} />
+                              </button>
+                            </div>
+                          );
+                        })}
                       </div>
                     )}
                   </div>
@@ -264,7 +271,11 @@ export const CreateScoopModal = ({
                       className="w-full glass-card bg-foreground/5 border-foreground/5 p-3 sm:p-4 rounded-xl sm:rounded-2xl flex items-center justify-between group hover:border-foreground/20 transition-all"
                     >
                       <div className="flex items-center gap-3">
-                        <CampusBadge campus={campus} size="sm" className="pointer-events-none" />
+                        <CampusBadge
+                          campus={campus}
+                          size="sm"
+                          className="pointer-events-none"
+                        />
                       </div>
                       <ChevronDown
                         size={14}

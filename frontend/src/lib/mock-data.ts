@@ -116,7 +116,8 @@ export const MESSAGES = {
     {
       id: "m5",
       senderId: "1",
-      content: "Le déploiement des pods avec Helm, je comprends pas l'erreur de config.",
+      content:
+        "Le déploiement des pods avec Helm, je comprends pas l'erreur de config.",
       sentAt: "10:40",
     },
     {
@@ -182,7 +183,8 @@ export const MESSAGES = {
     {
       id: "m15",
       senderId: "6",
-      content: "Ouais, tout le monde a validé visiblement. On se capte à la cafét' à 16h ?",
+      content:
+        "Ouais, tout le monde a validé visiblement. On se capte à la cafét' à 16h ?",
       sentAt: "Il y a 5 min",
     },
   ],

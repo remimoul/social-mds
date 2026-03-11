@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface BadgeProps {
@@ -45,22 +44,26 @@ export const Badge = ({
     >
       {pulse && (
         <span className="relative flex h-2 w-2">
-          <span className={cn(
-            "animate-ping absolute inline-flex h-full w-full rounded-full opacity-75",
-            variant === "blue" && "bg-blue-400",
-            variant === "emerald" && "bg-emerald-400",
-            variant === "purple" && "bg-purple-400",
-            variant === "amber" && "bg-amber-400",
-            variant === "red" && "bg-red-400",
-          )}></span>
-          <span className={cn(
-            "relative inline-flex rounded-full h-2 w-2",
-            variant === "blue" && "bg-blue-500",
-            variant === "emerald" && "bg-emerald-500",
-            variant === "purple" && "bg-purple-500",
-            variant === "amber" && "bg-amber-500",
-            variant === "red" && "bg-red-500",
-          )}></span>
+          <span
+            className={cn(
+              "animate-ping absolute inline-flex h-full w-full rounded-full opacity-75",
+              variant === "blue" && "bg-blue-400",
+              variant === "emerald" && "bg-emerald-400",
+              variant === "purple" && "bg-purple-400",
+              variant === "amber" && "bg-amber-400",
+              variant === "red" && "bg-red-400",
+            )}
+          ></span>
+          <span
+            className={cn(
+              "relative inline-flex rounded-full h-2 w-2",
+              variant === "blue" && "bg-blue-500",
+              variant === "emerald" && "bg-emerald-500",
+              variant === "purple" && "bg-purple-500",
+              variant === "amber" && "bg-amber-500",
+              variant === "red" && "bg-red-500",
+            )}
+          ></span>
         </span>
       )}
       {icon && <span className="shrink-0">{icon}</span>}

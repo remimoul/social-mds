@@ -1,6 +1,7 @@
 "use client";
 
 import { Calendar, ChevronRight, LayoutGrid, Search } from "lucide-react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { TrendingSidebar } from "@/components/stats/TrendingSidebar";
@@ -38,7 +39,10 @@ export const RightPanel = () => {
         <div className="glass-card p-6 rounded-[2.5rem] border border-foreground/10 bg-foreground/5 space-y-4 overflow-hidden shrink-0 shadow-lg dark:shadow-xl">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
-              <Calendar className="text-pink-500 dark:text-pink-400" size={18} />
+              <Calendar
+                className="text-pink-500 dark:text-pink-400"
+                size={18}
+              />
               <h2 className="text-[10px] font-black text-foreground uppercase tracking-widest">
                 Événements
               </h2>
@@ -51,26 +55,31 @@ export const RightPanel = () => {
               Voir tous
             </button>
           </div>
-          <div
+          <button
+            type="button"
             onClick={() => router.push("/events")}
-            className="relative aspect-video rounded-2xl overflow-hidden group cursor-pointer border border-foreground/10 shadow-lg dark:shadow-xl"
+            className="relative w-full aspect-video rounded-2xl overflow-hidden group cursor-pointer border border-foreground/10 shadow-lg dark:shadow-xl block"
           >
-            <img
+            <Image
               src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=1000"
-              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+              fill
+              className="object-cover group-hover:scale-110 transition-transform duration-700"
               alt="Gala"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-60 dark:opacity-70" />
             <p className="absolute bottom-4 left-4 text-xs font-black text-white uppercase tracking-tighter drop-shadow-md">
               Gala Annuel 2026
             </p>
-          </div>
+          </button>
         </div>
 
         <div className="glass-card p-8 rounded-[3rem] border border-foreground/10 space-y-6 bg-foreground/5 shrink-0 mb-10 shadow-lg dark:shadow-xl">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <LayoutGrid className="text-blue-500 dark:text-blue-400" size={20} />
+              <LayoutGrid
+                className="text-blue-500 dark:text-blue-400"
+                size={20}
+              />
               <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-foreground">
                 Top Canaux
               </h4>

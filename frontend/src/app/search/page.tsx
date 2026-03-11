@@ -1,9 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
 import {
   Hash,
-  MapPin,
   MessageSquare,
   Search as SearchIcon,
   Users,
@@ -13,9 +11,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
 import { ScoopCard } from "@/components/ScoopCard";
+import { CampusBadge } from "@/components/ui/CampusBadge";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ScoopSkeleton, UserSkeleton } from "@/components/ui/Skeleton";
-import { CampusBadge } from "@/components/ui/CampusBadge";
 import { INITIAL_SCOOPS, MOCK_USERS } from "@/lib/mockData";
 import type { Scoop } from "@/types";
 

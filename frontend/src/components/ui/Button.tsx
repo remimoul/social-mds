@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -26,7 +25,8 @@ export const Button = ({
       "bg-gradient-to-b from-white/20 to-white/5 border-white/20 text-foreground hover:scale-[1.02] active:scale-[0.98] shadow-2xl high-contrast-text button-glass",
     secondary:
       "bg-gradient-to-b from-blue-500 to-blue-700 text-white border-blue-400/30 hover:from-blue-400 hover:to-blue-600 shadow-xl shadow-blue-500/30 button-glass",
-    glass: "glass-card border-white/10 text-white/80 hover:bg-white/10 button-glass",
+    glass:
+      "glass-card border-white/10 text-white/80 hover:bg-white/10 button-glass",
     danger:
       "bg-gradient-to-b from-red-500/20 to-red-900/30 border-red-500/40 text-red-400 hover:text-white hover:from-red-500 hover:to-red-600 shadow-[0_10px_20px_-5px_rgba(239,68,68,0.2)] button-glass",
     ghost: "text-white/40 hover:text-white hover:bg-white/5 button-glass",

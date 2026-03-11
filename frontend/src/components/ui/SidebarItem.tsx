@@ -31,11 +31,13 @@ export const SidebarItem = ({
 }: SidebarItemProps) => {
   const baseStyles =
     "flex items-center gap-4 p-2 rounded-xl cursor-pointer transition-all min-h-[48px] relative overflow-hidden sidebar-item-premium";
-  
+
   const activeStyles = active
     ? cn(
         "font-black",
-        isVip ? "vip-item-active-premium text-amber-400" : "sidebar-item-active-premium text-blue-400"
+        isVip
+          ? "vip-item-active-premium text-amber-400"
+          : "sidebar-item-active-premium text-blue-400",
       )
     : "text-muted hover:text-foreground";
 
@@ -52,14 +54,22 @@ export const SidebarItem = ({
         className,
       )}
     >
-      <div className={cn(
-        "w-10 h-10 flex items-center justify-center shrink-0 relative transition-transform duration-300",
-        active && "scale-110"
-      )}>
-        <span className={cn(
-          "transition-colors duration-300",
-          active ? (isVip ? "text-amber-400" : "text-blue-400") : "text-current"
-        )}>
+      <div
+        className={cn(
+          "w-10 h-10 flex items-center justify-center shrink-0 relative transition-transform duration-300",
+          active && "scale-110",
+        )}
+      >
+        <span
+          className={cn(
+            "transition-colors duration-300",
+            active
+              ? isVip
+                ? "text-amber-400"
+                : "text-blue-400"
+              : "text-current",
+          )}
+        >
           {icon}
         </span>
         {badgeCount !== undefined && badgeCount > 0 && (
@@ -76,11 +86,13 @@ export const SidebarItem = ({
         </motion.span>
       )}
       {active && (
-        <motion.div 
+        <motion.div
           layoutId="active-pill"
           className={cn(
             "absolute right-0 top-2 bottom-2 w-1 rounded-l-full",
-            isVip ? "bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.5)]" : "bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]"
+            isVip
+              ? "bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.5)]"
+              : "bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]",
           )}
         />
       )}

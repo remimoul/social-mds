@@ -26,7 +26,10 @@ export const ScoopMenu = ({ onShare, authorName, isOwner }: ScoopMenuProps) => {
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
         setIsOpen(false);
       }
     };
@@ -41,10 +44,10 @@ export const ScoopMenu = ({ onShare, authorName, isOwner }: ScoopMenuProps) => {
       label: `Profil de ${authorName.split(" ")[0]}`,
       onClick: () => {},
     },
-    { 
-      icon: <BellOff size={14} />, 
-      label: "Masquer", 
-      onClick: () => showToast("Ce scoop sera masqué pour vous.", "info") 
+    {
+      icon: <BellOff size={14} />,
+      label: "Masquer",
+      onClick: () => showToast("Ce scoop sera masqué pour vous.", "info"),
     },
     {
       icon: <ShieldAlert size={14} />,

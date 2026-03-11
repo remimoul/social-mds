@@ -38,15 +38,30 @@ const TOP_SCOOPS = [
 ];
 
 const SUGGESTED_PEOPLE = [
-  { name: "Julie Design", handle: "julie_dsgn", avatar: "J", role: "B3 Design" },
+  {
+    name: "Julie Design",
+    handle: "julie_dsgn",
+    avatar: "J",
+    role: "B3 Design",
+  },
   { name: "Thomas Dev", handle: "tom_code", avatar: "T", role: "M2 Tech" },
-  { name: "Emma Marketing", handle: "emma_mkt", avatar: "E", role: "B2 Communication" },
+  {
+    name: "Emma Marketing",
+    handle: "emma_mkt",
+    avatar: "E",
+    role: "B2 Communication",
+  },
 ];
 
 const MORE_SUGGESTED_PEOPLE = [
   { name: "Léa Dev", handle: "lea_dev", avatar: "L", role: "M1 Tech" },
   { name: "Max BDE", handle: "max_bde", avatar: "M", role: "B2 Digital" },
-  { name: "Chloé Design", handle: "chloe_dsgn", avatar: "C", role: "B3 Design" },
+  {
+    name: "Chloé Design",
+    handle: "chloe_dsgn",
+    avatar: "C",
+    role: "B3 Design",
+  },
   { name: "Alex Marketing", handle: "alex_mkt", avatar: "A", role: "M2 Com" },
   { name: "Sarah Code", handle: "sarah_code", avatar: "S", role: "B2 Tech" },
 ];
@@ -197,7 +212,7 @@ export default function ExplorePage() {
                 </div>
               ) : (
                 <>
-                  <ul className="divide-y divide-foreground/5" role="list">
+                  <ul className="divide-y divide-foreground/5">
                     {SUGGESTED_PEOPLE.map((user) => (
                       <li key={user.handle} className="group/list">
                         <div className="flex items-center justify-between gap-2 px-4 py-3.5 sm:px-5 sm:py-4 hover:bg-foreground/[0.03] dark:hover:bg-foreground/[0.02] transition-colors duration-200 first:pt-4 sm:first:pt-5 last:pb-4 sm:last:pb-5">
@@ -265,7 +280,10 @@ export default function ExplorePage() {
                     className="w-full max-w-md max-h-[85vh] flex flex-col glass-card rounded-[2.5rem] border border-foreground/10 shadow-2xl overflow-hidden pointer-events-auto bg-background/95 dark:bg-[#0f172a]/95"
                   >
                     <div className="flex items-center justify-between px-6 py-5 border-b border-foreground/10 shrink-0">
-                      <h2 id="suggestions-modal-title" className="text-base font-black uppercase tracking-tight text-foreground">
+                      <h2
+                        id="suggestions-modal-title"
+                        className="text-base font-black uppercase tracking-tight text-foreground"
+                      >
                         Suggestions à suivre
                       </h2>
                       <button
@@ -277,31 +295,38 @@ export default function ExplorePage() {
                         <X size={20} />
                       </button>
                     </div>
-                    <ul className="overflow-y-auto p-4 space-y-1 divide-y divide-foreground/5 no-scrollbar" role="list">
-                      {[...SUGGESTED_PEOPLE, ...MORE_SUGGESTED_PEOPLE].map((user) => (
-                        <li key={user.handle}>
-                          <div className="flex items-center justify-between gap-3 py-4 first:pt-0 hover:bg-foreground/[0.03] dark:hover:bg-foreground/[0.02] rounded-xl px-3 -mx-3 transition-colors">
-                            <Link
-                              href={`/profile/${user.handle}`}
-                              onClick={() => setIsSuggestionsModalOpen(false)}
-                              className="flex items-center gap-3 min-w-0 flex-1"
-                            >
-                              <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center font-black text-sm text-white border border-foreground/10 shadow-md shrink-0">
-                                {user.avatar}
-                              </div>
-                              <div className="min-w-0 flex-1">
-                                <p className="text-sm font-black text-foreground truncate">
-                                  {user.name}
-                                </p>
-                                <p className="text-[10px] text-muted font-bold uppercase tracking-wider truncate mt-0.5">
-                                  {user.role}
-                                </p>
-                              </div>
-                            </Link>
-                            <FollowButton size="sm" username={user.name} initialIsFollowing={false} className="shrink-0" />
-                          </div>
-                        </li>
-                      ))}
+                    <ul className="overflow-y-auto p-4 space-y-1 divide-y divide-foreground/5 no-scrollbar">
+                      {[...SUGGESTED_PEOPLE, ...MORE_SUGGESTED_PEOPLE].map(
+                        (user) => (
+                          <li key={user.handle}>
+                            <div className="flex items-center justify-between gap-3 py-4 first:pt-0 hover:bg-foreground/[0.03] dark:hover:bg-foreground/[0.02] rounded-xl px-3 -mx-3 transition-colors">
+                              <Link
+                                href={`/profile/${user.handle}`}
+                                onClick={() => setIsSuggestionsModalOpen(false)}
+                                className="flex items-center gap-3 min-w-0 flex-1"
+                              >
+                                <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center font-black text-sm text-white border border-foreground/10 shadow-md shrink-0">
+                                  {user.avatar}
+                                </div>
+                                <div className="min-w-0 flex-1">
+                                  <p className="text-sm font-black text-foreground truncate">
+                                    {user.name}
+                                  </p>
+                                  <p className="text-[10px] text-muted font-bold uppercase tracking-wider truncate mt-0.5">
+                                    {user.role}
+                                  </p>
+                                </div>
+                              </Link>
+                              <FollowButton
+                                size="sm"
+                                username={user.name}
+                                initialIsFollowing={false}
+                                className="shrink-0"
+                              />
+                            </div>
+                          </li>
+                        ),
+                      )}
                     </ul>
                   </motion.div>
                 </div>
@@ -326,13 +351,14 @@ export default function ExplorePage() {
                 "Cafe",
                 "Gala2026",
               ].map((tag) => (
-                <span
+                <button
                   key={tag}
+                  type="button"
                   onClick={() => handleTagClick(tag)}
                   className="px-4 py-2 rounded-full glass-card border border-white/10 text-[9px] font-black uppercase tracking-widest text-muted hover:text-blue-400 hover:border-blue-500/30 hover:bg-blue-500/5 cursor-pointer transition-all duration-300 button-glass"
                 >
                   #{tag}
-                </span>
+                </button>
               ))}
             </div>
           </section>

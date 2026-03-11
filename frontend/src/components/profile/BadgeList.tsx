@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import type { Badge } from "@/types";
+import { Award, Shield, Star, Zap } from "lucide-react";
 import { Tooltip } from "@/components/ui/Tooltip";
-import { Award, Zap, Shield, Star } from "lucide-react";
+import type { Badge } from "@/types";
 
 interface BadgeListProps {
   badges: Badge[];
@@ -28,7 +28,12 @@ export const BadgeList = ({ badges }: BadgeListProps) => {
             <motion.div
               initial={{ scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: index * 0.1, type: "spring", stiffness: 260, damping: 20 }}
+              transition={{
+                delay: index * 0.1,
+                type: "spring",
+                stiffness: 260,
+                damping: 20,
+              }}
               className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border ${badge.color}`}
             >
               <Icon size={14} />

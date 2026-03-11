@@ -1,10 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
 import {
   Calendar,
   CheckCircle2,
-  ChevronLeft,
   Clock,
   Info,
   MapPin,
@@ -14,20 +12,19 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { use, useEffect, useState } from "react";
+import { use, useState } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { MOCK_EVENTS } from "@/lib/mockData";
 import { useToast } from "@/context/ToastContext";
+import { MOCK_EVENTS } from "@/lib/mockData";
 
 export default function EventDetailPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const router = useRouter();
   const { showToast } = useToast();
   const { id } = use(params);
   const [isRegistered, setIsRegistered] = useState(false);
@@ -63,10 +60,10 @@ export default function EventDetailPage({
     const newState = !isRegistered;
     setIsRegistered(newState);
     showToast(
-      newState 
-        ? `Ton inscription à ${event.title} est confirmée !` 
+      newState
+        ? `Ton inscription à ${event.title} est confirmée !`
         : `Tu t'es désinscrit de ${event.title}.`,
-      newState ? "success" : "info"
+      newState ? "success" : "info",
     );
   };
 
@@ -89,7 +86,8 @@ export default function EventDetailPage({
         title="Détails de l'événement"
         subtitle={event.category}
         action={
-          <button 
+          <button
+            type="button"
             onClick={handleShare}
             className="w-10 h-10 rounded-full glass-card border-white/10 flex items-center justify-center text-white/20 hover:text-white transition-all"
           >
@@ -101,10 +99,11 @@ export default function EventDetailPage({
       <div className="px-6 py-10 space-y-12">
         {/* Hero Section */}
         <div className="relative rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl aspect-[21/9]">
-          <img
+          <Image
             src={event.image}
             alt={event.title}
-            className="w-full h-full object-cover"
+            fill
+            className="object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/20 to-transparent" />
           <div className="absolute bottom-8 left-8 right-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -117,7 +116,7 @@ export default function EventDetailPage({
                   {getCategoryIcon(event.category)}
                 </div>
               </div>
-              <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-none">
+              <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-none text-white">
                 {event.title}
               </h1>
             </div>
@@ -136,10 +135,10 @@ export default function EventDetailPage({
                 {event.description}
               </p>
               <p className="text-white/40 leading-relaxed text-sm">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-                enim ad minim veniam, quis nostrud exercitation ullamco laboris
-                nisi ut aliquip ex ea commodo consequat.
+                Rejoignez-nous pour cet événement exceptionnel organisé par
+                MyDigitalSchool. C&apos;est l&apos;occasion idéale de networker,
+                d&apos;apprendre et de partager des moments inoubliables avec la
+                communauté.
               </p>
             </section>
 
@@ -152,7 +151,7 @@ export default function EventDetailPage({
                   <MapPin size={32} className="text-purple-500" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-black uppercase tracking-tight">
+                  <h3 className="text-xl font-black uppercase tracking-tight text-white">
                     {event.location}
                   </h3>
                   <p className="text-xs font-bold text-white/20 uppercase tracking-widest mt-1">
@@ -175,7 +174,7 @@ export default function EventDetailPage({
                     <span className="text-[10px] font-black uppercase tracking-widest text-white/20">
                       Date
                     </span>
-                    <span className="text-sm font-black uppercase">
+                    <span className="text-sm font-black uppercase text-white">
                       {new Date(event.date).toLocaleDateString("fr-FR", {
                         day: "numeric",
                         month: "long",
@@ -192,7 +191,7 @@ export default function EventDetailPage({
                     <span className="text-[10px] font-black uppercase tracking-widest text-white/20">
                       Heure
                     </span>
-                    <span className="text-sm font-black uppercase">
+                    <span className="text-sm font-black uppercase text-white">
                       20:30 — 02:00
                     </span>
                   </div>
@@ -205,7 +204,7 @@ export default function EventDetailPage({
                     <span className="text-[10px] font-black uppercase tracking-widest text-white/20">
                       Participants
                     </span>
-                    <span className="text-sm font-black uppercase">
+                    <span className="text-sm font-black uppercase text-white">
                       {event.attendees + (isRegistered ? 1 : 0)} inscrits
                     </span>
                   </div>
@@ -213,6 +212,7 @@ export default function EventDetailPage({
               </div>
 
               <button
+                type="button"
                 onClick={handleToggleRegistration}
                 className={`w-full py-5 rounded-full font-black text-xs uppercase tracking-[0.3em] transition-all shadow-2xl flex items-center justify-center gap-3 ${
                   isRegistered

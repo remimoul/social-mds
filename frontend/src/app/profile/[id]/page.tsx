@@ -1,16 +1,16 @@
 "use client";
 
-import { use, useEffect, useState, useCallback } from "react";
+import { MessageSquareOff, UserX } from "lucide-react";
+import { use, useCallback, useEffect, useState } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
 import { ProfileHeader } from "@/components/profile/ProfileHeader";
 import { ScoopCard } from "@/components/ScoopCard";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ScoopSkeleton } from "@/components/ui/Skeleton";
-import type { User, Scoop } from "@/types";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { UserX, MessageSquareOff } from "lucide-react";
+import type { Scoop, User } from "@/types";
 
 interface ProfilePageProps {
   params: Promise<{ id: string }>;
@@ -18,9 +18,9 @@ interface ProfilePageProps {
 
 export default function ProfilePage({ params }: ProfilePageProps) {
   const { id } = use(params);
-  const { user: currentUser, token } = useAuth();
+  const { token } = useAuth();
   const { showToast } = useToast();
-  
+
   const [user, setUser] = useState<User | null>(null);
   const [userScoops, setUserScoops] = useState<Scoop[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -28,9 +28,10 @@ export default function ProfilePage({ params }: ProfilePageProps) {
   const fetchProfileData = useCallback(async () => {
     setIsLoading(true);
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_JAVA_BACK_API_URL || "http://localhost:8080";
+      const apiUrl =
+        process.env.NEXT_PUBLIC_JAVA_BACK_API_URL || "http://localhost:8080";
       const headers = {
-        "Authorization": token ? `Bearer ${token}` : "",
+        Authorization: token ? `Bearer ${token}` : "",
       };
 
       // Fetch User Info
@@ -40,7 +41,10 @@ export default function ProfilePage({ params }: ProfilePageProps) {
         setUser(userData);
 
         // Fetch User Scoops
-        const scoopsRes = await fetch(`${apiUrl}/api/profiles/${userData.id}/posts`, { headers });
+        const scoopsRes = await fetch(
+          `${apiUrl}/api/profiles/${userData.id}/posts`,
+          { headers },
+        );
         if (scoopsRes.ok) {
           const scoopsData = await scoopsRes.json();
           setUserScoops(scoopsData);
@@ -48,7 +52,7 @@ export default function ProfilePage({ params }: ProfilePageProps) {
       } else {
         setUser(null);
       }
-    } catch (err) {
+    } catch (_err) {
       showToast("Erreur de connexion au serveur.", "error");
     } finally {
       setIsLoading(false);
@@ -79,7 +83,7 @@ export default function ProfilePage({ params }: ProfilePageProps) {
       <MainLayout>
         <PageHeader title="Profil non trouvé" showBackButton />
         <div className="flex flex-col items-center justify-center min-h-[60vh] px-6 text-center">
-          <EmptyState 
+          <EmptyState
             icon={UserX}
             title="Oups ! Cet utilisateur n'existe pas."
             description="L'utilisateur que vous recherchez semble avoir disparu des radars de MyDigitalSchool."
@@ -91,11 +95,15 @@ export default function ProfilePage({ params }: ProfilePageProps) {
 
   return (
     <MainLayout maxWidth="max-w-5xl">
-      <PageHeader title={user.displayName.split(' ')[0]} showBackButton showBreadcrumbs={false} />
-      
+      <PageHeader
+        title={user.displayName.split(" ")[0]}
+        showBackButton
+        showBreadcrumbs={false}
+      />
+
       <div className="pb-32 px-4 lg:px-0">
         <ProfileHeader user={user} />
-        
+
         <div className="mt-24 px-8">
           <div className="flex items-center gap-4 mb-12">
             <h2 className="text-sm font-black uppercase tracking-[0.3em] text-muted">
@@ -103,7 +111,7 @@ export default function ProfilePage({ params }: ProfilePageProps) {
             </h2>
             <div className="flex-grow h-px bg-gradient-to-r from-foreground/10 to-transparent" />
           </div>
-          
+
           <div className="space-y-8">
             {userScoops.length > 0 ? (
               userScoops.map((scoop) => (
@@ -111,7 +119,7 @@ export default function ProfilePage({ params }: ProfilePageProps) {
               ))
             ) : (
               <div className="py-20">
-                <EmptyState 
+                <EmptyState
                   icon={MessageSquareOff}
                   title="Aucun scoop partagé"
                   description="Cet utilisateur n'a pas encore fait de bruit sur le réseau MDS."

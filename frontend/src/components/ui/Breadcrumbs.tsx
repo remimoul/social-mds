@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ChevronRight, Home } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -96,7 +95,10 @@ export const Breadcrumbs = () => {
                 {label}
               </span>
             ) : (
-              <Link href={href} className="hover:text-foreground transition-colors">
+              <Link
+                href={href}
+                className="hover:text-foreground transition-colors"
+              >
                 {label}
               </Link>
             )}

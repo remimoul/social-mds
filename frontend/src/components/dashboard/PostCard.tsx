@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { Clock, Trash2 } from "lucide-react";
-import { formatRelativeDate } from "@/lib/utils";
+import { useState } from "react";
 import { ConfirmModal } from "@/components/ui/ConfirmModal";
+import { formatRelativeDate } from "@/lib/utils";
 import { StatusBadge } from "./StatusBadge";
 
 type Post = {
@@ -58,17 +58,17 @@ export const PostCard = ({
           </button>
         </div>
 
-      <p className="text-foreground/90 text-sm leading-relaxed mb-6 font-medium italic">
-        &ldquo;{post.content}&rdquo;
-      </p>
+        <p className="text-foreground/90 text-sm leading-relaxed mb-6 font-medium italic">
+          &ldquo;{post.content}&rdquo;
+        </p>
 
-      <div className="flex items-center justify-between pt-4 border-t border-foreground/10 relative z-10">
-        <div className="flex items-center gap-2 text-[10px] font-black text-muted uppercase tracking-widest">
-          <Clock size={12} />
-          {formatRelativeDate(post.createdAt)}
+        <div className="flex items-center justify-between pt-4 border-t border-foreground/10 relative z-10">
+          <div className="flex items-center gap-2 text-[10px] font-black text-muted uppercase tracking-widest">
+            <Clock size={12} />
+            {formatRelativeDate(post.createdAt)}
+          </div>
         </div>
-      </div>
-    </motion.div>
+      </motion.div>
     </>
   );
 };

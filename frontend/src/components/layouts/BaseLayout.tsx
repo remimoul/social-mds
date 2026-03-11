@@ -31,7 +31,6 @@ export const BaseLayout = ({
     <div className="min-h-screen bg-background text-foreground selection:bg-blue-500/30 overflow-x-hidden relative transition-colors duration-500">
       {/* Dynamic Background Atmosphere */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10 bg-background">
-        
         {/* --- DARK MODE (Pulse Atmosphere) --- */}
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-[radial-gradient(at_0%_0%,rgba(29,78,216,0.15)_0%,transparent_50%),radial-gradient(at_100%_100%,rgba(79,70,229,0.1)_0%,transparent_50%)]" />

@@ -1,50 +1,68 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { TrendingUp } from "lucide-react";
 
-export const ActivityChart = () => (
-  <div className="glass-card p-10 rounded-[3.5rem] border border-foreground/10 shadow-lg dark:shadow-2xl col-span-1 lg:col-span-2">
-    <div className="flex items-center justify-between mb-10">
-      <div className="flex items-center gap-3">
-        <TrendingUp className="text-blue-500 dark:text-blue-400" size={20} />
-        <h3 className="text-sm font-black uppercase tracking-[0.3em] text-foreground">
-          Activité du Campus
+export const ActivityChart = () => {
+  const data = [
+    { label: "Jan", value: 40 },
+    { label: "Feb", value: 70 },
+    { label: "Mar", value: 45 },
+    { label: "Apr", value: 90 },
+    { label: "May", value: 65 },
+    { label: "Jun", value: 80 },
+    { label: "Jul", value: 50 },
+    { label: "Aug", value: 100 },
+    { label: "Sep", value: 85 },
+    { label: "Oct", value: 60 },
+    { label: "Nov", value: 75 },
+    { label: "Dec", value: 95 },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between px-2">
+        <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted">
+          Activité du réseau (12 mois)
         </h3>
+        <div className="flex gap-4">
+          <div className="flex items-center gap-2">
+            <div className="w-2 h-2 rounded-full bg-blue-500" />
+            <span className="text-[8px] font-black uppercase text-muted tracking-widest">
+              Scoops
+            </span>
+          </div>
+        </div>
       </div>
-      <div className="flex gap-4">
-        {["7j", "30j", "All"].map((t) => (
-          <button
-            key={t}
-            type="button"
-            className="text-[10px] font-black uppercase tracking-widest text-muted hover:text-foreground transition-colors"
+
+      {/* Simplified Visual Chart */}
+      <div className="h-64 flex items-end gap-2 px-4">
+        {data.map((item) => (
+          <motion.div
+            key={item.label}
+            initial={{ height: 0 }}
+            animate={{ height: `${item.value}%` }}
+            transition={{ duration: 1, ease: "easeOut" }}
+            className="flex-1 bg-gradient-to-t from-blue-600 to-blue-400 rounded-t-lg relative group"
           >
-            {t}
-          </button>
+            <div className="absolute -top-10 left-1/2 -translate-x-1/2 bg-foreground text-background text-[8px] font-black px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-xl">
+              {item.value * 12} posts
+            </div>
+          </motion.div>
         ))}
       </div>
+
+      <div className="flex justify-between px-4">
+        {data
+          .filter((_, i) => i % 2 === 0)
+          .map((item) => (
+            <span
+              key={item.label}
+              className="text-[8px] font-black uppercase text-muted tracking-widest"
+            >
+              {item.label}
+            </span>
+          ))}
+      </div>
     </div>
-    {/* Simplified Visual Chart */}
-    <div className="h-64 flex items-end gap-2 px-4">
-      {[40, 70, 45, 90, 65, 80, 50, 100, 85, 60, 75, 95].map((h, i) => (
-        <motion.div
-          key={i}
-          initial={{ height: 0 }}
-          animate={{ height: `${h}%` }}
-          transition={{ duration: 1, delay: i * 0.05 }}
-          className="flex-grow bg-gradient-to-t from-blue-600/20 to-blue-500/60 rounded-t-lg relative group"
-        >
-          <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-foreground text-background text-[8px] font-bold px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-            {h * 12} posts
-          </div>
-        </motion.div>
-      ))}
-    </div>
-    <div className="mt-6 flex justify-between px-4 text-[9px] font-black text-muted uppercase tracking-widest">
-      <span>Lun</span>
-      <span>Mer</span>
-      <span>Ven</span>
-      <span>Dim</span>
-    </div>
-  </div>
-);
+  );
+};

@@ -13,7 +13,7 @@
   --button-glass: rgba(255, 255, 255, 0.1);
   --button-glass-border: rgba(255, 255, 255, 0.15);
   --button-glass-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-  
+
   /* Shared Dimensions */
   --sidebar-collapsed-width: 100px;
   --sidebar-expanded-width: 280px;
@@ -35,7 +35,9 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), sans-serif;
   overflow-x: hidden;
-  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s ease;
+  transition:
+    background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.5s ease;
 }
 
 /* --- THE NEW GLASS CARD --- */
@@ -44,7 +46,7 @@ body {
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid var(--glass-border);
-  box-shadow: 
+  box-shadow:
     0 10px 30px -10px rgba(0, 0, 0, 0.5),
     0 4px 6px -2px rgba(0, 0, 0, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
@@ -53,7 +55,7 @@ body {
 }
 
 .glass-card:hover {
-  box-shadow: 
+  box-shadow:
     0 20px 40px -12px rgba(0, 0, 0, 0.6),
     0 8px 12px -4px rgba(0, 0, 0, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.15);
@@ -87,13 +89,17 @@ body {
 /* --- HYPER-SKEUOMORPHIC 3D BUTTONS --- */
 .button-glass {
   position: relative;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.02) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
   backdrop-filter: blur(16px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  
+
   /* The "Extreme Relief" Recipe */
-  box-shadow: 
-    /* 1. Main Elevation Shadow */
+  /* 1. Main Elevation Shadow */
+  box-shadow:
     0 15px 35px -5px rgba(0, 0, 0, 0.7),
     0 5px 15px -5px rgba(0, 0, 0, 0.5),
     /* 2. Top Rim Highlight (Specular) */
@@ -102,20 +108,24 @@ body {
     inset 0 -2.5px 0 0 rgba(0, 0, 0, 0.4),
     /* 4. Soft Inner Ambient Glow */
     inset 0 0 15px rgba(255, 255, 255, 0.05);
-    
+
   transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
   overflow: hidden;
 }
 
 /* Glass Reflection Shine */
 .button-glass::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 50%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    transparent 100%
+  );
   pointer-events: none;
   z-index: 1;
 }
@@ -123,7 +133,7 @@ body {
 .button-glass:hover {
   transform: translateY(-4px) scale(1.02);
   border-color: rgba(255, 255, 255, 0.4);
-  box-shadow: 
+  box-shadow:
     0 25px 50px -12px rgba(0, 0, 0, 0.8),
     inset 0 1.5px 0 0 rgba(255, 255, 255, 0.6),
     inset 0 -3px 0 0 rgba(0, 0, 0, 0.5);
@@ -131,7 +141,7 @@ body {
 
 .button-glass:active {
   transform: translateY(1px) scale(0.98);
-  box-shadow: 
+  box-shadow:
     0 5px 10px rgba(0, 0, 0, 0.4),
     inset 0 4px 12px rgba(0, 0, 0, 0.6); /* Pressed state */
 }
@@ -151,7 +161,11 @@ body {
 }
 
 .glass-user:hover {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.9) 0%, rgba(147, 51, 234, 0.9) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.9) 0%,
+    rgba(147, 51, 234, 0.9) 100%
+  );
   box-shadow:
     0 4px 12px rgba(0, 0, 0, 0.15),
     0 2px 6px rgba(0, 0, 0, 0.1),
@@ -161,7 +175,7 @@ body {
 }
 
 .glass-user::before {
-  content: '';
+  content: "";
   position: absolute;
   top: -2px;
   left: -2px;
@@ -180,7 +194,7 @@ body {
 }
 
 .glass-user::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -211,18 +225,24 @@ body {
 }
 
 .glass-vip:hover {
-  background: linear-gradient(135deg, rgba(255, 193, 7, 0.95) 0%, rgba(255, 165, 0, 0.95) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 193, 7, 0.95) 0%,
+    rgba(255, 165, 0, 0.95) 100%
+  );
   box-shadow:
     0 0 20px rgba(255, 193, 7, 0.4),
     0 0 40px rgba(255, 165, 0, 0.3),
     0 0 60px rgba(255, 193, 7, 0.2),
     inset 0 0 40px rgba(255, 255, 255, 0.4);
   border: 1px solid rgba(255, 193, 7, 0.4);
-  animation: pulse-vip 2s ease-in-out infinite alternate, rotate-glow 8s linear infinite;
+  animation:
+    pulse-vip 2s ease-in-out infinite alternate,
+    rotate-glow 8s linear infinite;
 }
 
 .glass-vip::before {
-  content: '';
+  content: "";
   position: absolute;
   top: -3px;
   left: -3px;
@@ -242,7 +262,7 @@ body {
 }
 
 .glass-vip::after {
-  content: '';
+  content: "";
   position: absolute;
   top: -1px;
   left: -1px;
@@ -290,7 +310,11 @@ body {
 }
 
 .glass-admin:hover {
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.95) 0%, rgba(159, 18, 57, 0.95) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(239, 68, 68, 0.95) 0%,
+    rgba(159, 18, 57, 0.95) 100%
+  );
   box-shadow:
     0 0 15px rgba(239, 68, 68, 0.3),
     0 0 30px rgba(159, 18, 57, 0.2),
@@ -301,7 +325,7 @@ body {
 }
 
 .glass-admin::before {
-  content: '';
+  content: "";
   position: absolute;
   top: -2px;
   left: -2px;
@@ -321,7 +345,7 @@ body {
 }
 
 .glass-admin::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -370,7 +394,7 @@ body {
 }
 
 .glow-vip::before {
-  content: '';
+  content: "";
   position: absolute;
   top: -2px;
   left: -2px;
@@ -528,12 +552,20 @@ body {
 
 /* --- VIP SIDEBAR ENHANCEMENTS --- */
 .vip-sidebar-item {
-  background: linear-gradient(90deg, rgba(255, 193, 7, 0.05) 0%, rgba(255, 165, 0, 0.03) 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 193, 7, 0.05) 0%,
+    rgba(255, 165, 0, 0.03) 100%
+  );
   border-left: 2px solid rgba(255, 193, 7, 0.3);
 }
 
 .vip-sidebar-item:hover {
-  background: linear-gradient(90deg, rgba(255, 193, 7, 0.08) 0%, rgba(255, 165, 0, 0.05) 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 193, 7, 0.08) 0%,
+    rgba(255, 165, 0, 0.05) 100%
+  );
 }
 
 /* --- PREMIUM SIDEBAR EFFECTS --- */
@@ -541,7 +573,7 @@ body {
   background: rgba(10, 14, 26, 0.85);
   backdrop-filter: blur(32px) saturate(180%);
   border-right: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 
+  box-shadow:
     10px 0 50px -10px rgba(0, 0, 0, 0.5),
     inset -1px 0 0 0 rgba(255, 255, 255, 0.05);
 }
@@ -551,13 +583,18 @@ body {
 }
 
 .vip-sidebar-premium::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
   width: 2px;
-  background: linear-gradient(to bottom, transparent, rgba(255, 193, 7, 0.5), transparent);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 193, 7, 0.5),
+    transparent
+  );
   box-shadow: 0 0 15px rgba(255, 193, 7, 0.3);
 }
 
@@ -568,30 +605,36 @@ body {
 .sidebar-item-premium:hover {
   transform: translateX(4px);
   background: rgba(255, 255, 255, 0.05);
-  box-shadow: 
+  box-shadow:
     -4px 4px 15px rgba(0, 0, 0, 0.3),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
 }
 
 .sidebar-item-active-premium {
-  background: linear-gradient(90deg, rgba(37, 99, 235, 0.15) 0%, transparent 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(37, 99, 235, 0.15) 0%,
+    transparent 100%
+  );
   border-left: 3px solid #3b82f6;
-  box-shadow: 
-    inset 4px 0 10px -2px rgba(59, 130, 246, 0.3);
+  box-shadow: inset 4px 0 10px -2px rgba(59, 130, 246, 0.3);
 }
 
 .vip-item-active-premium {
-  background: linear-gradient(90deg, rgba(255, 193, 7, 0.15) 0%, transparent 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 193, 7, 0.15) 0%,
+    transparent 100%
+  );
   border-left: 3px solid #ffc107;
-  box-shadow: 
-    inset 4px 0 10px -2px rgba(255, 193, 7, 0.3);
+  box-shadow: inset 4px 0 10px -2px rgba(255, 193, 7, 0.3);
 }
 
 /* Floating Toggle Button Relief */
 .toggle-button-3d {
   background: white;
   color: #0f172a;
-  box-shadow: 
+  box-shadow:
     0 10px 25px -5px rgba(0, 0, 0, 0.4),
     0 8px 10px -6px rgba(0, 0, 0, 0.3),
     inset 0 -3px 0 0 rgba(0, 0, 0, 0.1),
@@ -600,11 +643,16 @@ body {
 
 .toggle-button-3d:hover {
   transform: scale(1.1) rotate(5deg);
-  box-shadow: 
+  box-shadow:
     0 15px 30px -5px rgba(0, 0, 0, 0.5),
     inset 0 -2px 0 0 rgba(0, 0, 0, 0.1);
 }
 
 /* --- CUSTOM UTILITIES --- */
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

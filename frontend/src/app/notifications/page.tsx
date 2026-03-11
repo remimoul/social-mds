@@ -117,7 +117,7 @@ export default function NotificationsPage() {
   };
 
   const handleMarkAllRead = () => {
-    setNotifs(notifs.map(n => ({ ...n, read: true })));
+    setNotifs(notifs.map((n) => ({ ...n, read: true })));
     showToast("Toutes les notifications sont marquées comme lues.", "success");
   };
 

@@ -15,7 +15,8 @@ export function useTrendingTopics() {
   useEffect(() => {
     const fetchTopics = async () => {
       try {
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+        const apiUrl =
+          process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
         const response = await fetch(`${apiUrl}/api/stats/trending`);
         if (!response.ok) throw new Error("Failed to fetch");
         const data = await response.json();

@@ -1,316 +1,219 @@
 "use client";
 
-import { Calendar, ChevronRight, MapPin, RotateCcw } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Calendar, ChevronRight, MapPin, Search, Users } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
-import { PageHeader } from "@/components/ui/PageHeader";
 import { Badge } from "@/components/ui/Badge";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { MOCK_EVENTS } from "@/lib/mockData";
 
-type TimeFilterValue = "all" | "upcoming" | "past";
-
-const TIME_OPTIONS: { id: TimeFilterValue; label: string }[] = [
-  { id: "all", label: "Tous" },
-  { id: "upcoming", label: "À venir" },
-  { id: "past", label: "Passés" },
-];
-
-const CATEGORIES = ["Tous", "GALA", "BDE", "CONFERENCE", "SPORTS"] as const;
-
-function todayStart() {
+const todayStart = () => {
   const d = new Date();
   d.setHours(0, 0, 0, 0);
   return d.getTime();
-}
+};
 
-function parseFilters(searchParams: ReturnType<typeof useSearchParams>): {
-  time: TimeFilterValue;
-  category: string;
-} {
-  const time = searchParams.get("time");
-  const category = searchParams.get("cat") ?? searchParams.get("category");
-  return {
-    time:
-      time === "upcoming" || time === "past" ? time : "all",
-    category:
-      category && CATEGORIES.includes(category as (typeof CATEGORIES)[number])
-        ? category
-        : "Tous",
-  };
-}
-
-function EventsPageContent() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const [isLoading, setIsLoading] = useState(true);
-
-  const { time: timeFilter, category: categoryFilter } = useMemo(
-    () => parseFilters(searchParams),
-    [searchParams],
-  );
-
-  const setFilters = useCallback(
-    (updates: { time?: TimeFilterValue; category?: string }) => {
-      const params = new URLSearchParams(searchParams.toString());
-      if (updates.time !== undefined) {
-        if (updates.time === "all") params.delete("time");
-        else params.set("time", updates.time);
-      }
-      if (updates.category !== undefined) {
-        if (updates.category === "Tous") params.delete("cat");
-        else params.set("cat", updates.category);
-      }
-      const q = params.toString();
-      router.replace(q ? `/events?${q}` : "/events", { scroll: false });
-    },
-    [router, searchParams],
-  );
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 1000);
-    return () => clearTimeout(timer);
-  }, []);
+export default function EventsPage() {
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("Tous");
+  const [period, setPeriod] = useState("À venir");
 
   const now = useMemo(() => todayStart(), []);
 
-  const { byTime, filteredEvents, counts } = useMemo(() => {
-    const byTime = MOCK_EVENTS.filter((e) => {
+  const { filteredEvents, counts } = useMemo(() => {
+    const all = MOCK_EVENTS.filter((e) => {
       const t = new Date(e.date).getTime();
-      if (timeFilter === "upcoming") return t >= now;
-      if (timeFilter === "past") return t < now;
-      return true;
+      const matchesSearch =
+        e.title.toLowerCase().includes(search.toLowerCase()) ||
+        e.location.toLowerCase().includes(search.toLowerCase());
+      const matchesCategory = category === "Tous" || e.category === category;
+
+      if (period === "Passés")
+        return t < now && matchesSearch && matchesCategory;
+      return t >= now && matchesSearch && matchesCategory;
     });
-    const filteredEvents = byTime.filter(
-      (e) => categoryFilter === "Tous" || e.category === categoryFilter,
-    );
-    const upcomingCount = MOCK_EVENTS.filter(
-      (e) => new Date(e.date).getTime() >= now,
-    ).length;
-    const pastCount = MOCK_EVENTS.filter(
-      (e) => new Date(e.date).getTime() < now,
-    ).length;
-    const timeCounts = {
-      all: MOCK_EVENTS.length,
-      upcoming: upcomingCount,
-      past: pastCount,
-    };
-    const categoryCounts: Record<(typeof CATEGORIES)[number], number> = {
-      Tous: byTime.length,
-      GALA: byTime.filter((e) => e.category === "GALA").length,
-      BDE: byTime.filter((e) => e.category === "BDE").length,
-      CONFERENCE: byTime.filter((e) => e.category === "CONFERENCE").length,
-      SPORTS: byTime.filter((e) => e.category === "SPORTS").length,
-    };
+
     return {
-      byTime,
-      filteredEvents,
-      counts: { time: timeCounts, category: categoryCounts },
+      filteredEvents: all.sort(
+        (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime(),
+      ),
+      counts: {
+        upcoming: MOCK_EVENTS.filter((e) => new Date(e.date).getTime() >= now)
+          .length,
+        past: MOCK_EVENTS.filter((e) => new Date(e.date).getTime() < now)
+          .length,
+      },
     };
-  }, [timeFilter, categoryFilter, now]);
-
-  const hasActiveFilters =
-    timeFilter !== "all" || categoryFilter !== "Tous";
-
-  const resetFilters = useCallback(() => {
-    setFilters({ time: "all", category: "Tous" });
-  }, [setFilters]);
+  }, [search, category, period, now]);
 
   return (
     <MainLayout maxWidth="max-w-5xl">
       <PageHeader
         title="Événements"
-        subtitle="Vie étudiante & Campus"
-        className="[&_h1]:text-3xl lg:[&_h1]:text-4xl [&_p]:text-xs [&_p]:tracking-[0.3em]"
+        subtitle="votre vie étudiante"
         showBackButton={false}
-        action={
-          <div className="flex items-center gap-1.5">
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="p-1.5 rounded text-muted hover:text-foreground hover:bg-foreground/10 transition-colors"
-                aria-label="Réinitialiser les filtres"
-                title="Réinitialiser"
-              >
-                <RotateCcw size={14} />
-              </button>
-            )}
-            <Badge variant="blue" pulse>
-              {filteredEvents.length}
-            </Badge>
-          </div>
-        }
       >
-        <div className="flex items-center gap-2 -mt-2" role="group" aria-label="Filtres période et catégorie">
-          <span className="inline-flex rounded-md bg-foreground/5 border border-foreground/10 p-0.5">
-            {TIME_OPTIONS.map(({ id, label }) => (
+        <div className="space-y-6">
+          <div className="flex flex-col md:flex-row gap-4 items-center">
+            <div className="relative flex-grow max-w-xl group w-full">
+              <Search
+                className="absolute left-6 top-1/2 -translate-y-1/2 text-muted group-focus-within:text-blue-500 transition-colors"
+                size={20}
+              />
+              <input
+                type="text"
+                placeholder="Chercher un gala, un tournoi, un meetup..."
+                className="glass-input w-full rounded-full py-5 pl-16 pr-8 text-sm font-medium text-foreground outline-none shadow-xl border border-foreground/10 bg-foreground/[0.02]"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </div>
+            <div className="flex bg-foreground/5 p-1.5 rounded-full border border-foreground/10 w-full md:w-auto">
+              {["À venir", "Passés"].map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  onClick={() => setPeriod(p)}
+                  className={`flex-1 md:flex-none px-8 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${
+                    period === p
+                      ? "bg-foreground text-background shadow-lg"
+                      : "text-muted hover:text-foreground"
+                  }`}
+                >
+                  {p} ({p === "À venir" ? counts.upcoming : counts.past})
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <fieldset className="flex items-center gap-2 -mt-2">
+            <legend className="sr-only">Catégories d'événements</legend>
+            {["Tous", "GALA", "BDE", "CONFERENCE", "SPORTS"].map((cat) => (
               <button
-                key={id}
+                key={cat}
                 type="button"
-                onClick={() => setFilters({ time: id })}
-                aria-pressed={timeFilter === id}
-                className={`px-2 py-1 rounded text-[11px] font-medium transition-colors ${
-                  timeFilter === id
-                    ? "bg-foreground text-background"
-                    : "text-foreground/70 hover:text-foreground"
+                onClick={() => setCategory(cat)}
+                className={`px-5 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all ${
+                  category === cat
+                    ? "bg-blue-600 text-white shadow-lg shadow-blue-900/20 scale-105"
+                    : "bg-foreground/5 border border-foreground/10 text-muted hover:text-foreground"
                 }`}
               >
-                {label}
+                {cat}
               </button>
             ))}
-          </span>
-          <select
-            value={categoryFilter}
-            onChange={(e) => setFilters({ category: e.target.value })}
-            aria-label="Catégorie"
-            className="h-7 min-w-0 rounded-md border border-foreground/10 bg-foreground/5 px-2 text-[11px] font-medium text-foreground focus:outline-none focus:ring-1 focus:ring-foreground/20"
-          >
-            {CATEGORIES.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat} ({counts.category[cat]})
-              </option>
-            ))}
-          </select>
+          </fieldset>
         </div>
       </PageHeader>
 
       <div className="px-6 py-10">
-        {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {[1, 2, 3, 4].map((i) => (
-              <div
-                key={i}
-                className="glass-card rounded-[2.5rem] border border-foreground/10 overflow-hidden h-[400px] animate-pulse bg-foreground/5"
-              />
-            ))}
-          </div>
-        ) : filteredEvents.length === 0 ? (
-          <div className="rounded-[2rem] border border-foreground/10 glass-card p-12 text-center">
-            <p className="text-foreground/80 font-medium mb-2">
-              Aucun événement ne correspond à ces filtres.
-            </p>
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold uppercase tracking-wider bg-foreground text-background hover:opacity-90 transition-opacity"
-            >
-              <RotateCcw size={16} />
-              Réinitialiser les filtres
-            </button>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <AnimatePresence mode="popLayout">
             {filteredEvents.map((event) => (
-              <Link
+              <motion.div
                 key={event.id}
-                href={`/events/${event.id}`}
-                className="glass-card group rounded-[2.5rem] border border-foreground/10 overflow-hidden hover:scale-[1.02] hover:border-foreground/15 transition-all duration-200 cursor-pointer shadow-2xl block"
+                layout
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                className="group glass-card rounded-[2.5rem] border border-foreground/10 overflow-hidden flex flex-col hover:border-foreground/20 transition-all duration-500 shadow-lg hover:shadow-2xl"
               >
                 <div className="relative h-56 overflow-hidden">
-                  <img
+                  <Image
                     src={event.image}
                     alt={event.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    fill
+                    className="object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent dark:from-[#020617]/90" />
                   <div className="absolute top-6 right-6">
-                    <div className="px-4 py-1.5 rounded-full bg-blue-600/90 backdrop-blur-md text-[9px] font-black uppercase tracking-widest text-white shadow-xl">
+                    <Badge
+                      variant="glass"
+                      size="sm"
+                      className="backdrop-blur-xl"
+                    >
                       {event.category}
-                    </div>
+                    </Badge>
                   </div>
                 </div>
 
-                <div className="p-6 space-y-4 relative bg-transparent">
-                  <div className="space-y-1.5">
-                    <h3 className="text-xl font-black uppercase tracking-tight text-foreground group-hover:text-blue-600 dark:group-hover:text-blue-500 transition-colors line-clamp-1">
+                <div className="p-8 space-y-6 flex-grow flex flex-col justify-between">
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2 text-blue-500 font-black text-[10px] uppercase tracking-widest">
+                      <Calendar size={14} />
+                      {new Date(event.date).toLocaleDateString("fr-FR", {
+                        day: "numeric",
+                        month: "long",
+                      })}
+                    </div>
+                    <h3 className="text-xl font-black uppercase tracking-tight text-foreground group-hover:text-blue-500 transition-colors leading-tight">
                       {event.title}
                     </h3>
-                    <p className="text-sm text-foreground/80 leading-snug line-clamp-2">
+                    <p className="text-xs text-muted font-medium line-clamp-2 leading-relaxed">
                       {event.description}
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="flex items-center gap-2.5 text-foreground/90">
-                      <div className="w-7 h-7 rounded-lg bg-foreground/10 border border-foreground/15 flex items-center justify-center shrink-0">
-                        <Calendar size={12} className="text-blue-500" />
+                  <div className="flex items-center justify-between pt-6 border-t border-foreground/5">
+                    <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-1.5 text-muted">
+                        <MapPin size={14} />
+                        <span className="text-[10px] font-bold uppercase">
+                          {event.location}
+                        </span>
                       </div>
-                      <span className="text-[10px] font-black uppercase tracking-tight text-foreground/90">
-                        {new Date(event.date).toLocaleDateString("fr-FR", {
-                          day: "numeric",
-                          month: "short",
-                          year: "numeric",
-                        })}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2.5 text-foreground/90">
-                      <div className="w-7 h-7 rounded-lg bg-foreground/10 border border-foreground/15 flex items-center justify-center shrink-0">
-                        <MapPin size={12} className="text-purple-500" />
+                      <div className="flex items-center gap-1.5 text-muted">
+                        <Users size={14} />
+                        <span className="text-[10px] font-bold uppercase">
+                          {event.attendees}
+                        </span>
                       </div>
-                      <span className="text-[10px] font-black uppercase tracking-tight text-foreground/90 truncate">
-                        {event.location}
-                      </span>
                     </div>
-                  </div>
-
-                  <div className="pt-4 border-t border-foreground/15 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="flex -space-x-2">
-                        {[1, 2, 3].map((i) => (
-                          <div
-                            key={i}
-                            className="w-6 h-6 rounded-full bg-slate-600 dark:bg-slate-700 border-2 border-background flex items-center justify-center text-[8px] font-black text-white"
-                          >
-                            {String.fromCharCode(64 + i)}
-                          </div>
-                        ))}
-                      </div>
-                      <span className="text-[9px] font-black text-foreground/80 uppercase tracking-widest">
-                        +{event.attendees} inscrits
-                      </span>
-                    </div>
-                    <div className="w-9 h-9 rounded-full bg-foreground text-background flex items-center justify-center hover:scale-110 transition-all shadow-md">
-                      <ChevronRight size={18} />
-                    </div>
+                    <Link href={`/events/${event.id}`}>
+                      <button
+                        type="button"
+                        className="w-10 h-10 rounded-full bg-foreground text-background flex items-center justify-center hover:scale-110 transition-all shadow-lg active:scale-95"
+                      >
+                        <ChevronRight size={20} />
+                      </button>
+                    </Link>
                   </div>
                 </div>
-              </Link>
+              </motion.div>
             ))}
+          </AnimatePresence>
+        </div>
+
+        {filteredEvents.length === 0 && (
+          <div className="py-32 text-center space-y-6">
+            <div className="w-20 h-20 bg-foreground/5 rounded-full flex items-center justify-center mx-auto">
+              <Search size={32} className="text-muted" />
+            </div>
+            <div className="space-y-2">
+              <p className="text-sm font-black uppercase tracking-widest text-foreground">
+                Aucun événement trouvé
+              </p>
+              <p className="text-[10px] font-medium text-muted uppercase tracking-widest max-w-xs mx-auto">
+                Essaie de changer tes filtres ou ta recherche pour trouver ton
+                prochain rendez-vous MDS.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setSearch("");
+                setCategory("Tous");
+              }}
+              className="text-blue-500 text-[10px] font-black uppercase tracking-[0.2em] hover:text-blue-400 transition-colors"
+            >
+              Réinitialiser les filtres
+            </button>
           </div>
         )}
       </div>
     </MainLayout>
-  );
-}
-
-function EventsPageFallback() {
-  return (
-    <MainLayout maxWidth="max-w-5xl">
-      <PageHeader
-        title="Événements"
-        subtitle="Vie étudiante & Campus"
-        className="[&_h1]:text-3xl lg:[&_h1]:text-4xl [&_p]:text-xs [&_p]:tracking-[0.3em]"
-        showBackButton={false}
-        action={<Badge variant="blue">{MOCK_EVENTS.length}</Badge>}
-      />
-      <div className="px-6 py-10 grid grid-cols-1 md:grid-cols-2 gap-8">
-        {[1, 2, 3, 4].map((i) => (
-          <div
-            key={i}
-            className="glass-card rounded-[2.5rem] border border-foreground/10 overflow-hidden h-[400px] animate-pulse bg-foreground/5"
-          />
-        ))}
-      </div>
-    </MainLayout>
-  );
-}
-
-export default function EventsPage() {
-  return (
-    <Suspense fallback={<EventsPageFallback />}>
-      <EventsPageContent />
-    </Suspense>
   );
 }

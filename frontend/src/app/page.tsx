@@ -1,12 +1,21 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Compass, Loader2, Mail, MapPin, RefreshCw, Shield, X } from "lucide-react";
+import {
+  ArrowRight,
+  Compass,
+  Loader2,
+  Mail,
+  MapPin,
+  RefreshCw,
+  Shield,
+  X,
+} from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/Button";
+import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
 
 const StimulatingBackground = () => {
@@ -49,7 +58,7 @@ const StimulatingBackground = () => {
 };
 
 const HomeContent = () => {
-  const router = useRouter();
+  const _router = useRouter();
   const { showToast } = useToast();
   const { login, token } = useAuth();
   const searchParams = useSearchParams();
@@ -57,7 +66,9 @@ const HomeContent = () => {
 
   const [placeholder, setPlaceholder] = useState("");
   const [email, setEmail] = useState("");
-  const [authState, setAuthState] = useState<"IDLE" | "SENT" | "VERIFYING" | "ERROR">("IDLE");
+  const [authState, setAuthState] = useState<
+    "IDLE" | "SENT" | "VERIFYING" | "ERROR"
+  >("IDLE");
   const fullText = "prenom.nom@mydigitalschool.com";
 
   useEffect(() => {
@@ -68,7 +79,10 @@ const HomeContent = () => {
 
   const handleSendMagicLink = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.includes("@my-digital-school.org") && !email.includes("@mds.fr")) {
+    if (
+      !email.includes("@my-digital-school.org") &&
+      !email.includes("@mds.fr")
+    ) {
       showToast("Email académique requis.", "error");
       return;
     }
@@ -119,13 +133,19 @@ const HomeContent = () => {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
           {/* Left Side: Hero */}
           <div className="space-y-8 text-center lg:text-left">
-            <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }}>
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1 }}
+            >
               <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full glass-card mb-6 border-white/20 bg-white/5 shadow-2xl">
                 <span className="relative flex h-2.5 w-2.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-blue-500"></span>
                 </span>
-                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-white">Campus Live Scoop</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-white">
+                  Campus Live Scoop
+                </span>
               </div>
 
               <h1 className="text-4xl sm:text-6xl lg:text-[7rem] font-black tracking-tighter leading-[0.8] mb-8 text-white">
@@ -136,7 +156,8 @@ const HomeContent = () => {
               </h1>
 
               <p className="text-white/60 text-base md:text-lg max-w-lg mx-auto lg:mx-0 leading-relaxed font-medium">
-                L&apos;endroit où tout se partage, des scoops aux bons plans, rien que pour nous à la MDS.
+                L&apos;endroit où tout se partage, des scoops aux bons plans,
+                rien que pour nous à la MDS.
               </p>
             </motion.div>
 
@@ -156,7 +177,9 @@ const HomeContent = () => {
                   key={item.text}
                   className="flex items-center gap-2 md:gap-3 px-5 md:px-7 py-3 md:py-4 rounded-full glass-card text-xs md:text-sm font-black text-white/90 border-white/10 hover:bg-white/10 transition-all duration-500 group whitespace-nowrap"
                 >
-                  <span className="text-blue-400 group-hover:scale-110 transition-transform">{item.icon}</span>
+                  <span className="text-blue-400 group-hover:scale-110 transition-transform">
+                    {item.icon}
+                  </span>
                   {item.text}
                 </div>
               ))}
@@ -173,7 +196,8 @@ const HomeContent = () => {
           >
             <div className="glass-card p-10 lg:p-12 rounded-[60px] max-w-sm mx-auto relative overflow-hidden group shadow-2xl border-white/20">
               <AnimatePresence mode="wait">
-                {(authState === "IDLE" || (authState === "VERIFYING" && !token)) && (
+                {(authState === "IDLE" ||
+                  (authState === "VERIFYING" && !token)) && (
                   <motion.div
                     key="idle"
                     initial={{ opacity: 0, x: 20 }}
@@ -182,8 +206,12 @@ const HomeContent = () => {
                     className="relative z-10 space-y-8"
                   >
                     <div className="space-y-1 text-center">
-                      <h2 className="text-3xl font-black text-white tracking-tight">Accès Réseau</h2>
-                      <p className="text-white/40 text-[11px] font-medium italic">Email académique requis</p>
+                      <h2 className="text-3xl font-black text-white tracking-tight">
+                        Accès Réseau
+                      </h2>
+                      <p className="text-white/40 text-[11px] font-medium italic">
+                        Email académique requis
+                      </p>
                     </div>
 
                     <form className="space-y-5" onSubmit={handleSendMagicLink}>
@@ -204,7 +232,9 @@ const HomeContent = () => {
 
                       <Button
                         type="submit"
-                        isLoading={(authState as string) === "VERIFYING" && !token}
+                        isLoading={
+                          (authState as string) === "VERIFYING" && !token
+                        }
                         className="w-full"
                         icon={<ArrowRight size={16} />}
                       >
@@ -235,10 +265,15 @@ const HomeContent = () => {
                       <Mail size={32} className="text-blue-400" />
                     </div>
                     <div className="space-y-2">
-                      <h2 className="text-2xl font-black text-white uppercase tracking-tight">Vérifie tes mails</h2>
+                      <h2 className="text-2xl font-black text-white uppercase tracking-tight">
+                        Vérifie tes mails
+                      </h2>
                       <p className="text-sm text-white/40 italic font-medium leading-relaxed px-4">
                         Un lien de connexion magique a été envoyé à{" "}
-                        <span className="text-white/80 not-italic">{email}</span>.
+                        <span className="text-white/80 not-italic">
+                          {email}
+                        </span>
+                        .
                       </p>
                     </div>
                     <div className="pt-4 space-y-4">
@@ -262,9 +297,15 @@ const HomeContent = () => {
                     className="relative z-10 space-y-8 text-center py-12"
                   >
                     <div className="relative w-20 h-20 mx-auto">
-                      <Loader2 size={80} className="text-blue-500 animate-spin opacity-20 absolute inset-0" />
+                      <Loader2
+                        size={80}
+                        className="text-blue-500 animate-spin opacity-20 absolute inset-0"
+                      />
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <Compass size={32} className="text-blue-400 animate-pulse" />
+                        <Compass
+                          size={32}
+                          className="text-blue-400 animate-pulse"
+                        />
                       </div>
                     </div>
                     <div className="space-y-2">

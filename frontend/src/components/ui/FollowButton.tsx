@@ -79,9 +79,7 @@ export const FollowButton = ({
             <span className="group-hover/unfollow:hidden flex items-center gap-1.5">
               <UserCheck size={size === "sm" ? 12 : 14} strokeWidth={3} /> Suivi
             </span>
-            <span className="hidden group-hover/unfollow:inline">
-              Quitter
-            </span>
+            <span className="hidden group-hover/unfollow:inline">Quitter</span>
           </motion.div>
         ) : (
           <motion.div

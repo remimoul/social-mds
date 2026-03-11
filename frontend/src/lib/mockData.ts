@@ -104,9 +104,21 @@ export const MOCK_USERS: (User & { type: UserRole })[] = [
     campus: "Paris",
     bio: "Passionné par le web et les nouvelles technologies. En recherche d'alternance pour mon M1 !",
     badges: [
-      { id: "b1", name: "Pionnier", icon: "Zap", description: "Membre de la première heure", color: "bg-amber-500/10 text-amber-500 border-amber-500/20" },
-      { id: "b2", name: "Scooper", icon: "Award", description: "A posté son premier scoop", color: "bg-blue-500/10 text-blue-400 border-blue-500/20" }
-    ]
+      {
+        id: "b1",
+        name: "Pionnier",
+        icon: "Zap",
+        description: "Membre de la première heure",
+        color: "bg-amber-500/10 text-amber-500 border-amber-500/20",
+      },
+      {
+        id: "b2",
+        name: "Scooper",
+        icon: "Award",
+        description: "A posté son premier scoop",
+        color: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+      },
+    ],
   },
   {
     id: "2",
@@ -119,9 +131,21 @@ export const MOCK_USERS: (User & { type: UserRole })[] = [
     campus: "Lyon",
     bio: "Intervenante Tech & Dev. J'aime partager mes découvertes sur Kubernetes et Docker.",
     badges: [
-      { id: "b3", name: "VIP", icon: "Star", description: "Membre VIP / Intervenant", color: "bg-purple-500/10 text-purple-400 border-purple-500/20" },
-      { id: "b4", name: "Expert", icon: "Shield", description: "Reconnue pour son expertise tech", color: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" }
-    ]
+      {
+        id: "b3",
+        name: "VIP",
+        icon: "Star",
+        description: "Membre VIP / Intervenant",
+        color: "bg-purple-500/10 text-purple-400 border-purple-500/20",
+      },
+      {
+        id: "b4",
+        name: "Expert",
+        icon: "Shield",
+        description: "Reconnue pour son expertise tech",
+        color: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+      },
+    ],
   },
   {
     id: "4",
@@ -134,8 +158,14 @@ export const MOCK_USERS: (User & { type: UserRole })[] = [
     campus: "Paris",
     bio: "Modérateur principal de MyDigitalScoop. Ici pour veiller au grain !",
     badges: [
-      { id: "b5", name: "MDS Staff", icon: "Shield", description: "Administrateur MyDigitalSchool", color: "bg-red-500/10 text-red-500 border-red-500/20" }
-    ]
+      {
+        id: "b5",
+        name: "MDS Staff",
+        icon: "Shield",
+        description: "Administrateur MyDigitalSchool",
+        color: "bg-red-500/10 text-red-500 border-red-500/20",
+      },
+    ],
   },
   {
     id: "u1",
@@ -148,8 +178,14 @@ export const MOCK_USERS: (User & { type: UserRole })[] = [
     campus: "Paris",
     bio: "Étudiant à MyDigitalSchool Paris. J'adore le café et le code !",
     badges: [
-      { id: "b1", name: "Pionnier", icon: "Zap", description: "Membre de la première heure", color: "bg-amber-500/10 text-amber-500 border-amber-500/20" }
-    ]
+      {
+        id: "b1",
+        name: "Pionnier",
+        icon: "Zap",
+        description: "Membre de la première heure",
+        color: "bg-amber-500/10 text-amber-500 border-amber-500/20",
+      },
+    ],
   },
 ];
 

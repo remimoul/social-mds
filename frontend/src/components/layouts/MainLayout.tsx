@@ -1,11 +1,11 @@
 "use client";
 
-import { type ReactNode, useState } from "react";
 import { Menu } from "lucide-react";
+import { type ReactNode, useState } from "react";
 import LeftSidebar from "@/components/LeftSidebar";
 import { RightPanel } from "@/components/RightPanel";
-import { cn } from "@/lib/utils";
 import { useModal } from "@/context/ModalContext";
+import { cn } from "@/lib/utils";
 import { BaseLayout } from "./BaseLayout";
 
 interface MainLayoutProps {
@@ -32,14 +32,15 @@ export const MainLayout = ({
       contentClassName={cn(
         "transition-all duration-500 min-h-screen",
         // Reserve space for sidebars on Desktop using padding instead of margin
-        isExpanded 
-          ? "lg:pl-[var(--sidebar-expanded-width)]" 
+        isExpanded
+          ? "lg:pl-[var(--sidebar-expanded-width)]"
           : "lg:pl-[var(--sidebar-collapsed-width)]",
         showRightPanel ? "xl:pr-[var(--right-panel-width)]" : "pr-0",
       )}
     >
       {/* Floating Mobile Burger Button */}
       <button
+        type="button"
         onClick={toggleMobileMenu}
         className="lg:hidden fixed top-4 left-4 z-[100] w-11 h-11 rounded-xl glass-card border-foreground/10 bg-background/80 dark:bg-[#020617]/80 backdrop-blur-lg flex items-center justify-center text-muted hover:text-foreground transition-all shadow-2xl active:scale-90"
         aria-label="Menu"
@@ -48,7 +49,9 @@ export const MainLayout = ({
       </button>
 
       {/* Centered Content Wrapper - This ensures the feed is always in the middle of the available space */}
-      <div className={cn("mx-auto py-8 lg:py-12 px-4 sm:px-6 lg:px-8", maxWidth)}>
+      <div
+        className={cn("mx-auto py-8 lg:py-12 px-4 sm:px-6 lg:px-8", maxWidth)}
+      >
         {children}
       </div>
     </BaseLayout>

@@ -24,10 +24,7 @@ export const CampusBadge = ({
         className,
       )}
     >
-      <MapPin 
-        size={size === "sm" ? 12 : 14} 
-        className="shrink-0" 
-      />
+      <MapPin size={size === "sm" ? 12 : 14} className="shrink-0" />
       <span>MDS {campus}</span>
     </div>
   );

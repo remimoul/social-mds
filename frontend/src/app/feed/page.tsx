@@ -9,7 +9,8 @@ import {
   Smile,
   WifiOff,
 } from "lucide-react";
-import { useEffect, useRef, useState, useCallback } from "react";
+import Image from "next/image";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
 import { ScoopCard } from "@/components/ScoopCard";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -22,7 +23,7 @@ import type { Scoop } from "@/types";
 export default function FeedPage() {
   const { canPublish, user: currentUser, token } = useAuth();
   const { showToast } = useToast();
-  
+
   const [showScroll, setShowScroll] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -31,32 +32,36 @@ export default function FeedPage() {
   const [content, setContent] = useState("");
   const [scoops, setScoops] = useState<Scoop[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  
+
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  const fetchScoops = useCallback(async (quiet = false) => {
-    if (!quiet) setIsLoading(true);
-    try {
-      const apiUrl = process.env.NEXT_PUBLIC_JAVA_BACK_API_URL || "http://localhost:8080";
-      const response = await fetch(`${apiUrl}/api/posts/feed`, {
-        headers: {
-          "Authorization": token ? `Bearer ${token}` : "",
+  const fetchScoops = useCallback(
+    async (quiet = false) => {
+      if (!quiet) setIsLoading(true);
+      try {
+        const apiUrl =
+          process.env.NEXT_PUBLIC_JAVA_BACK_API_URL || "http://localhost:8080";
+        const response = await fetch(`${apiUrl}/api/posts/feed`, {
+          headers: {
+            Authorization: token ? `Bearer ${token}` : "",
+          },
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          setScoops(data);
+        } else {
+          showToast("Erreur lors de la récupération des scoops.", "error");
         }
-      });
-      
-      if (response.ok) {
-        const data = await response.json();
-        setScoops(data);
-      } else {
-        showToast("Erreur lors de la récupération des scoops.", "error");
+      } catch (_err) {
+        showToast("Impossible de joindre le serveur.", "error");
+      } finally {
+        setIsLoading(false);
+        setIsRefreshing(false);
       }
-    } catch (err) {
-      showToast("Impossible de joindre le serveur.", "error");
-    } finally {
-      setIsLoading(false);
-      setIsRefreshing(false);
-    }
-  }, [token, showToast]);
+    },
+    [token, showToast],
+  );
 
   useEffect(() => {
     fetchScoops();
@@ -64,20 +69,21 @@ export default function FeedPage() {
 
   const handlePublishInline = async () => {
     if (!canPublish || !content.trim()) return;
-    
+
     setIsSubmitting(true);
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_JAVA_BACK_API_URL || "http://localhost:8080";
+      const apiUrl =
+        process.env.NEXT_PUBLIC_JAVA_BACK_API_URL || "http://localhost:8080";
       const response = await fetch(`${apiUrl}/api/posts`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
           content,
           imageUrl: null,
-          channelId: null
+          channelId: null,
         }),
       });
 
@@ -91,7 +97,7 @@ export default function FeedPage() {
         const data = await response.json();
         showToast(data.error || "Erreur lors de la publication.", "error");
       }
-    } catch (err) {
+    } catch (_err) {
       showToast("Erreur de connexion.", "error");
     } finally {
       setIsSubmitting(false);
@@ -158,9 +164,14 @@ export default function FeedPage() {
                 </div>
               </Tooltip>
             ) : (
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-slate-600 to-slate-700 dark:from-slate-700 dark:to-slate-800 flex items-center justify-center font-black text-white text-[10px] shrink-0 border border-foreground/10 shadow-md overflow-hidden">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-slate-600 to-slate-700 dark:from-slate-700 dark:to-slate-800 flex items-center justify-center font-black text-white text-[10px] shrink-0 border border-foreground/10 shadow-md overflow-hidden relative">
                 {currentUser?.avatarUrl ? (
-                  <img src={currentUser.avatarUrl} alt="" className="w-full h-full object-cover" />
+                  <Image
+                    src={currentUser.avatarUrl}
+                    alt=""
+                    fill
+                    className="object-cover"
+                  />
                 ) : (
                   currentUser?.displayName?.charAt(0) || "U"
                 )}
@@ -203,9 +214,18 @@ export default function FeedPage() {
                     className="flex items-center justify-between pt-4 border-t border-foreground/5 mt-3"
                   >
                     <div className="flex gap-4 text-muted">
-                      <ImageIcon size={18} className="hover:text-blue-500 cursor-pointer transition-colors" />
-                      <Smile size={18} className="hover:text-blue-500 cursor-pointer transition-colors" />
-                      <MapPin size={18} className="hover:text-blue-500 cursor-pointer transition-colors" />
+                      <ImageIcon
+                        size={18}
+                        className="hover:text-blue-500 cursor-pointer transition-colors"
+                      />
+                      <Smile
+                        size={18}
+                        className="hover:text-blue-500 cursor-pointer transition-colors"
+                      />
+                      <MapPin
+                        size={18}
+                        className="hover:text-blue-500 cursor-pointer transition-colors"
+                      />
                     </div>
                     <div className="flex items-center gap-4">
                       <button
@@ -220,7 +240,9 @@ export default function FeedPage() {
                       </button>
                       <button
                         type="button"
-                        disabled={!content.trim() || !canPublish || isSubmitting}
+                        disabled={
+                          !content.trim() || !canPublish || isSubmitting
+                        }
                         onClick={handlePublishInline}
                         className={`px-5 py-1.5 rounded-full font-black text-[9px] uppercase tracking-widest transition-all ${content.trim() && canPublish && !isSubmitting ? "bg-foreground text-background shadow-lg hover:opacity-90 dark:shadow-xl" : "bg-foreground/5 text-muted cursor-not-allowed"}`}
                       >
@@ -245,8 +267,11 @@ export default function FeedPage() {
             scoops.map((scoop) => <ScoopCard key={scoop.id} scoop={scoop} />)
           ) : (
             <div className="text-center py-20 space-y-4">
-              <p className="text-muted text-sm font-medium">Aucun scoop pour le moment.</p>
-              <button 
+              <p className="text-muted text-sm font-medium">
+                Aucun scoop pour le moment.
+              </p>
+              <button
+                type="button"
                 onClick={() => fetchScoops()}
                 className="text-blue-500 text-xs font-bold uppercase tracking-widest"
               >

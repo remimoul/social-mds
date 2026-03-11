@@ -1,7 +1,13 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 import type { User } from "@/types";
 
 interface AuthContextType {
@@ -12,7 +18,9 @@ interface AuthContextType {
   canPublish: boolean;
   setUser: (user: User | null) => void;
   setWifiStatus: (status: boolean) => void;
-  login: (email: string) => Promise<{ success: boolean; message?: string; error?: string }>;
+  login: (
+    email: string,
+  ) => Promise<{ success: boolean; message?: string; error?: string }>;
   verifyToken: (token: string) => Promise<boolean>;
   logout: () => void;
 }
@@ -58,7 +66,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const login = async (email: string) => {
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_JAVA_BACK_API_URL || "http://localhost:8080";
+      const apiUrl =
+        process.env.NEXT_PUBLIC_JAVA_BACK_API_URL || "http://localhost:8080";
       const response = await fetch(`${apiUrl}/api/auth/magic-link`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -71,14 +80,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       } else {
         return { success: false, error: data.error };
       }
-    } catch (err) {
+    } catch (_err) {
       return { success: false, error: "Erreur de connexion au serveur." };
     }
   };
 
   const verifyToken = async (token: string) => {
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_JAVA_BACK_API_URL || "http://localhost:8080";
+      const apiUrl =
+        process.env.NEXT_PUBLIC_JAVA_BACK_API_URL || "http://localhost:8080";
       const response = await fetch(`${apiUrl}/api/auth/verify?token=${token}`);
       const data = await response.json();
 
@@ -90,7 +100,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         return true;
       }
       return false;
-    } catch (err) {
+    } catch (_err) {
       return false;
     }
   };
@@ -104,7 +114,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   // Logic: VIP and ADMIN can publish anywhere. SIMPLE users need MDS WiFi.
-  const canPublish = user?.role === "VIP" || user?.role === "ADMIN" || isMdsWifi;
+  const canPublish =
+    user?.role === "VIP" || user?.role === "ADMIN" || isMdsWifi;
 
   return (
     <AuthContext.Provider

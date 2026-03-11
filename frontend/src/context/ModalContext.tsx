@@ -23,7 +23,7 @@ export const ModalProvider = ({ children }: { children: ReactNode }) => {
 
   const openCreateScoop = () => setIsCreateScoopOpen(true);
   const closeCreateScoop = () => setIsCreateScoopOpen(false);
-  
+
   const openEditProfile = () => setIsEditProfileOpen(true);
   const closeEditProfile = () => setIsEditProfileOpen(false);
 

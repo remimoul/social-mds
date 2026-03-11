@@ -5,22 +5,22 @@ import {
   ChevronLeft,
   ChevronRight,
   LayoutDashboard,
+  LogOut,
   Settings,
   ShieldAlert,
   Users,
-  Zap,
   X,
-  LogOut,
+  Zap,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { useAuth } from "@/context/AuthContext";
 import { useModal } from "@/context/ModalContext";
 import { useToast } from "@/context/ToastContext";
-import { useAuth } from "@/context/AuthContext";
+import { ConfirmModal } from "./ui/ConfirmModal";
 import { SidebarItem } from "./ui/SidebarItem";
 import { SidebarProfile } from "./ui/SidebarProfile";
-import { ConfirmModal } from "./ui/ConfirmModal";
 
 export const AdminSidebar = () => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -77,7 +77,8 @@ export const AdminSidebar = () => {
           </div>
         </Link>
         {mobile && (
-          <button 
+          <button
+            type="button"
             onClick={() => setIsMobileMenuOpen(false)}
             className="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-muted hover:text-foreground"
           >
@@ -96,8 +97,8 @@ export const AdminSidebar = () => {
             onClick={() => mobile && setIsMobileMenuOpen(false)}
           />
         ))}
-        
-        <SidebarItem 
+
+        <SidebarItem
           icon={<LogOut size={22} />}
           label="Quitter l'Admin"
           href="#"
@@ -114,7 +115,6 @@ export const AdminSidebar = () => {
           name="Alain Admin"
           email="alain.a@mds.fr"
           avatar="A"
-          role="MODÉRATEUR"
           type="ADMIN"
           isExpanded={mobile ? true : isExpanded}
           variant="admin"
@@ -138,11 +138,15 @@ export const AdminSidebar = () => {
       {/* --- DESKTOP ADMIN SIDEBAR --- */}
       <aside className="hidden lg:flex fixed left-0 top-0 bottom-0 flex flex-col items-end z-50 pointer-events-none pr-8">
         <motion.nav
-          animate={{ width: isExpanded ? "var(--sidebar-expanded-width)" : "var(--sidebar-collapsed-width)" }}
+          animate={{
+            width: isExpanded
+              ? "var(--sidebar-expanded-width)"
+              : "var(--sidebar-collapsed-width)",
+          }}
           className="h-full pointer-events-auto relative"
         >
           <SidebarContent />
-          
+
           {/* Floating Toggle Button */}
           <button
             type="button"

@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   BarChart3,
   Hash,
-  MapPin,
   MessageSquare,
   Repeat2,
   Send,
@@ -19,10 +18,10 @@ import { useToast } from "@/context/ToastContext";
 import { MOCK_CHANNELS } from "@/lib/mockData";
 import { formatRelativeDate, formatUserName } from "@/lib/utils";
 import type { Comment, Scoop } from "@/types";
+import { CampusBadge } from "./ui/CampusBadge";
 import { FollowButton } from "./ui/FollowButton";
 import { LikeButton } from "./ui/LikeButton";
 import { RoleBadge } from "./ui/RoleBadge";
-import { CampusBadge } from "./ui/CampusBadge";
 import { ScoopMenu } from "./ui/ScoopMenu";
 import { ShareModal } from "./ui/ShareModal";
 
@@ -76,16 +75,17 @@ export const ScoopCard = ({
   };
 
   const renderContent = (text: string) => {
-    return text.split(" ").map((word, i) =>
-      word.startsWith("#") ? (
-        <span key={i} className="text-blue-600 font-black">
+    return text.split(" ").map((word, i) => {
+      const key = `word-${i}-${word}`;
+      return word.startsWith("#") ? (
+        <span key={key} className="text-blue-600 font-black">
           {" "}
           {word}{" "}
         </span>
       ) : (
-        `${word} `
-      ),
-    );
+        <span key={key}>{word} </span>
+      );
+    });
   };
 
   const handleCardClick = () => {
@@ -102,12 +102,11 @@ export const ScoopCard = ({
 
   return (
     <>
-      <motion.div
+      <motion.article
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         onClick={handleCardClick}
-        role="article"
         aria-label={`Scoop de ${scoop.author.displayName}`}
         className={`glass-card p-8 rounded-[2.5rem] shadow-2xl relative overflow-visible group mb-8 border border-foreground/10 ${
           !isDetailView
@@ -116,14 +115,19 @@ export const ScoopCard = ({
         }`}
       >
         <div className="flex justify-between items-start mb-6 relative z-10">
-          <Link 
+          <Link
             href={`/profile/${scoop.author.handle}`}
             onClick={(e) => e.stopPropagation()}
             className="flex items-center gap-4 group/user"
           >
-            <div className="w-12 h-12 rounded-2xl bg-slate-800 dark:bg-slate-900 border border-foreground/10 flex items-center justify-center text-sm font-black uppercase text-white shadow-inner shrink-0 group-hover/user:scale-105 transition-transform overflow-hidden">
+            <div className="w-12 h-12 rounded-2xl bg-slate-800 dark:bg-slate-900 border border-foreground/10 flex items-center justify-center text-sm font-black uppercase text-white shadow-inner shrink-0 group-hover/user:scale-105 transition-transform overflow-hidden relative">
               {scoop.author.avatarUrl ? (
-                <img src={scoop.author.avatarUrl} alt="" className="w-full h-full object-cover" />
+                <Image
+                  src={scoop.author.avatarUrl}
+                  alt=""
+                  fill
+                  className="object-cover"
+                />
               ) : (
                 scoop.author.displayName.charAt(0)
               )}
@@ -158,7 +162,9 @@ export const ScoopCard = ({
                 initialIsFollowing={false}
               />
             )}
-            {scoop.author.campus && <CampusBadge campus={scoop.author.campus} size="sm" />}
+            {scoop.author.campus && (
+              <CampusBadge campus={scoop.author.campus} size="sm" />
+            )}
             <div className="relative shrink-0 overflow-visible">
               <ScoopMenu
                 isOwner={isOwner}
@@ -197,7 +203,9 @@ export const ScoopCard = ({
               className={`flex items-center gap-2.5 transition-all hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-lg ${showComments ? "text-blue-600 dark:text-blue-500 font-black" : "text-muted hover:text-blue-600 dark:hover:text-blue-500"}`}
             >
               <MessageSquare size={20} />
-              <span className="text-sm font-black">{scoop.commentsCount || 0}</span>
+              <span className="text-sm font-black">
+                {scoop.commentsCount || 0}
+              </span>
             </button>
 
             <button
@@ -217,9 +225,10 @@ export const ScoopCard = ({
           </div>
 
           <div className="flex items-center gap-6">
-            {(isOwner || currentUser?.role === "ADMIN") && scoop.viewCount !== undefined && (
-              <ViewCounter count={scoop.viewCount} />
-            )}
+            {(isOwner || currentUser?.role === "ADMIN") &&
+              scoop.viewCount !== undefined && (
+                <ViewCounter count={scoop.viewCount} />
+              )}
             <button
               type="button"
               onClick={(e) => {
@@ -243,15 +252,23 @@ export const ScoopCard = ({
               className="mt-6 pt-6 border-t border-foreground/10 dark:border-foreground/5 space-y-6"
             >
               <div className="flex gap-4 items-center">
-                <div className="w-8 h-8 rounded-full bg-foreground/5 flex items-center justify-center text-[10px] font-black border border-foreground/10 shrink-0 text-muted overflow-hidden">
+                <div className="w-8 h-8 rounded-full bg-foreground/5 flex items-center justify-center text-[10px] font-black border border-foreground/10 shrink-0 text-muted overflow-hidden relative">
                   {currentUser?.avatarUrl ? (
-                    <img src={currentUser.avatarUrl} alt="" className="w-full h-full object-cover" />
+                    <Image
+                      src={currentUser.avatarUrl}
+                      alt=""
+                      fill
+                      className="object-cover"
+                    />
                   ) : (
                     currentUser?.displayName?.charAt(0) || "U"
                   )}
                 </div>
                 <div className="relative flex-grow min-w-0">
-                  <label htmlFor={`scoop-comment-${scoop.id}`} className="sr-only">
+                  <label
+                    htmlFor={`scoop-comment-${scoop.id}`}
+                    className="sr-only"
+                  >
                     Répondre au scoop
                   </label>
                   <input
@@ -279,16 +296,22 @@ export const ScoopCard = ({
                     key={c.id}
                     className="flex gap-3 animate-in fade-in slide-in-from-left-2 duration-300"
                   >
-                    <div className="w-7 h-7 rounded-full bg-foreground/5 border border-foreground/10 flex items-center justify-center text-[9px] font-black text-muted shrink-0 uppercase overflow-hidden">
+                    <div className="w-7 h-7 rounded-full bg-foreground/5 border border-foreground/10 flex items-center justify-center text-[9px] font-black text-muted shrink-0 uppercase overflow-hidden relative">
                       {c.author.avatarUrl ? (
-                        <img src={c.author.avatarUrl} alt="" className="w-full h-full object-cover" />
+                        <Image
+                          src={c.author.avatarUrl}
+                          alt=""
+                          fill
+                          className="object-cover"
+                        />
                       ) : (
                         c.author.displayName[0]
                       )}
                     </div>
                     <div className="space-y-1">
                       <p className="text-[10px] font-black text-foreground/60">
-                        {c.author.displayName} • {c.author.roleDisplay || c.author.role}{" "}
+                        {c.author.displayName} •{" "}
+                        {c.author.roleDisplay || c.author.role}{" "}
                         <span className="text-muted ml-2 font-bold uppercase tracking-tighter">
                           {formatRelativeDate(c.createdAt)}
                         </span>
@@ -303,7 +326,7 @@ export const ScoopCard = ({
             </motion.div>
           )}
         </AnimatePresence>
-      </motion.div>
+      </motion.article>
 
       <ShareModal
         isOpen={isShareModalOpen}

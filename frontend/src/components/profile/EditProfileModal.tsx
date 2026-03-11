@@ -1,47 +1,44 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { X, Camera, Save, MapPin, User, Sparkles } from "lucide-react";
-import { useState, useEffect } from "react";
-import type { User as UserType } from "@/types";
+import { Camera, MapPin, Save, User, X } from "lucide-react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/Button";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
-import { Button } from "@/components/ui/Button";
+import type { User as UserType } from "@/types";
 
 interface EditProfileModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const CAMPUSES = [
-  "Paris",
-  "Lyon",
-  "Bordeaux",
-  "Nantes",
-  "Lille",
-  "Nice",
-];
+const CAMPUSES = ["Paris", "Lyon", "Bordeaux", "Nantes", "Lille", "Nice"];
 
-export const EditProfileModal = ({ isOpen, onClose }: EditProfileModalProps) => {
+export const EditProfileModal = ({
+  isOpen,
+  onClose,
+}: EditProfileModalProps) => {
   const { user, setUser } = useAuth();
   const { showToast } = useToast();
-  const [formData, setFormData] = useState<Partial<UserType>>({
-    name: "",
+  const [formData, setFormData] = useState({
+    displayName: "",
     bio: "",
     campus: "",
-    avatar: "",
+    avatarUrl: "",
   });
 
   useEffect(() => {
     if (user) {
       setFormData({
-        name: user.name,
+        displayName: user.displayName || "",
         bio: user.bio || "",
-        campus: user.campus,
-        avatar: user.avatar,
+        campus: user.campus || "Paris",
+        avatarUrl: user.avatarUrl || "",
       });
     }
-  }, [user, isOpen]);
+  }, [user]);
 
   // Close on ESC
   useEffect(() => {
@@ -77,7 +74,7 @@ export const EditProfileModal = ({ isOpen, onClose }: EditProfileModalProps) => 
             onClick={onClose}
             className="fixed inset-0 bg-black/80 backdrop-blur-md z-[200] cursor-pointer"
           />
-          
+
           {/* Modal Container */}
           <div className="fixed inset-0 flex items-center justify-center z-[201] pointer-events-none p-4">
             <motion.div
@@ -117,13 +114,14 @@ export const EditProfileModal = ({ isOpen, onClose }: EditProfileModalProps) => 
                   {/* Avatar Edit */}
                   <div className="flex flex-col items-center gap-4">
                     <div className="relative group cursor-pointer">
-                      <div className="w-32 h-32 rounded-[2.5rem] bg-foreground/10 flex items-center justify-center text-4xl font-bold text-muted border-2 border-dashed border-foreground/10 group-hover:border-indigo-500 transition-all overflow-hidden">
-                        {formData.avatar ? (
-                          formData.avatar.length === 1 ? (
-                            <span>{formData.avatar}</span>
-                          ) : (
-                            <img src={formData.avatar} alt="Avatar" className="w-full h-full object-cover" />
-                          )
+                      <div className="w-32 h-32 rounded-[2.5rem] bg-foreground/10 flex items-center justify-center text-4xl font-bold text-muted border-2 border-dashed border-foreground/10 group-hover:border-indigo-500 transition-all overflow-hidden relative">
+                        {formData.avatarUrl ? (
+                          <Image
+                            src={formData.avatarUrl}
+                            alt="Avatar"
+                            fill
+                            className="object-cover"
+                          />
                         ) : (
                           <Camera size={40} />
                         )}
@@ -132,16 +130,29 @@ export const EditProfileModal = ({ isOpen, onClose }: EditProfileModalProps) => 
                         <Camera size={32} className="text-white" />
                       </div>
                     </div>
-                    <p className="text-[10px] font-black uppercase tracking-widest text-muted">Cliquez pour changer d&apos;avatar</p>
+                    <p className="text-[10px] font-black uppercase tracking-widest text-muted">
+                      Cliquez pour changer d&apos;avatar
+                    </p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted ml-4">Nom complet</label>
+                      <label
+                        htmlFor="edit-displayName"
+                        className="text-[10px] font-black uppercase tracking-[0.2em] text-muted ml-4"
+                      >
+                        Nom complet
+                      </label>
                       <input
+                        id="edit-displayName"
                         type="text"
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        value={formData.displayName}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            displayName: e.target.value,
+                          })
+                        }
                         className="w-full glass-input rounded-2xl px-6 py-4 text-sm text-foreground outline-none focus:border-foreground/20 transition-all"
                         placeholder="Votre nom"
                         required
@@ -149,25 +160,48 @@ export const EditProfileModal = ({ isOpen, onClose }: EditProfileModalProps) => 
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted ml-4">Campus</label>
+                      <label
+                        htmlFor="edit-campus"
+                        className="text-[10px] font-black uppercase tracking-[0.2em] text-muted ml-4"
+                      >
+                        Campus
+                      </label>
                       <div className="relative">
                         <select
+                          id="edit-campus"
                           value={formData.campus}
-                          onChange={(e) => setFormData({ ...formData, campus: e.target.value })}
+                          onChange={(e) =>
+                            setFormData({ ...formData, campus: e.target.value })
+                          }
                           className="w-full glass-input rounded-2xl px-6 py-4 text-sm text-foreground outline-none focus:border-foreground/20 transition-all appearance-none"
                         >
-                          {CAMPUSES.map(c => <option key={c} value={c}>{c}</option>)}
+                          {CAMPUSES.map((c) => (
+                            <option key={c} value={c}>
+                              {c}
+                            </option>
+                          ))}
                         </select>
-                        <MapPin size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
+                        <MapPin
+                          size={16}
+                          className="absolute right-4 top-1/2 -translate-y-1/2 text-muted pointer-events-none"
+                        />
                       </div>
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted ml-4">Ma Bio</label>
+                    <label
+                      htmlFor="edit-bio"
+                      className="text-[10px] font-black uppercase tracking-[0.2em] text-muted ml-4"
+                    >
+                      Ma Bio
+                    </label>
                     <textarea
+                      id="edit-bio"
                       value={formData.bio}
-                      onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, bio: e.target.value })
+                      }
                       className="w-full glass-input rounded-[2rem] px-6 py-4 text-sm text-foreground outline-none focus:border-foreground/20 transition-all min-h-[120px] resize-none"
                       placeholder="Dites-en un peu plus sur vous..."
                     />

@@ -27,15 +27,20 @@ export const Tooltip = ({
   };
 
   return (
-    <div
-      className="relative flex items-center"
+    <button
+      type="button"
+      className="relative flex items-center bg-transparent border-none p-0 m-0 outline-none text-left cursor-default"
       onMouseEnter={() => setIsVisible(true)}
       onMouseLeave={() => setIsVisible(false)}
+      onFocus={() => setIsVisible(true)}
+      onBlur={() => setIsVisible(false)}
+      aria-label={content}
     >
       {children}
       <AnimatePresence>
         {isVisible && (
           <motion.div
+            role="tooltip"
             initial={{
               opacity: 0,
               scale: 0.95,
@@ -67,6 +72,6 @@ export const Tooltip = ({
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </button>
   );
 };

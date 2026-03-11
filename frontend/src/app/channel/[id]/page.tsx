@@ -1,114 +1,129 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ChevronLeft, Hash, RefreshCw, Users } from "lucide-react";
+import { ChevronLeft, RefreshCw, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { use, useEffect, useState } from "react";
 import { MainLayout } from "@/components/layouts/MainLayout";
 import { ScoopCard } from "@/components/ScoopCard";
-import { PageHeader } from "@/components/ui/PageHeader";
 import { ScoopSkeleton } from "@/components/ui/Skeleton";
 import { INITIAL_SCOOPS, MOCK_CHANNELS } from "@/lib/mockData";
+import type { Scoop } from "@/types";
 
-export default function ChannelDetailPage({
-  params,
-}: {
+interface ChannelPageProps {
   params: Promise<{ id: string }>;
-}) {
-  const router = useRouter();
+}
+
+export default function ChannelPage({ params }: ChannelPageProps) {
   const { id } = use(params);
+  const router = useRouter();
   const [isLoading, setIsLoading] = useState(true);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [scoops, setScoops] = useState<Scoop[]>([]);
 
   const channel = MOCK_CHANNELS.find((c) => c.id === id);
-  const channelScoops = INITIAL_SCOOPS.filter((s) => s.channelId === id);
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 1000);
-    return () => clearTimeout(timer);
-  }, []);
+    if (!channel) {
+      router.push("/channels");
+      return;
+    }
 
-  if (!channel) {
-    return (
-      <div className="min-h-screen bg-[#020617] text-white flex flex-col items-center justify-center p-8 gap-6 text-center">
-        <h1 className="text-4xl font-black uppercase tracking-tighter">
-          Canal introuvable
-        </h1>
-        <p className="text-white/40 max-w-md italic">
-          Ce canal n&apos;existe pas ou a été fermé.
-        </p>
-        <Link
-          href="/channels"
-          className="px-8 py-3 rounded-full bg-blue-600 text-white font-black uppercase tracking-widest hover:scale-105 transition-all"
-        >
-          Voir tous les canaux
-        </Link>
-      </div>
-    );
-  }
+    // Simulate fetching scoops for this channel
+    const timer = setTimeout(() => {
+      const channelScoops = INITIAL_SCOOPS.filter((s) => s.channelId === id);
+      setScoops(channelScoops);
+      setIsLoading(false);
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [id, channel, router]);
+
+  const handleRefresh = () => {
+    setIsRefreshing(true);
+    setTimeout(() => setIsRefreshing(false), 800);
+  };
+
+  if (!channel) return null;
 
   return (
     <MainLayout>
-      <header className="sticky top-0 z-40 bg-[#020617]/80 backdrop-blur-xl border-b border-white/5 overflow-hidden">
+      <div className="relative h-48 sm:h-64 overflow-hidden border-b border-foreground/10">
+        {/* Banner Background */}
         <div
-          className={`h-24 bg-gradient-to-r ${channel.bannerColor} opacity-20`}
+          className={`absolute inset-0 bg-gradient-to-br ${channel.bannerColor} opacity-20`}
         />
-        <div className="px-8 py-6 flex items-center gap-6 relative">
-          <button
-            type="button"
-            onClick={() => router.back()}
-            className="w-10 h-10 rounded-full glass-card border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:bg-white/5 transition-all shrink-0"
-          >
-            <ChevronLeft size={20} />
-          </button>
-          <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-2xl shadow-xl shrink-0">
-            {channel.icon}
-          </div>
-          <div className="flex-grow">
-            <h1 className="text-xl font-black tracking-tight uppercase">
-              {channel.name}
-            </h1>
-            <div className="flex items-center gap-3">
-              <p className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em] line-clamp-1">
-                {channel.description}
-              </p>
-              <span className="text-white/10">•</span>
-              <div className="flex items-center gap-1 text-[10px] font-black text-blue-400/60 uppercase">
-                <Users size={10} /> {channel.activeUsers}
+        <div className="absolute inset-0 bg-grid-white/[0.02] bg-[size:20px_20px]" />
+
+        {/* Header Content */}
+        <div className="absolute inset-0 flex flex-col justify-end px-6 sm:px-10 pb-8 sm:pb-10 max-w-5xl mx-auto w-full">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4 sm:gap-6">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[2rem] glass-card border-foreground/10 flex items-center justify-center text-3xl shadow-2xl">
+                {channel.icon}
+              </div>
+              <div className="space-y-1">
+                <div className="flex items-center gap-3">
+                  <Link
+                    href="/channels"
+                    className="p-1.5 rounded-full hover:bg-foreground/5 text-muted hover:text-foreground transition-all"
+                  >
+                    <ChevronLeft size={16} />
+                  </Link>
+                  <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tighter text-foreground">
+                    {channel.name}
+                  </h1>
+                </div>
+                <div className="flex items-center gap-4 text-muted">
+                  <div className="flex items-center gap-1.5">
+                    <Users size={14} />
+                    <span className="text-[10px] font-black uppercase tracking-widest">
+                      {channel.activeUsers} actifs
+                    </span>
+                  </div>
+                  <span className="text-foreground/10">•</span>
+                  <p className="text-[10px] font-bold uppercase tracking-widest truncate max-w-[200px] sm:max-w-md">
+                    {channel.description}
+                  </p>
+                </div>
               </div>
             </div>
+
+            <button
+              type="button"
+              onClick={handleRefresh}
+              className={`p-3 rounded-2xl glass-card border-foreground/10 text-muted hover:text-foreground transition-all ${isRefreshing ? "animate-spin" : ""}`}
+            >
+              <RefreshCw size={18} />
+            </button>
           </div>
         </div>
-      </header>
+      </div>
 
-      <div className="px-4 py-10">
-        <div className="space-y-6">
+      <div className="px-4 sm:px-10 py-10 max-w-5xl mx-auto">
+        <div className="flex items-center gap-4 mb-10">
+          <div className="h-px flex-grow bg-gradient-to-r from-transparent to-foreground/10" />
+          <h2 className="text-[10px] font-black uppercase tracking-[0.4em] text-muted">
+            Scoops du salon
+          </h2>
+          <div className="h-px flex-grow bg-gradient-to-l from-transparent to-foreground/10" />
+        </div>
+
+        <div className="space-y-8">
           {isLoading ? (
             <>
               <ScoopSkeleton />
               <ScoopSkeleton />
             </>
-          ) : channelScoops.length === 0 ? (
-            <div className="py-24 text-center space-y-6 glass-card rounded-[3rem] border-white/5 border-dashed">
-              <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mx-auto">
-                <RefreshCw size={24} className="text-white/10" />
-              </div>
-              <p className="text-white/20 font-black uppercase tracking-[0.3em] text-xs">
-                Aucun scoop dans ce canal pour le moment
+          ) : scoops.length > 0 ? (
+            scoops.map((scoop) => <ScoopCard key={scoop.id} scoop={scoop} />)
+          ) : (
+            <div className="py-20 text-center space-y-4">
+              <p className="text-muted text-sm font-medium">
+                Aucun scoop dans ce salon pour le moment.
               </p>
             </div>
-          ) : (
-            channelScoops.map((scoop) => (
-              <ScoopCard key={scoop.id} scoop={scoop} />
-            ))
           )}
-        </div>
-
-        <div className="py-16 text-center space-y-4 opacity-30">
-          <div className="w-12 h-px bg-gradient-to-r from-transparent via-white to-transparent mx-auto mb-4" />
-          <p className="text-xs font-black uppercase tracking-[0.6em] text-white">
-            Fin de transmission
-          </p>
         </div>
       </div>
     </MainLayout>
