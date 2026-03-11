@@ -49,10 +49,10 @@ services:
       
       # MDS Specific
       MDS_AUTHORIZED_DOMAINS: ${MDS_AUTHORIZED_DOMAINS:-my-digital-school.org,mds.fr}
-      MDS_WIFI_IP_RANGES: ${MDS_WIFI_IP_RANGES:-127.0.0.1,0:0:0:0:0:0:0:1,192.168.1.1}
-      MDS_WIFI_IP_PREFIX: ${MDS_WIFI_IP_PREFIX:-10.0.}
+      MDS_WIFI_IP_RANGES: ${MDS_WIFI_IP_RANGES}
+      MDS_WIFI_IP_PREFIX: ${MDS_WIFI_IP_PREFIX}
 
-      ALLOWED_ORIGINS: "http://localhost:3000,http://localhost:8080"
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS}
     ports:
       - "8080:8080"
     healthcheck:
@@ -77,8 +77,8 @@ services:
       # API URL (Client side)
       JAVA_BACK_API_URL: ${JAVA_BACK_API_URL}
       # API URL (Server side for SSR)
-      BACKEND_URL: http://backend:8080
-      NEXT_PUBLIC_API_URL: http://backend:8080
+      BACKEND_URL: http://localhost:8080
+      NEXT_PUBLIC_API_URL: http://localhost:8080
     ports:
       - "3000:3000"
     networks:
