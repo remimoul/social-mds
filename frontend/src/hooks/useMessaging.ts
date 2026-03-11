@@ -81,6 +81,23 @@ export function useMessaging() {
     }
   }, [token, apiUrl]);
 
+  // Mark conversation as read
+  const markAsRead = useCallback((conversationId: string) => {
+    setConversations((prev) =>
+      prev.map((c) =>
+        c.id === conversationId && c.lastMessage
+          ? {
+              ...c,
+              lastMessage: {
+                ...c.lastMessage,
+                isRead: true,
+              },
+            }
+          : c,
+      ),
+    );
+  }, []);
+
   // Send message
   const sendMessage = useCallback((conversationId: string, content: string) => {
     if (!user) return;
@@ -188,5 +205,6 @@ export function useMessaging() {
     isLoading,
     fetchMessages,
     sendMessage,
+    markAsRead,
   };
 }
